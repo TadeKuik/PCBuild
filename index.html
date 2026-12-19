@@ -116,7 +116,7 @@ section.sec{padding:clamp(64px,9vw,128px) 0}
 .si-ok{background:var(--ok)}.si-warn{background:var(--warn)}.si-bad{background:var(--bad)}.si-pending{background:var(--ink3)}
 .t-ok{color:var(--ok)}.t-warn{color:var(--warn)}.t-bad{color:var(--bad)}.t-pending{color:var(--ink3)}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 13px 6px 8px;border-radius:999px;font-size:13.5px;font-weight:500;background:var(--bg2);border:1px solid var(--line2);transition:all .4s}
-select,input[type=text],input[type=search]{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;width:100%;transition:border-color .3s,box-shadow .3s;appearance:none;-webkit-appearance:none}
+select,input[type=text],input[type=search],input[type=email],input[type=password]{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;width:100%;transition:border-color .3s,box-shadow .3s;appearance:none;-webkit-appearance:none}
 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23999' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:34px}
 select:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent);outline:0}
 input[type=range]{width:100%;accent-color:var(--ink);height:22px}
@@ -392,6 +392,21 @@ input[type=range]{width:100%;accent-color:var(--ink);height:22px}
 @media(min-width:981px){.vs-stack.desk .viz{max-height:none}}
 .viz-card:has(.vs-stack.desk){padding-top:clamp(8px,2vw,22px)!important}
 
+
+/* ---- accounts ---- */
+.acct-av{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;display:grid;place-items:center;flex:none}
+.acct-av.lg{width:52px;height:52px;font-size:21px}
+.or{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--ink3);font-size:12.5px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.fld{display:grid;gap:6px;margin-bottom:12px}.fld span{font-size:12.5px;color:var(--ink2);font-weight:500}
+.auth-msg{min-height:20px;font-size:13.5px;margin:2px 0 12px;line-height:1.45}.auth-msg.err{color:var(--bad)}.auth-msg.ok{color:var(--ok)}
+.auth-foot{display:flex;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.lnk{color:var(--ink2);font-size:13.5px;text-decoration:underline;text-underline-offset:3px;transition:color .3s}.lnk:hover{color:var(--ink)}
+.login-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--bg2);font-size:14px;color:var(--ink2)}
+.save-row{flex-wrap:wrap}.save-row .btn{flex:none}
+.modal .btn[disabled],.modal input[disabled]{opacity:.55;pointer-events:none}
+
+.gmark{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:12px;font-weight:700;line-height:1}
+.spin-ico{vertical-align:-2px;margin-right:6px}
 /* modal + toast */
 #modal-root .back{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .4s}
 #modal-root .back.show{opacity:1}
@@ -430,6 +445,7 @@ noscript{display:block;padding:120px 24px;text-align:center}
   </nav>
   <div class="nav-tools">
     <a class="chip-btn" id="navTotal" href="#/builder" aria-label="Your build total"><span id="navTotalTxt">Your build</span></a>
+    <button class="icon-btn" id="acctBtn" data-act="account" aria-label="Log in" title="Log in or sign up"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></button>
     <button class="icon-btn" data-act="theme" aria-label="Toggle light and dark theme">
       <svg class="ico theme-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
       <svg class="ico theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
@@ -1318,6 +1334,182 @@ function mountViewSwitch(wrap, stack, getP) {
 }
 
 /* =====================================================================
+   ACCOUNTS UI: optional login, cloud + local saved builds
+   (the Firebase side lives in the module script at the end of the file)
+   ===================================================================== */
+ICON.user = I('<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>');
+const Cloud = { state: 'loading', user: null, get api() { return window.FormaCloud || null; } };
+
+function paintAccount() {
+  const b = $('#acctBtn'); if (!b) return;
+  const u = Cloud.user;
+  b.innerHTML = u ? `<span class="acct-av">${esc((u.name || u.email || '?').trim()[0].toUpperCase())}</span>` : ICON.user;
+  b.setAttribute('aria-label', u ? `Account: ${u.email || u.name}` : 'Log in');
+  b.title = u ? (u.email || u.name) : 'Log in or sign up';
+}
+addEventListener('forma-cloud', e => { Cloud.state = e.detail.status; Cloud.user = e.detail.user || null; paintAccount(); });
+
+const AUTH_ERR = {
+  'auth/invalid-credential': 'Wrong email or password.', 'auth/wrong-password': 'Wrong email or password.', 'auth/user-not-found': 'Wrong email or password.',
+  'auth/invalid-email': 'That email address does not look right.', 'auth/email-already-in-use': 'An account with this email already exists. Try logging in instead.',
+  'auth/weak-password': 'Choose a password with at least 6 characters.', 'auth/missing-password': 'Enter your password.',
+  'auth/too-many-requests': 'Too many attempts. Please wait a moment and try again.', 'auth/network-request-failed': 'Network problem. Check your connection and try again.',
+  'auth/popup-closed-by-user': '', 'auth/cancelled-popup-request': '',
+  'auth/unauthorized-domain': 'This website address is not authorised in Firebase yet. Add it under Authentication → Settings → Authorized domains.',
+  'auth/operation-not-allowed': 'This sign-in method is not enabled in Firebase yet (Authentication → Sign-in method).'
+};
+const authMsg = e => (e && e.code in AUTH_ERR) ? AUTH_ERR[e.code] : 'Something went wrong. Please try again.' + (e && e.code ? ` (${e.code})` : '');
+
+function openAuth(mode = 'login', onDone) {
+  if (!Cloud.api || Cloud.state !== 'ready') {
+    openModal(`<h3>Log in</h3><p class="muted" style="margin-top:8px">${Cloud.state === 'loading' ? 'Still connecting to the login service. Try again in a moment.' : 'Accounts are not available right now because the login service could not be reached. You can keep building and saving on this device.'}</p>`);
+    return;
+  }
+  const m = openModal('<div id="auBody"></div>');
+  const body = $('#auBody', m);
+  let md = mode;
+  const draw = (err = '', info = '') => {
+    const login = md === 'login';
+    body.innerHTML = `<h3>${login ? 'Log in' : 'Create an account'}</h3>
+      <p class="muted" style="margin:4px 0 18px">Optional. Log in to keep your saved builds in your account and open them on any device.</p>
+      <button class="btn lg" type="button" id="auG" style="width:100%"><b class="gmark">G</b> Continue with Google</button>
+      <div class="or"><span>or use your email</span></div>
+      <form id="auF" novalidate>
+        <label class="fld"><span>Email</span><input type="email" id="auE" autocomplete="email" required placeholder="you@example.com"></label>
+        <label class="fld"><span>Password</span><input type="password" id="auP" autocomplete="${login ? 'current-password' : 'new-password'}" required minlength="6" placeholder="${login ? 'Your password' : 'At least 6 characters'}"></label>
+        <div class="auth-msg ${err ? 'err' : 'ok'}" role="alert" id="auM">${esc(err || info)}</div>
+        <button class="btn primary lg" type="submit" id="auS" style="width:100%">${login ? 'Log in' : 'Create account'}</button>
+      </form>
+      <div class="auth-foot">${login ? `<button type="button" class="lnk" data-md="reset">Forgot password?</button><button type="button" class="lnk" data-md="signup">Create an account</button>` : `<span></span><button type="button" class="lnk" data-md="login">I already have an account</button>`}</div>`;
+    const e = $('#auE', body); if (m.dataset.email) e.value = m.dataset.email; e.focus();
+  };
+  const busy = on => { $$('button,input', body).forEach(x => { x.disabled = on; }); const s = $('#auS', body); if (s) s.dataset.t = s.dataset.t || s.textContent; if (s) s.textContent = on ? 'Please wait…' : s.dataset.t; };
+  const done = async (label, u) => { closeModal(); toast(label); if (onDone) setTimeout(onDone, 450); };
+
+  body.addEventListener('click', async ev => {
+    const g = ev.target.closest('#auG'), sw = ev.target.closest('[data-md]');
+    if (sw) {
+      const e = $('#auE', body); if (e) m.dataset.email = e.value;
+      if (sw.dataset.md === 'reset') {
+        const email = (e && e.value || '').trim();
+        if (!email) { draw('Enter your email above first, then press “Forgot password?” again.'); return; }
+        busy(true);
+        try { await Cloud.api.resetPassword(email); draw('', `If an account exists for ${email}, we sent a reset link. Check your inbox.`); }
+        catch (er) { draw(authMsg(er)); }
+        return;
+      }
+      md = sw.dataset.md; draw(); return;
+    }
+    if (g) {
+      busy(true);
+      try { await Cloud.api.signInGoogle(); await done('Logged in with Google'); }
+      catch (er) { draw(authMsg(er)); }
+    }
+  });
+  body.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const email = $('#auE', body).value.trim(), pw = $('#auP', body).value;
+    m.dataset.email = email;
+    if (!email || !pw) { draw(!email ? 'Enter your email address.' : 'Enter your password.'); return; }
+    busy(true);
+    try {
+      md === 'login' ? await Cloud.api.signIn(email, pw) : await Cloud.api.signUp(email, pw);
+      await done(md === 'login' ? 'Welcome back' : 'Account created. You are logged in');
+    } catch (er) { draw(authMsg(er)); }
+  });
+  draw();
+}
+
+function openAccount() {
+  const u = Cloud.user; if (!u) { openAuth(); return; }
+  const m = openModal(`<div style="display:flex;gap:14px;align-items:center;margin:4px 40px 18px 0"><span class="acct-av lg">${esc((u.name || u.email || '?').trim()[0].toUpperCase())}</span><div style="min-width:0"><h3 style="margin:0;font-size:22px">${esc(u.name || 'Your account')}</h3><div class="muted" style="font-size:14px;overflow:hidden;text-overflow:ellipsis">${esc(u.email)}</div></div></div>
+    <p class="muted" style="font-size:14.5px">Builds you save while logged in are stored in your account and available on any device.</p>
+    <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn primary" type="button" id="acBuilds">My saved builds</button><button class="btn" type="button" id="acOut">Log out</button></div>`);
+  $('#acBuilds', m).addEventListener('click', () => { closeModal(true); pendingOpen = 'load'; if (parseHash().r === 'builder') { pendingOpen = null; location.hash.includes('builder') && window.dispatchEvent(new Event('forma-open-load')); } else location.hash = '#/builder'; });
+  $('#acOut', m).addEventListener('click', async () => { try { await Cloud.api.signOut(); } catch (e) { /* ignore */ } closeModal(); toast('Logged out'); });
+}
+let pendingOpen = null;
+
+/* ---------- saved builds: account (Firestore) + this device (localStorage) ---------- */
+const localSaves = () => store.get('saves', []);
+const saveDate = iso => { try { return new Date(iso).toLocaleDateString('en-GB'); } catch (e) { return ''; } };
+function saveRow(src, s, extra = '') {
+  const parts = sanitize(s.parts || s.build), n = KEYS.filter(k => parts[k]).length;
+  return `<div class="save-row" data-src="${src}" data-id="${esc(s.id)}"><div><b>${esc(s.name)}</b><span class="tiny muted">${fmt(sumPrice(partsOf(parts)))} · ${n}/9 parts · ${saveDate(s.date)}</span></div><button class="btn sm primary" data-load type="button">Load</button>${extra}<button class="btn sm" data-del type="button" aria-label="Delete ${esc(s.name)}">✕</button></div>`;
+}
+
+function openSaveModal() {
+  if (!KEYS.some(k => B[k])) { toast('Add at least one component before saving.'); return; }
+  const u = Cloud.user;
+  const m = openModal(`<h3>Save this build</h3>
+    <p class="muted" style="margin:4px 0 16px;font-size:14.5px">${u ? `Saved to your account (${esc(u.email || u.name)}) and available on any device.` : `Saved on this device only.${Cloud.state === 'ready' ? ' <button type="button" class="lnk" id="svLogin">Log in</button> to keep it in your account.' : ''}`} Total ${fmt(buildTotal())}.</p>
+    <input type="text" id="saveName" maxlength="40" placeholder="Name your build" value="My build ${localSaves().length + 1}">
+    <div style="display:flex;gap:10px;margin-top:16px"><button class="btn primary" id="saveGo" type="button">Save</button><button class="btn" id="saveNo" type="button">Cancel</button></div>`);
+  const inp = $('#saveName', m); inp.focus(); inp.select();
+  const lg = $('#svLogin', m); if (lg) lg.addEventListener('click', () => { closeModal(true); openAuth('login', openSaveModal); });
+  const go = async () => {
+    const name = inp.value.trim() || 'My build', btn = $('#saveGo', m);
+    btn.disabled = true; btn.textContent = 'Saving…';
+    const local = () => { const s = localSaves(); s.unshift({ id: Date.now(), name, build: Object.assign({}, B), date: new Date().toISOString() }); store.set('saves', s.slice(0, 20)); };
+    if (Cloud.user && Cloud.api) {
+      try { await Cloud.api.saveBuild(name, Object.assign({}, B), buildTotal()); closeModal(); toast('Build saved to your account.'); return; }
+      catch (e) { console.warn(e); local(); closeModal(); toast('Could not reach your account, so the build was saved on this device instead.'); return; }
+    }
+    local(); closeModal(); toast('Build saved on this device.');
+  };
+  $('#saveGo', m).addEventListener('click', go); $('#saveNo', m).addEventListener('click', () => closeModal());
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+}
+
+async function openLoadModal(apply) {
+  const m = openModal('<div id="ldBody"></div>', 'wide'), body = $('#ldBody', m);
+  let cloud = null, err = '';
+  const paint = () => {
+    const local = localSaves(), u = Cloud.user;
+    let h = '<h3 style="margin-right:36px">Saved builds</h3>';
+    if (u) {
+      h += `<div class="eyebrow" style="margin:18px 0 8px">Your account · ${esc(u.email || u.name)}</div><div class="saves">`;
+      h += cloud === null ? '<p class="muted" style="padding:10px 4px"><svg class="ico spin-ico" viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9"/></svg> Loading your builds…</p>'
+        : err ? `<p class="t-bad" style="padding:10px 4px">${esc(err)}</p>`
+          : cloud.length ? cloud.map(s => saveRow('cloud', s)).join('') : '<p class="muted" style="padding:10px 4px">No builds in your account yet.</p>';
+      h += '</div>';
+    } else if (Cloud.state === 'ready') {
+      h += `<div class="login-banner"><span>Log in to see builds saved in your account on any device.</span><button class="btn sm primary" type="button" data-login>Log in</button></div>`;
+    }
+    if (local.length || !u) {
+      h += `<div class="eyebrow" style="margin:18px 0 8px">On this device</div><div class="saves">`;
+      h += local.length ? local.map(s => saveRow('local', s, u ? '<button class="btn sm" data-move type="button">Move to account</button>' : '')).join('') : '<p class="muted" style="padding:10px 4px">No saved builds yet. Use Save to keep your current configuration.</p>';
+      h += '</div>';
+    }
+    body.innerHTML = h;
+  };
+  paint();
+  const refresh = async () => {
+    if (Cloud.user && Cloud.api) { try { cloud = await Cloud.api.listBuilds(); err = ''; } catch (e) { console.warn(e); cloud = []; err = 'Could not load your account builds right now.'; } }
+    paint();
+  };
+  m.addEventListener('click', async e => {
+    if (e.target.closest('[data-login]')) { closeModal(true); openAuth('login', () => openLoadModal(apply)); return; }
+    const row = e.target.closest('.save-row'); if (!row) return;
+    const src = row.dataset.src, id = row.dataset.id;
+    const item = src === 'cloud' ? cloud.find(x => x.id === id) : localSaves().find(x => String(x.id) === id);
+    if (!item) return;
+    if (e.target.closest('[data-load]')) { closeModal(); apply(item.parts || item.build, item.name); return; }
+    if (e.target.closest('[data-del]')) {
+      if (src === 'cloud') { try { await Cloud.api.deleteBuild(id); } catch (er) { toast('Could not delete that build.'); return; } }
+      else store.set('saves', localSaves().filter(x => String(x.id) !== id));
+      await refresh(); return;
+    }
+    if (e.target.closest('[data-move]')) {
+      try { await Cloud.api.saveBuild(item.name, item.build, sumPrice(partsOf(sanitize(item.build)))); } catch (er) { toast('Could not move that build right now.'); return; }
+      store.set('saves', localSaves().filter(x => String(x.id) !== id)); toast('Moved to your account.'); await refresh();
+    }
+  });
+  await refresh();
+}
+paintAccount();
+
+/* =====================================================================
    5. APP: shared UI helpers
    ===================================================================== */
 let cleanups = [];
@@ -1832,31 +2024,8 @@ function viewBuilder(arg) {
   $('#slots').addEventListener('change', e => { const s = e.target.closest('select[data-pk="sort"]'); if (!s) return; const k = e.target.closest('.slot').dataset.k; pickState[k].sort = s.value; paintPicker(k, true); });
   $('#slots').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('opt')) { e.preventDefault(); e.target.click(); } });
 
-  const doSave = () => {
-    if (!KEYS.some(k => B[k])) { toast('Add at least one component before saving.'); return; }
-    const m = openModal(`<h3>Save this build</h3><p class="muted" style="margin-bottom:16px">Stored locally in this browser. Total ${fmt(buildTotal())}.</p><input type="text" id="saveName" maxlength="40" placeholder="Name your build" value="My build ${(store.get('saves', []).length + 1)}"><div style="display:flex;gap:10px;margin-top:16px"><button class="btn primary" id="saveGo" type="button">Save</button><button class="btn" id="saveNo" type="button">Cancel</button></div>`);
-    const inp = $('#saveName', m); inp.focus(); inp.select();
-    const go = () => {
-      const saves = store.get('saves', []);
-      saves.unshift({ id: Date.now(), name: inp.value.trim() || 'My build', build: Object.assign({}, B), date: new Date().toISOString() });
-      store.set('saves', saves.slice(0, 20)); closeModal(); toast('Build saved locally.');
-    };
-    $('#saveGo', m).addEventListener('click', go); $('#saveNo', m).addEventListener('click', () => closeModal());
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
-  };
-  const doLoad = () => {
-    const paint = () => {
-      const saves = store.get('saves', []);
-      return `<h3>Load a saved build</h3><div class="saves">${saves.length ? saves.map(s => `<div class="save-row" data-id="${s.id}"><div><b>${esc(s.name)}</b><span class="tiny muted">${fmt(sumPrice(partsOf(sanitize(s.build))))} · ${KEYS.filter(k => sanitize(s.build)[k]).length}/9 parts · ${new Date(s.date).toLocaleDateString('en-GB')}</span></div><button class="btn sm primary" data-load type="button">Load</button><button class="btn sm" data-del type="button" aria-label="Delete">✕</button></div>`).join('') : '<p class="muted" style="padding:14px 4px">No saved builds yet. Use Save to keep your current configuration.</p>'}</div>`;
-    };
-    const m = openModal(paint());
-    m.addEventListener('click', e => {
-      const row = e.target.closest('.save-row'); if (!row) return;
-      const id = +row.dataset.id, saves = store.get('saves', []);
-      if (e.target.closest('[data-load]')) { const s = saves.find(x => x.id === id); if (s) { B = sanitize(s.build); closeModal(); closeSlot(); refresh(); toast(`Loaded “${s.name}”`); } }
-      if (e.target.closest('[data-del]')) { store.set('saves', saves.filter(x => x.id !== id)); m.innerHTML = `<button class="x" type="button" aria-label="Close">×</button>` + paint(); $('.x', m).addEventListener('click', () => closeModal()); }
-    });
-  };
+  const doSave = () => openSaveModal();
+  const doLoad = () => openLoadModal((parts, name) => { B = sanitize(parts); closeSlot(); refresh(); toast(`Loaded “${name}”`); });
   const doPreset = () => {
     const m = openModal(`<h3>Start from a Forma PC</h3><p class="muted">This replaces your current configuration.</p><div class="saves" style="max-height:55vh;overflow:auto">${PCS.map(p => `<div class="save-row" data-id="${p.id}"><div><b>${esc(p.title)}</b><span class="tiny muted">${p.tier} · ${p.res} · ${fmt(p.price)}</span></div><button class="btn sm primary" type="button">Use</button></div>`).join('')}</div>`, 'wide');
     m.addEventListener('click', e => { const r = e.target.closest('.save-row'); if (!r) return; const p = pcById(r.dataset.id), snap = Object.assign({}, B); B = sanitize(p.build); closeModal(); closeSlot(); refresh(); toast(`Loaded ${p.title}`, { label: 'Undo', run: () => { B = snap; refresh(); } }); });
@@ -1870,6 +2039,8 @@ function viewBuilder(arg) {
   $('#bLoad').addEventListener('click', doLoad); $('#bPreset').addEventListener('click', doPreset); $('#bReset').addEventListener('click', doReset);
 
   refresh();
+  const _ol = () => doLoad(); addEventListener('forma-open-load', _ol); onCleanup(() => removeEventListener('forma-open-load', _ol));
+  if (pendingOpen === 'load') { pendingOpen = null; setTimeout(doLoad, 500); }
   if (loaded) setTimeout(() => toast(`Loaded ${loaded.title}. Swap any part you like.`), 500);
   onCleanup(() => { bViz = null; bIns = null; openKey = null; });
 }
@@ -2007,6 +2178,7 @@ document.addEventListener('click', e => {
     store.set('theme', next); try { localStorage.setItem('forma.theme', next); } catch (er) { /* ignore */ }
     setTimeout(() => document.documentElement.classList.remove('theme-anim'), 600);
   }
+  if (t.dataset.act === 'account') { Cloud.user ? openAccount() : openAuth(); }
   if (t.dataset.act === 'burger') { const o = $('#nav').classList.toggle('open'); t.setAttribute('aria-expanded', o); }
 });
 // the sticky nav gets a stronger border once the page has scrolled
@@ -2022,4 +2194,71 @@ function boot() {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveNavInd);
 }
 boot();
+</script>
+<script type="module">
+
+/* =====================================================================
+   FIREBASE (optional accounts). Runs as a module, loads the SDK from the CDN.
+   If Firebase can't load (offline, blocked), the site keeps working with
+   local saves and the login button explains that accounts are unavailable.
+   Exposes window.FormaCloud and fires a "forma-cloud" event on the window.
+   ===================================================================== */
+const firebaseConfig = {
+  apiKey: "AIzaSyAbCBqgFv9eze0SQ9CiCQoOWiLV34TitS4",
+  authDomain: "forma-bfa77.firebaseapp.com",
+  projectId: "forma-bfa77",
+  storageBucket: "forma-bfa77.firebasestorage.app",
+  messagingSenderId: "129694328449",
+  appId: "1:129694328449:web:2c3ae119a90223233e4f80"
+};
+
+const emit = (status, user) => window.dispatchEvent(new CustomEvent('forma-cloud', { detail: { status, user } }));
+const slim = u => u ? { uid: u.uid, email: u.email || '', name: u.displayName || '', photo: u.photoURL || '' } : null;
+
+try {
+  const V = 'https://www.gstatic.com/firebasejs/10.14.1/';
+  const [{ initializeApp }, A, F] = await Promise.all([
+    import(V + 'firebase-app.js'), import(V + 'firebase-auth.js'), import(V + 'firebase-firestore.js')
+  ]);
+  const app = initializeApp(firebaseConfig);
+  const auth = A.getAuth(app);
+  const db = F.getFirestore(app);
+  const need = () => { if (!auth.currentUser) { const e = new Error('Not logged in'); e.code = 'forma/not-logged-in'; throw e; } return auth.currentUser.uid; };
+  const builds = uid => F.collection(db, 'users', uid, 'builds');
+
+  window.FormaCloud = {
+    signInGoogle: async () => {
+      const provider = new A.GoogleAuthProvider();
+      try { await A.signInWithPopup(auth, provider); }
+      catch (e) {
+        if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') { await A.signInWithRedirect(auth, provider); return; }
+        throw e;
+      }
+    },
+    signUp: (email, pw) => A.createUserWithEmailAndPassword(auth, email, pw),
+    signIn: (email, pw) => A.signInWithEmailAndPassword(auth, email, pw),
+    resetPassword: email => A.sendPasswordResetEmail(auth, email),
+    signOut: () => A.signOut(auth),
+
+    /** Saved builds of the logged-in user, newest first. */
+    async listBuilds() {
+      const snap = await F.getDocs(F.query(builds(need()), F.orderBy('createdAt', 'desc')));
+      return snap.docs.map(d => {
+        const x = d.data(), t = x.createdAt && x.createdAt.toDate ? x.createdAt.toDate() : new Date();
+        return { id: d.id, name: x.name || 'Untitled build', parts: x.parts || {}, total: x.total || 0, date: t.toISOString() };
+      });
+    },
+    async saveBuild(name, parts, total) {
+      const uid = need();
+      const ref = await F.addDoc(builds(uid), { name: String(name).slice(0, 60), parts, total: Math.round(total), createdAt: F.serverTimestamp() });
+      return ref.id;
+    },
+    async deleteBuild(id) { await F.deleteDoc(F.doc(db, 'users', need(), 'builds', id)); }
+  };
+  A.onAuthStateChanged(auth, u => emit('ready', slim(u)));
+} catch (err) {
+  console.warn('Firebase could not be loaded; accounts are disabled.', err);
+  window.FormaCloud = null;
+  emit('unavailable', null);
+}
 </script></body></html>
