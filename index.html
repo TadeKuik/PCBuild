@@ -6,6 +6,10 @@
 <title>Forma | Your next PC. Built your way.</title>
 <meta name="description" content="Explore high-performance prebuilt gaming PCs or build your own, one component at a time, with live pricing, compatibility checks and FPS estimates.">
 <meta name="theme-color" content="#fbfbfd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='5.5' fill='none' stroke='%231d1d1f' stroke-width='2.6'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%231d1d1f'/%3E%3C/svg%3E">
+<meta property="og:title" content="Forma | Your next PC. Built your way.">
+<meta property="og:description" content="Explore high-performance gaming PCs or build your perfect setup, one component at a time.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -407,6 +411,42 @@ input[type=range]{width:100%;accent-color:var(--ink);height:22px}
 
 .gmark{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:12px;font-weight:700;line-height:1}
 .spin-ico{vertical-align:-2px;margin-right:6px}
+
+/* ---- shopping bag ---- */
+.badge-dot.pop{animation:badgePop .5s var(--ease)}@keyframes badgePop{40%{transform:scale(1.5)}}
+.bag{position:fixed;inset:0;z-index:250;visibility:hidden;transition:visibility .65s}.bag.open{visibility:visible}
+.bag-back{position:absolute;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .5s}.bag.open .bag-back{opacity:1}
+.bag-panel{position:absolute;right:0;top:0;bottom:0;width:min(470px,100%);background:var(--surface);border-left:1px solid var(--line2);box-shadow:var(--shadow2);transform:translateX(104%);transition:transform .65s var(--ease);display:flex;flex-direction:column}
+.bag.open .bag-panel{transform:none}
+.bag-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px 14px;border-bottom:1px solid var(--line2)}.bag-head h3{font-size:22px}
+.bag-body{flex:1;overflow:auto;padding:4px 22px}
+.bag-foot{padding:16px 22px 22px;border-top:1px solid var(--line2);background:var(--surface)}.bag-foot:empty{display:none}
+.bag-sum .kv{font-size:14px;padding:7px 0}
+.bag-empty{display:grid;justify-items:center;text-align:center;padding:70px 10px}.bag-empty .ti{width:56px;height:56px;border-radius:18px;background:var(--bg2);display:grid;place-items:center;font-size:28px;margin-bottom:14px}.bag-empty h4{font-size:20px;margin-bottom:6px}
+.bl{display:grid;grid-template-columns:64px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line2);animation:fadeUp .4s var(--ease) both;transition:opacity .25s,transform .25s}
+.bl.gone{opacity:0;transform:translateX(24px)}
+.bag-thumb{width:64px;height:76px;border-radius:14px;background:var(--bg2);display:grid;place-items:center;overflow:hidden;padding:4px}
+.bag-thumb .viz{height:100%;width:auto;aspect-ratio:auto}.bag-thumb svg{height:100%;width:auto}
+.bl-main{min-width:0;display:grid;gap:2px;align-content:start}.bl-main b{font-weight:500;font-size:15px;line-height:1.3}.bl-main b a:hover{text-decoration:underline}
+.bl-main .k{font-size:12.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bl-kind{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.bl-ctrl{display:flex;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.qty button{width:30px;height:30px;font-size:16px;color:var(--ink2);transition:background .3s,color .3s}.qty button:hover{background:var(--bg2);color:var(--ink)}
+.qty span{min-width:26px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+.bl-price{text-align:right;display:grid;align-content:start;gap:2px;font-variant-numeric:tabular-nums}.bl-price b{font-weight:600}
+.bag-cta{display:grid;gap:8px}
+.bag-cta .tiny{min-height:1.2em}
+/* ---- welcome popup ---- */
+.promo{position:fixed;left:20px;bottom:20px;z-index:96;width:min(340px,calc(100vw - 24px));padding:20px 20px 18px;border-radius:22px;background:var(--surface);border:1px solid var(--line2);box-shadow:var(--shadow2);opacity:0;transform:translateY(24px) scale(.97);transition:opacity .6s var(--ease),transform .7s var(--ease);pointer-events:none}
+.promo.show{opacity:1;transform:none;pointer-events:auto}
+.promo h4{font-size:22px;margin:6px 0 6px}.promo p{font-size:14px;color:var(--ink2);line-height:1.5}
+.promo-btns{display:flex;gap:8px;margin-top:14px}
+.promo-x{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;font-size:18px;color:var(--ink3);display:grid;place-items:center;transition:background .3s}.promo-x:hover{background:var(--bg2);color:var(--ink)}
+@media(max-width:700px){.promo{left:12px;right:12px;bottom:84px;width:auto}}
+.pc-btns{display:flex;gap:6px}
+.foot-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px}.foot-nav a{color:var(--ink2);transition:color .3s}.foot-nav a:hover{color:var(--ink)}
+
 /* modal + toast */
 #modal-root .back{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .4s}
 #modal-root .back.show{opacity:1}
@@ -416,6 +456,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:22px}
 .saves{display:grid;gap:8px;margin-top:14px}.save-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--bg2)}.save-row>div{flex:1;min-width:0}.save-row b{font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #toasts{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:400;display:grid;gap:8px;justify-items:center;pointer-events:none}
 .toast{pointer-events:auto;display:flex;align-items:center;gap:14px;padding:11px 12px 11px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;box-shadow:var(--shadow2);animation:toastIn .6s var(--ease) both}
+.toast{max-width:calc(100vw - 24px)}
 .toast.out{animation:toastOut .4s var(--ease) both}.toast button{padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--bg) 18%,transparent);font-size:13px;font-weight:500}
 @keyframes toastIn{from{opacity:0;transform:translateY(20px) scale(.95)}}@keyframes toastOut{to{opacity:0;transform:translateY(10px) scale(.96)}}
 
@@ -445,6 +486,7 @@ noscript{display:block;padding:120px 24px;text-align:center}
   </nav>
   <div class="nav-tools">
     <a class="chip-btn" id="navTotal" href="#/builder" aria-label="Your build total"><span id="navTotalTxt">Your build</span></a>
+    <button class="icon-btn" id="bagBtn" data-act="bag" aria-label="Shopping bag, empty"><svg class="ico" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12h-11z"/><path d="M9 8V7a3 3 0 016 0v1"/></svg><span class="badge-dot" id="bagCount">0</span></button>
     <button class="icon-btn" id="acctBtn" data-act="account" aria-label="Log in" title="Log in or sign up"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></button>
     <button class="icon-btn" data-act="theme" aria-label="Toggle light and dark theme">
       <svg class="ico theme-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
@@ -456,11 +498,13 @@ noscript{display:block;padding:120px 24px;text-align:center}
 <main id="view" aria-live="polite"></main>
 <footer><div class="container foot-in">
   <div><a class="logo" href="#/home" style="margin-bottom:14px"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="3"/></svg>forma</a>
-  <p>All prices are illustrative and not live retailer prices. Specifications are reference values and may differ by board partner or revision. FPS figures are estimates based on a simple performance model, not benchmarks, and are not guaranteed. Always double-check compatibility with the manufacturer before buying.</p></div>
+  <nav class="foot-nav" aria-label="Footer"><a href="#/home">Home</a><a href="#/prebuilt">Prebuilt PCs</a><a href="#/builder">PC Builder</a><a href="#/components">Components</a><a href="#/compare">Compare</a></nav>
+  <p style="margin-top:18px">All prices are illustrative and not live retailer prices. Specifications are reference values and may differ by board partner or revision. FPS figures are estimates based on a simple performance model, not benchmarks, and are not guaranteed. Always double-check compatibility with the manufacturer before buying.</p></div>
   <p style="max-width:20em">An independent PC planning tool. Not affiliated with any hardware manufacturer. All product names are trademarks of their respective owners.</p>
 </div></footer>
 <div class="tray" id="tray" role="status"></div>
 <div id="modal-root"></div>
+<div class="bag" id="bag" aria-hidden="true"><div class="bag-back" data-act="bag-close"></div><aside class="bag-panel" role="dialog" aria-modal="true" aria-labelledby="bagTitle"><div class="bag-head"><h3 id="bagTitle">Your bag</h3><button class="icon-btn bag-close" type="button" data-act="bag-close" aria-label="Close bag"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="bag-body" id="bagBody"></div><div class="bag-foot" id="bagFoot"></div></aside></div>
 <div id="toasts" aria-live="polite"></div>
 <noscript>This site needs JavaScript to run the interactive PC builder.</noscript>
 <script>
@@ -757,11 +801,12 @@ const PC_DEFS = [
 ];
 const partsOf = b => Object.fromEntries(KEYS.map(k => [k, b && b[k] && BYID[k][b[k]] ? BYID[k][b[k]] : null]));
 const sumPrice = P => KEYS.reduce((s, k) => s + (P[k] ? P[k].price : 0), 0);
+const assembled = parts => Math.round((parts * 1.05 + 49) / 10) * 10 - 1;
 const PCS = PC_DEFS.map(([id, name, tier, res, desc, ids]) => {
   const build = {}; KEYS.forEach((k, i) => { build[k] = ids[i]; });
   const P = partsOf(build);
   const parts = sumPrice(P);
-  const price = Math.round((parts * 1.05 + 49) / 10) * 10 - 1;
+  const price = assembled(parts);
   const score = perfScore(P);
   return { id, name, title: 'Forma ' + name, tier, res, desc, build, P, parts, price, score, value: +(score / price * 1000).toFixed(1) };
 });
@@ -1337,6 +1382,7 @@ function mountViewSwitch(wrap, stack, getP) {
    ACCOUNTS UI: optional login, cloud + local saved builds
    (the Firebase side lives in the module script at the end of the file)
    ===================================================================== */
+ICON.bag = I('<path d="M5.5 8h13l-1 12h-11z"/><path d="M9 8V7a3 3 0 016 0v1"/>');
 ICON.user = I('<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>');
 const Cloud = { state: 'loading', user: null, get api() { return window.FormaCloud || null; } };
 
@@ -1402,7 +1448,7 @@ function openAuth(mode = 'login', onDone) {
     }
     if (g) {
       busy(true);
-      try { await Cloud.api.signInGoogle(); await done('Logged in with Google'); }
+      try { await Cloud.api.signInGoogle(); await done('Logged in. Your 5% first-order discount is active.'); }
       catch (er) { draw(authMsg(er)); }
     }
   });
@@ -1414,7 +1460,7 @@ function openAuth(mode = 'login', onDone) {
     busy(true);
     try {
       md === 'login' ? await Cloud.api.signIn(email, pw) : await Cloud.api.signUp(email, pw);
-      await done(md === 'login' ? 'Welcome back' : 'Account created. You are logged in');
+      await done(md === 'login' ? 'Logged in. Your 5% first-order discount is active.' : 'Account created. Your 5% first-order discount is active.');
     } catch (er) { draw(authMsg(er)); }
   });
   draw();
@@ -1423,9 +1469,9 @@ function openAuth(mode = 'login', onDone) {
 function openAccount() {
   const u = Cloud.user; if (!u) { openAuth(); return; }
   const m = openModal(`<div style="display:flex;gap:14px;align-items:center;margin:4px 40px 18px 0"><span class="acct-av lg">${esc((u.name || u.email || '?').trim()[0].toUpperCase())}</span><div style="min-width:0"><h3 style="margin:0;font-size:22px">${esc(u.name || 'Your account')}</h3><div class="muted" style="font-size:14px;overflow:hidden;text-overflow:ellipsis">${esc(u.email)}</div></div></div>
-    <p class="muted" style="font-size:14.5px">Builds you save while logged in are stored in your account and available on any device.</p>
+    <p class="muted" style="font-size:14.5px">Builds you save while logged in are stored in your account and available on any device.</p><div class="login-banner" style="margin-top:14px"><span><b style="color:var(--ink)">5% off your first order</b> is active. It shows up in your bag.</span></div>
     <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn primary" type="button" id="acBuilds">My saved builds</button><button class="btn" type="button" id="acOut">Log out</button></div>`);
-  $('#acBuilds', m).addEventListener('click', () => { closeModal(true); pendingOpen = 'load'; if (parseHash().r === 'builder') { pendingOpen = null; location.hash.includes('builder') && window.dispatchEvent(new Event('forma-open-load')); } else location.hash = '#/builder'; });
+  $('#acBuilds', m).addEventListener('click', () => { closeModal(true); if (parseHash().r === 'builder') window.dispatchEvent(new Event('forma-open-load')); else { pendingOpen = 'load'; location.hash = '#/builder'; } });
   $('#acOut', m).addEventListener('click', async () => { try { await Cloud.api.signOut(); } catch (e) { /* ignore */ } closeModal(); toast('Logged out'); });
 }
 let pendingOpen = null;
@@ -1510,6 +1556,181 @@ async function openLoadModal(apply) {
 paintAccount();
 
 /* =====================================================================
+   SHOPPING BAG + WELCOME OFFER
+   Checkout is intentionally disabled: online payments are not open yet.
+   NOTE: the 5% welcome discount is calculated in the browser. Before real
+   payments go live it MUST be verified on a server (see the explanation).
+   ===================================================================== */
+const WELCOME_PCT = 5;
+const REQUIRED = ['cpu', 'gpu', 'mobo', 'ram', 'cooler', 'case', 'storage', 'psu'];
+const MAXQ = { pc: 5, build: 5, part: 10 };
+const lineKey = l => l.t === 'pc' ? 'pc:' + l.id : l.t === 'part' ? l.cat + ':' + l.id : l.k;
+function validLine(l) {
+  if (!l || !l.t || !(l.qty >= 1)) return false;
+  if (l.t === 'pc') return PCS.some(p => p.id === l.id);
+  if (l.t === 'part') return !!(BYID[l.cat] && BYID[l.cat][l.id]);
+  if (l.t === 'build') return !!l.parts && !!l.k;
+  return false;
+}
+let BAG = (store.get('bag', []) || []).filter(validLine);
+let bagOpen = false, lastRemoved = null, bagFocus = null;
+const bagSave = () => store.set('bag', BAG);
+
+function lineInfo(l) {
+  if (l.t === 'pc') {
+    const pc = pcById(l.id), P = pc.P;
+    return { title: pc.title, sub: `${P.cpu.name} · ${P.gpu.chip.replace(/^(GeForce|Radeon|Intel) /, '')} · ${P.ram.capacity} GB`, kind: 'Prebuilt PC', unit: pc.price, thumb: miniSVG(P), href: '#/pc/' + pc.id };
+  }
+  if (l.t === 'build') {
+    const parts = sanitize(l.parts), P = partsOf(parts), sum = sumPrice(P);
+    return { title: l.name || 'Custom PC', sub: `${P.cpu ? P.cpu.name : ''} · ${P.gpu ? P.gpu.chip.replace(/^(GeForce|Radeon|Intel) /, '') : ''} · ${P.ram ? P.ram.capacity + ' GB' : ''}`, kind: `Custom PC · parts ${fmt(sum)} + assembly ${fmt(assembled(sum) - sum)}`, unit: assembled(sum), thumb: miniSVG(P), edit: true };
+  }
+  const it = BYID[l.cat][l.id];
+  return { title: it.name, sub: keySpec(it), kind: CATS[l.cat].label, unit: it.price, thumb: `<span class="thumb-ico" style="width:56px;height:56px;font-size:28px">${ICON[l.cat]}</span>` };
+}
+function bagTotals() {
+  let sub = 0, count = 0;
+  BAG.forEach(l => { sub += lineInfo(l).unit * l.qty; count += l.qty; });
+  const disc = Cloud.user ? Math.round(sub * WELCOME_PCT / 100) : 0;
+  return { sub, disc, total: sub - disc, count };
+}
+function paintBagBadge(pop) {
+  const c = $('#bagCount'); if (!c) return;
+  const n = bagTotals().count;
+  c.textContent = n > 99 ? '99+' : n; c.classList.toggle('on', n > 0);
+  $('#bagBtn').setAttribute('aria-label', n ? `Shopping bag, ${n} item${n > 1 ? 's' : ''}` : 'Shopping bag, empty');
+  if (pop) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
+}
+function bagChanged(pop) { bagSave(); paintBagBadge(pop); if (bagOpen) renderBag(); }
+
+function addLine(line, name) {
+  const key = lineKey(line), ex = BAG.find(l => lineKey(l) === key);
+  if (ex) {
+    if (ex.qty >= MAXQ[ex.t]) { toast(`You can add up to ${MAXQ[ex.t]} of the same item.`); return; }
+    ex.qty++;
+  } else BAG.push(line);
+  bagChanged(true);
+  toast(`${name} added to your bag`, { label: 'View bag', run: openBag });
+  if (!Cloud.user) schedulePromo(2200);
+}
+const addPC = id => { const pc = pcById(id); if (pc) addLine({ t: 'pc', id, qty: 1 }, pc.title); };
+const addPart = (cat, id) => addLine({ t: 'part', cat, id, qty: 1 }, BYID[cat][id].name);
+function addBuildToBag(build) {
+  const missing = REQUIRED.filter(k => !build[k]);
+  if (missing.length) { toast(`Still needed: ${missing.map(k => CATS[k].label).join(', ')}`); return { missing }; }
+  if (overall(checkBuild(build)) === 'bad') { toast('Fix the compatibility issues before adding this build to your bag.'); return { bad: true }; }
+  const hash = KEYS.map(k => build[k] || '').join('|'), ex = BAG.find(l => l.t === 'build' && l.hash === hash);
+  if (ex) { if (ex.qty >= MAXQ.build) { toast('You can add up to 5 of the same build.'); return {}; } ex.qty++; }
+  else BAG.push({ t: 'build', k: 'b' + Date.now(), hash, parts: Object.assign({}, build), name: 'Custom PC', qty: 1 });
+  bagChanged(true);
+  toast('Custom PC added to your bag', { label: 'View bag', run: openBag });
+  if (!Cloud.user) schedulePromo(2200);
+  return { ok: true };
+}
+
+/* ---------- drawer ---------- */
+function renderBag() {
+  const body = $('#bagBody'), foot = $('#bagFoot'), t = bagTotals();
+  $('#bagTitle').textContent = t.count ? `Your bag (${t.count})` : 'Your bag';
+  if (!BAG.length) {
+    body.innerHTML = `<div class="bag-empty"><span class="ti">${ICON.bag}</span><h4>Your bag is empty</h4><p class="muted">Add a prebuilt PC, a custom build or single components and they will show up here.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px"><a class="btn primary" href="#/prebuilt">Browse PCs</a><a class="btn" href="#/builder">Build your own</a></div></div>`;
+    foot.innerHTML = ''; return;
+  }
+  body.innerHTML = BAG.map(l => {
+    const i = lineInfo(l), key = esc(lineKey(l));
+    return `<div class="bl" data-k="${key}"><div class="bag-thumb">${i.thumb}</div>
+      <div class="bl-main"><span class="bl-kind">${esc(i.kind)}</span><b>${i.href ? `<a href="${i.href}" data-act="bag-close">${esc(i.title)}</a>` : esc(i.title)}</b><span class="k">${esc(i.sub)}</span>
+      <div class="bl-ctrl"><div class="qty"><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><span aria-live="polite">${l.qty}</span><button type="button" data-q="1" aria-label="Increase quantity">+</button></div>${i.edit ? '<button type="button" class="lnk" data-edit>Edit</button>' : ''}<button type="button" class="lnk" data-rm>Remove</button></div></div>
+      <div class="bl-price"><b>${fmt(i.unit * l.qty)}</b>${l.qty > 1 ? `<span class="tiny muted">${fmt(i.unit)} each</span>` : ''}</div></div>`;
+  }).join('');
+  let f = `<div class="bag-sum"><div class="kv"><span>Subtotal</span><b>${fmt(t.sub)}</b></div>`;
+  if (Cloud.user) f += `<div class="kv t-ok"><span>Welcome offer · ${WELCOME_PCT}% off your first order</span><b>−${fmt(t.disc)}</b></div>`;
+  f += `<div class="kv"><span>Shipping</span><b>Calculated at checkout</b></div><div class="kv" style="border:0;padding-top:12px"><span style="color:var(--ink)"><b>Total</b></span><b class="price" style="font-size:24px">${fmt(t.total)}</b></div></div>`;
+  if (!Cloud.user && Cloud.state === 'ready') f += `<div class="login-banner" style="margin:0 0 14px"><span><b style="color:var(--ink)">${WELCOME_PCT}% off</b> your first order when you log in.</span><button class="btn sm primary" type="button" data-bag-login>Get ${WELCOME_PCT}% off</button></div>`;
+  f += `<button class="btn primary lg" type="button" disabled aria-disabled="true" style="width:100%">Checkout coming soon</button>
+    <p class="note" style="margin-top:12px">Online payments are not open yet, so orders cannot be placed. Your bag is kept on this device so you can come back to it. Prices are illustrative.${Cloud.user ? ' The welcome discount will be applied automatically once checkout opens.' : ''}</p>`;
+  foot.innerHTML = f;
+}
+function openBag() {
+  if (bagOpen) return;
+  closeModal(true); hidePromo();
+  bagFocus = document.activeElement; bagOpen = true;
+  renderBag();
+  const el = $('#bag'); el.classList.add('open'); el.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('lock');
+  setTimeout(() => { const c = $('#bag .bag-close'); if (c) c.focus(); }, 250);
+}
+function closeBag() {
+  if (!bagOpen) return;
+  bagOpen = false;
+  const el = $('#bag'); el.classList.remove('open'); el.setAttribute('aria-hidden', 'true');
+  if (!modalState) document.body.classList.remove('lock');
+  if (bagFocus && bagFocus.focus) bagFocus.focus();
+}
+document.addEventListener('click', e => {
+  const pcb = e.target.closest('[data-bag-pc]');
+  if (pcb) { e.preventDefault(); addPC(pcb.dataset.bagPc); return; }
+  const bag = e.target.closest('#bag'); if (!bag) return;
+  if (e.target.closest('[data-bag-login]')) { closeBag(); openAuth('signup'); return; }
+  const row = e.target.closest('.bl');
+  if (!row) return;
+  const l = BAG.find(x => lineKey(x) === row.dataset.k); if (!l) return;
+  const q = e.target.closest('[data-q]');
+  if (q) { const n = l.qty + Number(q.dataset.q); if (n < 1) return; if (n > MAXQ[l.t]) { toast(`You can add up to ${MAXQ[l.t]} of the same item.`); return; } l.qty = n; bagChanged(); return; }
+  if (e.target.closest('[data-rm]')) {
+    const idx = BAG.indexOf(l); BAG.splice(idx, 1); lastRemoved = { l, idx };
+    row.classList.add('gone'); setTimeout(() => bagChanged(), 260);
+    toast(`${lineInfo(l).title} removed`, { label: 'Undo', run: () => { if (lastRemoved) { BAG.splice(Math.min(lastRemoved.idx, BAG.length), 0, lastRemoved.l); lastRemoved = null; bagChanged(); } } });
+    return;
+  }
+  if (e.target.closest('[data-edit]')) {
+    B = sanitize(l.parts); persistBuild(); updateNavTotal(); closeBag();
+    parseHash().r === 'builder' ? navigate() : (location.hash = '#/builder');
+    toast('Loaded into the builder. Change anything, then add it to your bag again.');
+  }
+});
+document.addEventListener('keydown', e => {
+  if (!bagOpen || e.key !== 'Tab' || modalState) return;
+  const f = $$('#bag a[href], #bag button:not([disabled])').filter(x => x.offsetParent !== null); if (!f.length) return;
+  const a = f[0], z = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+  else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+});
+
+/* ---------- welcome offer popup: rare, dismissible, never nagging ---------- */
+const PROMO_KEY = 'promo';
+let promoShown = false, promoTimer = null, promoDue = 0;
+const promoSuppressed = () => { const p = store.get(PROMO_KEY, null); return !!(p && p.until > Date.now()); };
+function schedulePromo(ms) {                       // a sooner trigger replaces a later one
+  if (promoShown || Cloud.user || promoSuppressed()) return;
+  const due = Date.now() + ms;
+  if (promoTimer && promoDue <= due) return;
+  clearTimeout(promoTimer); promoDue = due;
+  promoTimer = setTimeout(() => { promoTimer = null; showPromo(); }, ms);
+}
+function showPromo(retried) {
+  if (promoShown || Cloud.user || Cloud.state !== 'ready' || promoSuppressed()) return;
+  if (modalState || bagOpen) { if (!retried) promoTimer = setTimeout(() => { promoTimer = null; showPromo(true); }, 15000); return; }
+  promoShown = true;
+  const el = document.createElement('div');
+  el.className = 'promo'; el.id = 'promo'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Welcome offer');
+  el.innerHTML = `<button class="promo-x" type="button" aria-label="Dismiss">×</button><span class="eyebrow">Welcome offer</span><h4>${WELCOME_PCT}% off your first order</h4><p>Create a free account or log in and the discount is applied automatically in your bag.</p><div class="promo-btns"><button class="btn primary sm" type="button" data-go>Get ${WELCOME_PCT}% off</button><button class="btn sm" type="button" data-no>Not now</button></div>`;
+  document.body.appendChild(el);
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('show')));
+  const snooze = () => store.set(PROMO_KEY, { until: Date.now() + 7 * 864e5 });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-go]')) { snooze(); hidePromo(); openAuth('signup'); }
+    else if (e.target.closest('[data-no]') || e.target.closest('.promo-x')) { snooze(); hidePromo(); }
+  });
+}
+function hidePromo() {
+  const el = $('#promo'); if (!el) return;
+  el.classList.remove('show'); setTimeout(() => el.remove(), 500);
+}
+addEventListener('forma-cloud', () => { paintBagBadge(); if (bagOpen) renderBag(); if (Cloud.user) hidePromo(); });
+schedulePromo(30000);   // paintBagBadge() is called from boot(), once everything is defined
+
+/* =====================================================================
    5. APP: shared UI helpers
    ===================================================================== */
 let cleanups = [];
@@ -1559,12 +1780,12 @@ function openModal(html, cls = '') {
 function closeModal(now) {
   const b = modalState; if (!b) return;
   modalState = null;
-  document.body.classList.remove('lock');
+  if (!bagOpen) document.body.classList.remove('lock');
   if (now) { b.remove(); return; }
   b.classList.remove('show');
   setTimeout(() => b.remove(), 450);
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (modalState) closeModal(); else if (bagOpen) closeBag(); } });
 
 /* scroll reveal */
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' }) : null;
@@ -1593,7 +1814,7 @@ function syncCmpUI() {
     b.classList.toggle('on', on);
     const l = $('.lbl', b); if (l) l.textContent = on ? '✓ Added' : 'Compare';
   });
-  const tray = $('#tray'), onCmpPage = parseHash().r === 'compare';
+  const tray = $('#tray'), onCmpPage = ['compare', 'builder'].includes(parseHash().r);
   if (CMP.length && !onCmpPage) {
     tray.innerHTML = `<span><b>${CMP.length}</b> PC${CMP.length > 1 ? 's' : ''} selected</span><a class="btn sm" href="#/compare">Compare${CMP.length < 2 ? '' : ' now'}</a><button class="x" type="button" data-act="clear-cmp" aria-label="Clear comparison">✕</button>`;
     tray.classList.add('show');
@@ -1633,7 +1854,7 @@ function pcCardHTML(pc, i = 0) {
       <h3>${esc(pc.title)}</h3>
       <p>${esc(pc.desc.length > 96 ? pc.desc.slice(0, pc.desc.lastIndexOf(' ', 94)) + '…' : pc.desc)}</p>
       <ul class="mini-specs"><li><b>${esc(P.cpu.name)}</b></li><li><b>${esc(P.gpu.chip.replace(/^(GeForce|Radeon|Intel) /, ''))}</b> · ${P.gpu.vram} GB</li><li>${P.ram.capacity} GB ${P.ram.type} · ${capGB(P.storage.capacity)} ${P.storage.type === 'HDD' ? 'HDD' : 'SSD'}</li></ul>
-      <div class="pc-foot"><span class="price">${fmt(pc.price)}</span><button class="btn sm" type="button" data-cmp="${pc.id}"><span class="lbl">Compare</span></button></div>
+      <div class="pc-foot"><span class="price">${fmt(pc.price)}</span><span class="pc-btns"><button class="btn sm" type="button" data-cmp="${pc.id}"><span class="lbl">Compare</span></button><button class="btn sm primary" type="button" data-bag-pc="${pc.id}" aria-label="Add ${esc(pc.title)} to bag">+ Bag</button></span></div>
     </div></article>`;
 }
 
@@ -1776,8 +1997,16 @@ function viewHome() {
 }
 
 /* ---------- Prebuilt list ---------- */
-const F0 = { min: 500, max: 5600, gpu: '', cpu: '', ram: '', tier: '', res: '', sort: 'price-asc' };
+const PMIN = Math.floor(Math.min(...PCS.map(p => p.price)) / 100) * 100, PMAX = Math.ceil(Math.max(...PCS.map(p => p.price)) / 100) * 100;
+const F0 = { min: PMIN, max: PMAX, gpu: '', cpu: '', ram: '', tier: '', res: '', sort: 'price-asc' };
 let F = Object.assign({}, F0, store.get('filters', {}));
+(function cleanFilters() { // saved filters may refer to PCs/parts that no longer exist
+  const g = new Set(PCS.map(p => p.P.gpu.id)), c = new Set(PCS.map(p => p.P.cpu.id));
+  if (F.gpu && !g.has(F.gpu)) F.gpu = ''; if (F.cpu && !c.has(F.cpu)) F.cpu = '';
+  if (F.tier && !TIERS.includes(F.tier)) F.tier = ''; if (!['', '1080p', '1440p', '4K'].includes(F.res)) F.res = '';
+  if (!['', '16', '32', '64'].includes(F.ram)) F.ram = ''; if (!['price-asc', 'price-desc', 'perf', 'value'].includes(F.sort)) F.sort = 'price-asc';
+  F.min = Math.max(PMIN, Math.min(+F.min || PMIN, PMAX)); F.max = Math.max(F.min, Math.min(+F.max || PMAX, PMAX));
+})();
 function viewPrebuilt() {
   setTitle('Prebuilt PCs');
   const usedGpus = [...new Set(PCS.map(p => p.P.gpu.id))].map(id => BYID.gpu[id]).sort((a, b) => a.perf - b.perf);
@@ -1791,7 +2020,7 @@ function viewPrebuilt() {
         <button class="btn f-toggle" type="button" id="fToggle" style="justify-content:space-between;width:100%"><span>Filters <span class="badge" id="fCount">0</span></span><i class="chev"></i></button>
         <div class="f-body" id="fBody"><div>
           <h4>Filters <button class="btn sm" type="button" id="fReset">Reset</button></h4>
-          <div class="f-grp"><label class="l">Price range · <span id="priceLbl"></span></label><input type="range" id="pMin" min="500" max="5600" step="50" aria-label="Minimum price"><input type="range" id="pMax" min="500" max="5600" step="50" aria-label="Maximum price"></div>
+          <div class="f-grp"><label class="l">Price range · <span id="priceLbl"></span></label><input type="range" id="pMin" min="${PMIN}" max="${PMAX}" step="50" aria-label="Minimum price"><input type="range" id="pMax" min="${PMIN}" max="${PMAX}" step="50" aria-label="Maximum price"></div>
           <div class="f-grp"><label class="l">Performance category</label>${seg('tier', [['', 'All'], ...TIERS.map(t => [t, t])])}</div>
           <div class="f-grp"><label class="l">Gaming resolution</label>${seg('res', [['', 'All'], ['1080p', '1080p'], ['1440p', '1440p'], ['4K', '4K']])}</div>
           <div class="f-grp"><label class="l">Graphics card</label><select id="fGpu"><option value="">Any GPU</option>${usedGpus.map(g => `<option value="${g.id}">${esc(g.chip)}</option>`).join('')}</select></div>
@@ -1852,7 +2081,7 @@ function viewPC(id) {
     <div class="pc-top">
       <div style="max-width:640px"><div class="pc-tags" style="margin-bottom:6px"><span class="badge">${pc.tier}</span><span class="badge ghost">Built for ${pc.res}</span><span class="badge ghost">${avgFps(P, '1440p')} FPS avg. @1440p (est.)</span></div><h1>${esc(pc.title)}</h1><p class="lead">${esc(pc.desc)}</p></div>
       <div style="text-align:right"><div class="price" id="pcPrice">€0</div><div class="tiny muted">Illustrative price incl. assembly</div>
-        <div style="display:flex;gap:8px;margin-top:16px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" type="button" data-cmp="${pc.id}"><span class="lbl">Compare</span></button><a class="btn primary" href="#/builder/${pc.id}">Customise in builder</a></div></div>
+        <div style="display:flex;gap:8px;margin-top:16px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" type="button" data-cmp="${pc.id}"><span class="lbl">Compare</span></button><a class="btn" href="#/builder/${pc.id}">Customise in builder</a><button class="btn primary" type="button" data-bag-pc="${pc.id}">Add to bag</button></div></div>
     </div>
     <div class="split">
       <div class="sticky"><div class="vs-tabs-wrap"></div><div class="viz-card"><div class="vs-stack"><div id="pcViz"></div><div class="desk-host"></div></div></div></div>
@@ -1909,6 +2138,7 @@ function viewBuilder(arg) {
           <div class="progress"><i id="prog"></i></div>
           <div class="tiny muted" id="sumMeta"></div>
           <div class="tiny" id="sumIssue" style="min-height:1em"></div>
+          <div class="bag-cta"><button class="btn primary lg" type="button" id="bBag" style="width:100%">Add to bag</button><div class="tiny muted" id="bagHint"></div></div>
           <div class="sum-actions"><button class="btn sm" type="button" id="bSave">${ICON.save} Save</button><button class="btn sm" type="button" id="bLoad">${ICON.load} Load</button><button class="btn sm" type="button" id="bPreset">Start from a PC</button><button class="btn sm" type="button" id="bReset">${ICON.reset} Reset</button></div>
         </div>
       </div>
@@ -1920,7 +2150,7 @@ function viewBuilder(arg) {
     </div>
     <div class="stack" id="insights"></div>
   </div>
-  <div class="mbar"><div><small>Total</small><span class="t" id="mTotal">€0</span></div><button class="btn" type="button" id="mSave">Save build</button></div>`;
+  <div class="mbar"><div><small>Total</small><span class="t" id="mTotal">€0</span></div><button class="btn" type="button" id="mBag">Add to bag</button></div>`;
 
   bViz = new PCViz($('#bViz'), { ghosts: true, onSelect: k => { if (!k) closeSlot(); else openSlot(k); } });
   bIns = mountInsights($('#insights'), { res: '1440p', order: BUILDER_ORDER });
@@ -1993,6 +2223,10 @@ function viewBuilder(arg) {
     $('#sumMeta').textContent = `${n} of ${KEYS.length} parts${pw ? ` · est. peak ${pw.peak} W` : ''}${f ? ` · ~${f} FPS avg. at 1440p (est.)` : ''}`;
     const issue = checks.find(c => c.status === 'bad') || checks.find(c => c.status === 'warn');
     const si = $('#sumIssue'); si.textContent = issue ? issue.msg : ''; si.className = 'tiny ' + (issue ? 't-' + issue.status : '');
+    const miss = REQUIRED.filter(k => !B[k]), bag = $('#bBag'), hint = $('#bagHint');
+    bag.textContent = miss.length ? 'Add to bag' : `Add to bag · ${fmt(assembled(parts))}`;
+    hint.className = 'tiny ' + (miss.length ? 'muted' : st === 'bad' ? 't-bad' : 'muted');
+    hint.textContent = miss.length ? `Still needed: ${miss.map(k => CATS[k].label).join(', ')}` : st === 'bad' ? 'Fix the compatibility issues above to continue.' : `Includes assembly (${fmt(assembled(parts) - parts)}), testing and a 2-year warranty.`;
     bIns.update(B); persistBuild(); updateNavTotal();
   }
   /* events */
@@ -2035,7 +2269,8 @@ function viewBuilder(arg) {
     const snap = Object.assign({}, B); B = emptyBuild(); closeSlot(); refresh();
     toast('Configuration reset', { label: 'Undo', run: () => { B = snap; refresh(); } });
   };
-  $('#bSave').addEventListener('click', doSave); $('#mSave').addEventListener('click', doSave);
+  const doBag = () => { const r = addBuildToBag(B); if (r && r.missing) openSlot(r.missing[0]); };
+  $('#bSave').addEventListener('click', doSave); $('#bBag').addEventListener('click', doBag); $('#mBag').addEventListener('click', doBag);
   $('#bLoad').addEventListener('click', doLoad); $('#bPreset').addEventListener('click', doPreset); $('#bReset').addEventListener('click', doReset);
 
   refresh();
@@ -2074,7 +2309,8 @@ function viewComponents() {
     const m = openModal(`<div class="eyebrow">${CATS[CK].label}</div><h3 style="margin-right:36px">${esc(it.name)}</h3><div class="price" style="font-size:26px;margin:6px 0 4px">${fmt(it.price)}</div><p class="muted" style="font-size:15px">${esc(it.desc)}</p>
       <div class="spec-grid" style="grid-template-columns:1fr;margin-top:10px">${specRows(it).map(([l, v]) => `<div class="sp"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('')}</div>
       ${used.length ? `<div style="margin-top:20px"><div class="eyebrow" style="margin-bottom:10px">Used in</div><div style="display:flex;gap:8px;flex-wrap:wrap">${used.map(p => `<a class="badge" href="#/pc/${p.id}">${esc(p.title)}</a>`).join('')}</div></div>` : ''}
-      <p class="note">Prices are illustrative, not live retailer prices.</p><div style="display:flex;gap:10px;margin-top:18px"><button class="btn primary" id="addB" type="button">Add to builder</button></div>`, 'wide');
+      <p class="note">Prices are illustrative, not live retailer prices.</p><div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn primary" id="addBag" type="button">Add to bag</button><button class="btn" id="addB" type="button">Add to builder</button></div>`, 'wide');
+    $('#addBag', m).addEventListener('click', () => { closeModal(); addPart(CK, id); });
     $$('a.badge', m).forEach(a => a.addEventListener('click', () => closeModal(true)));
     $('#addB', m).addEventListener('click', () => { B[CK] = id; persistBuild(); closeModal(true); updateNavTotal(); location.hash = '#/builder'; toast(`${it.name} added to your build`); });
   };
@@ -2149,7 +2385,7 @@ let navToken = 0, firstNav = true;
 async function navigate() {
   const token = ++navToken, { r, a } = parseHash(), view = $('#view'), bar = $('#progress');
   $('#nav').classList.remove('open'); $('[data-act="burger"]').setAttribute('aria-expanded', 'false');
-  closeModal(true);
+  closeModal(true); closeBag();
   if (!firstNav) {
     bar.style.opacity = 1; bar.style.width = '65%';
     view.classList.add('out'); await sleep(230);
@@ -2178,6 +2414,8 @@ document.addEventListener('click', e => {
     store.set('theme', next); try { localStorage.setItem('forma.theme', next); } catch (er) { /* ignore */ }
     setTimeout(() => document.documentElement.classList.remove('theme-anim'), 600);
   }
+  if (t.dataset.act === 'bag') openBag();
+  if (t.dataset.act === 'bag-close') closeBag();
   if (t.dataset.act === 'account') { Cloud.user ? openAccount() : openAuth(); }
   if (t.dataset.act === 'burger') { const o = $('#nav').classList.toggle('open'); t.setAttribute('aria-expanded', o); }
 });
@@ -2186,7 +2424,7 @@ addEventListener('scroll', () => $('#nav').style.borderBottomColor = scrollY > 8
 
 function boot() {
   if (!location.hash) history.replaceState(null, '', '#/home');
-  updateNavTotal();
+  updateNavTotal(); paintBagBadge();
   navigate();
   const done = () => setTimeout(() => $('#splash').classList.add('done'), 1250);
   document.readyState === 'complete' ? done() : addEventListener('load', done);
