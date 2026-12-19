@@ -371,6 +371,27 @@ input[type=range]{width:100%;accent-color:var(--ink);height:22px}
 .slot-st{display:flex}.slot-st:empty{display:none}
 
 @media(max-width:980px){.stack{padding-bottom:140px}}
+
+/* ---- desk view ---- */
+.v-dark{--v-in:#0c0c0f;--v-board:#1c1c21;--v-hs:#34343b;--v-part:#2d2d34;--v-part2:#4a4a54;--v-line:rgba(255,255,255,.24);--v-gpu:#222227;--v-gpu2:#37373e;--v-psu:#1b1b1f;--v-fin:rgba(255,255,255,.14);--v-txt:#8e8e93;--v-floor:rgba(0,0,0,.55)}
+.vs-tabs-wrap{display:flex;justify-content:center;margin-bottom:12px}
+.vs-stack{position:relative;transition:height .75s var(--ease)}
+.vs-stack>.viz{transition:opacity .6s var(--ease),visibility .6s}
+.desk-host{position:absolute;left:0;right:0;top:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s var(--ease) .1s,visibility .7s}
+.vs-stack.desk .desk-host{position:relative;opacity:1;visibility:visible;pointer-events:auto}
+.vs-stack.desk>.viz{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;height:auto;max-height:none}
+.desk-art{border-radius:20px;overflow:hidden;aspect-ratio:1000/640;background:var(--bg2);position:relative}
+.desk-art svg{width:100%;height:100%;display:block}
+.desk-art .dk-night-ov{opacity:0;transition:opacity .9s var(--ease)}
+.desk-host.night .dk-night-ov{opacity:.62}
+.desk-art .dk-glow{opacity:0;transition:opacity .9s var(--ease) .1s}
+.desk-host.night .dk-glow{opacity:1}
+.desk-night{position:absolute;right:12px;top:12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:color-mix(in srgb,var(--surface) 78%,transparent)}
+.desk-cap{font-size:12px;color:var(--ink3);margin:12px 4px 2px;line-height:1.5;text-align:center}
+.desk-empty{height:100%;display:grid;place-content:center;gap:6px;text-align:center;color:var(--ink2);padding:24px}.desk-empty b{color:var(--ink);font-weight:500}
+@media(min-width:981px){.vs-stack.desk .viz{max-height:none}}
+.viz-card:has(.vs-stack.desk){padding-top:clamp(8px,2vw,22px)!important}
+
 /* modal + toast */
 #modal-root .back{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .4s}
 #modal-root .back.show{opacity:1}
@@ -704,26 +725,19 @@ const keySpec = i => KEYSPEC[i.cat](i);
 const PC_DEFS = [
   ['spark', 'Spark', 'Entry', '1080p', 'Your first real gaming PC. Quiet, compact and ready for esports and popular free-to-play games.', ['i3-12100f', 'rx-6600', 'h610m-hdv', 'd4-16-3200', 'laminar', 'p12-3', 'nv3-500', 'cx550', 'q300l']],
   ['ember', 'Ember', 'Entry', '1080p', 'Fast six-core AMD processor with a modern RTX card. A big step up from any console at this price.', ['r5-5500', 'rtx-5050', 'b550m-hdv', 'd4-16-3200', 'wraith', 'p12-3', 'p3plus-1tb', 'a650bn', 'air903']],
-  ['pulse', 'Pulse', 'Entry', '1080p', 'Balanced 1080p gaming with 32 GB of memory so everything stays smooth while Discord and a browser run alongside.', ['i5-12400f', 'rx-7600', 'b660m-d4', 'd4-32-3200', 'laminar', 'fan-none', 'p3plus-1tb', 'a650bn', 'h5flow']],
   ['drift', 'Drift', 'Mainstream', '1080p', 'A 12 GB graphics card and the efficient Ryzen 5 5600 make this the budget pick for ultra settings at 1080p.', ['r5-5600', 'arc-b580', 'b550m-hdv', 'd4-32-3200', 'ak400', 'fan-none', 'sn580-1tb', 'a650bn', 'air903']],
   ['vertex', 'Vertex', 'Mainstream', '1080p', 'AM5 platform with DDR5 and a clear upgrade path. Built for 144 Hz+ 1080p gaming and DLSS.', ['r5-7500f', 'rtx-5060', 'b650m-hdv', 'd5-32-6000', 'ak400', 'fan-none', 'sn580-1tb', 'a650bn', 'popair']],
   ['aero', 'Aero', 'Mainstream', '1440p', 'Ten-core Intel power and a 16 GB graphics card. Comfortable 1440p without breaking the bank.', ['i5-14400f', 'rx-9060xt', 'b760m-a', 'd5-32-6000', 'pa120', 'fan-none', 'sn850x-1tb', 'mwe750', 'lancool216']],
   ['cadence', 'Cadence', 'Mainstream', '1440p', 'Sixteen gigabytes of fast GDDR7 and a Ryzen 5 7500F. Efficient, cool and quiet in a white case.', ['r5-7500f', 'rtx-5060ti', 'b650m-a-wifi', 'd5-32-6000', 'pa120', 'fan-none', 'sn580-1tb', 'mwe750', 'h5flow']],
-  ['lumen', 'Lumen', 'Mainstream', '1440p', 'Zen 5 efficiency and an RTX 5070 for high-refresh 1440p with ray tracing in reach.', ['r5-9600x', 'rtx-5070', 'b650m-a-wifi', 'd5-32-6000', 'pa120', 'fan-none', 'sn850x-1tb', 'mwe750', '4000d']],
   ['orbit', 'Orbit', 'Mainstream', '1440p', 'A value-focused AM4 build with a 3D V-Cache CPU and a 16 GB RX 7800 XT. Ideal if you love strong raw performance per euro.', ['r7-5700x3d', 'rx-7800xt', 'b550-tomahawk', 'd4-32-3600', 'ak400', 'fan-none', 'sn850x-1tb', 'rm750e', '4000d']],
-  ['contour', 'Contour', 'Mainstream', '1440p', 'Unlocked 14-core Intel processor with a 240 mm liquid cooler and a quick RX 9070.', ['i5-14600k', 'rx-9070', 'z790-tomahawk', 'd5-32-6000', 'lf3-240', 'fan-none', 'sn850x-1tb', 'rm750e', '4000d']],
   ['meridian', 'Meridian', 'High-end', '1440p', 'A refined 1440p high-refresh machine. Quiet dual-tower cooling and plenty of VRAM for the next few years.', ['r7-9700x', 'rx-9070', 'b650-aorus-elite', 'd5-32-6000-cl30', 'pa120', 'fan-none', 'sn850x-1tb', 'rm750e', 'popair']],
   ['nova', 'Nova', 'High-end', '1440p', 'Ryzen 7 7800X3D paired with an RX 9070 XT. Frame rates that stay locked in CPU-heavy games.', ['r7-7800x3d', 'rx-9070xt', 'b650-aorus-elite', 'd5-32-6000-cl30', 'lf3-360', 'fan-none', 'sn850x-2tb', 'rm850e', 'north']],
   ['apex', 'Apex', 'High-end', '4K', 'The entry ticket to 4K: an RTX 5070 Ti with a Gen 5-ready platform and a 360 mm cooler.', ['r7-9700x', 'rtx-5070ti', 'b850-tuf', 'd5-32-6000-cl30', 'lf3-360', 'fan-none', '990pro-2tb', 'rm850e', '5000d']],
-  ['zenith', 'Zenith', 'High-end', '1440p', 'A powerhouse for gaming and creating. Twenty Intel cores, fast DDR5-7200 and a quiet 360 mm AIO.', ['i7-14700k', 'rx-9070xt', 'z790-tomahawk', 'd5-32-7200', 'lf3-360', 'fan-none', '990pro-2tb', 'rm850e', 'lancool216']],
   ['atlas', 'Atlas', 'High-end', '4K', 'The 9800X3D is the fastest gaming CPU you can buy. Add an RTX 5070 Ti and 4K gaming just works.', ['r7-9800x3d', 'rtx-5070ti', 'x870e-tomahawk', 'd5-32-6000-cl30', 'lf3-360', 'fan-none', 'sn850x-2tb', 'rm850e', '5000d']],
   ['cube', 'Cube', 'High-end', '1440p', 'Small-form-factor 1440p performance in a white mini-ITX case that fits on any desk.', ['r7-9700x', 'rx-9070', 'b650e-i', 'd5-32-6000-cl30', 'ax120', 'fan-none', 'sn850x-1tb', 'sf750', 'nr200p']],
-  ['cube-pro', 'Cube Pro', 'High-end', '4K', 'The same compact footprint with 4K muscle: Ryzen 7 9800X3D, RTX 5070 Ti and a liquid cooler.', ['r7-9800x3d', 'rtx-5070ti', 'b650e-i', 'd5-32-6000-cl30', 'lf3-240', 'fan-none', '990pro-2tb', 'sf750', 'nr200p']],
   ['summit', 'Summit', 'Enthusiast', '4K', 'A no-nonsense 4K gaming rig with an RTX 5080, 64 GB of memory and a gen-5 platform.', ['r7-9800x3d', 'rtx-5080', 'x870e-tomahawk', 'd5-64-6000', 'lf3-360', 'fan-none', '990pro-2tb', 'rm850e', '5000d']],
   ['titan', 'Titan', 'Enthusiast', '4K', 'Intel Core Ultra 7 with an RTX 5080 behind glass. LCD-equipped liquid cooling and ARGB fans.', ['u7-265k', 'rtx-5080', 'z890-aorus-elite', 'd5-32-7200', 'kraken-360', 'sl-inf-3', '990pro-2tb', 'rm1000x', 'o11evo']],
-  ['obsidian', 'Obsidian', 'Enthusiast', '4K', 'Flagship Intel i9 with 4 TB of storage and 64 GB of overclocked DDR5. Built for gaming and streaming at once.', ['i9-14900k', 'rtx-5080', 'z790-tomahawk', 'd5-64-6600', 'kraken-360', 'sl-inf-3', '990pro-4tb', 'rm1000x', 'o11evo']],
-  ['monolith', 'Monolith', 'Enthusiast', '4K', 'Sixteen Zen 5 cores, the RTX 5090 and 96 GB of memory. For people who want zero compromises.', ['r9-9950x3d', 'rtx-5090', 'x870e-strix', 'd5-96-6000', 'kraken-360', 'sl-inf-3', '990pro-4tb', 'hx1200i', 'o11evo']],
-  ['sovereign', 'Sovereign', 'Enthusiast', '4K', 'The fastest gaming CPU and the fastest GPU, with a Gen 5 SSD. Ultimate 4K at high refresh rates.', ['r7-9800x3d', 'rtx-5090', 'x870e-strix', 'd5-64-6600', 'lf3-360', 'rs120-3', 't700-2tb', 'rm1000x', '5000d']]
+  ['monolith', 'Monolith', 'Enthusiast', '4K', 'Sixteen Zen 5 cores, the RTX 5090 and 96 GB of memory. For people who want zero compromises.', ['r9-9950x3d', 'rtx-5090', 'x870e-strix', 'd5-96-6000', 'kraken-360', 'sl-inf-3', '990pro-4tb', 'hx1200i', 'o11evo']]
 ];
 const partsOf = b => Object.fromEntries(KEYS.map(k => [k, b && b[k] && BYID[k][b[k]] ? BYID[k][b[k]] : null]));
 const sumPrice = P => KEYS.reduce((s, k) => s + (P[k] ? P[k].price : 0), 0);
@@ -1119,6 +1133,191 @@ class PCViz {
 }
 
 /* =====================================================================
+   DESK VIEW: a realistic "on your desk" render of the configured PC.
+   Uses the same part data as the illustration: the real parts are drawn
+   inside the glass side panel, the case colour/size come from the case.
+   ===================================================================== */
+const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const shade = (h, p) => {
+  const f = p < 0 ? 0 : 255, t = Math.abs(p);
+  return '#' + hex2rgb(h).map(v => Math.round(v + (f - v) * t).toString(16).padStart(2, '0')).join('');
+};
+const lumOf = h => { const [r, g, b] = hex2rgb(h); return .299 * r + .587 * g + .114 * b; };
+function caseClass(c) {
+  if (c.forms.length === 1) return { W: 185, H: 292, D: 376, label: 'Mini-ITX cube case' };
+  if (c.forms.includes('ATX')) return c.id === 'o11evo' ? { W: 285, H: 465, D: 459, label: 'Mid tower, wide' } : { W: 220, H: 465, D: 440, label: 'ATX mid tower' };
+  return { W: 230, H: 385, D: 387, label: 'Micro tower' };
+}
+
+function deskSVG(P) {
+  const c = P.case;
+  if (!c) return '';
+  const S = .72, cl = caseClass(c), fin = c.finish, light = lumOf(fin) > 150;
+  const H = cl.H * S, fw = cl.W * S * .92, sw = cl.D * S * .46, dd = 12, m = 6;
+  const yb = 508, T = yb - H, xr = 962, x1 = xr - fw, x0 = x1 - sw;
+  const L = layout(P), f1 = n => n.toFixed(1);
+  const win = (u, v) => `${f1(x0 + m + u * (sw - 2 * m))},${f1(T - dd + m + u * dd + v * (H - 2 * m))}`;
+
+  /* interior mapping (mirrored: the case front faces right in this view) */
+  const sx = (sw - 2 * m) / 488, sy = (H - 2 * m) / 594, bsh = -dd * sx / sw;
+  const mat = `matrix(${f1(-sx)} ${bsh.toFixed(4)} 0 ${sy.toFixed(4)} ${f1(x1 - m + sx * 56)} ${f1(T + m - sy * 46 - bsh * 56)})`;
+  const clipPts = [win(0, 0), win(1, 0), win(1, 1), win(0, 1)].join(' ');
+  const tint = /Acrylic/.test(c.panel) ? .3 : .16;
+
+  /* PC body: top, side frame, front */
+  const top = `<polygon points="${x1},${T} ${xr},${T} ${f1(x0 + fw)},${T - dd} ${x0},${T - dd}" fill="url(#dkTop)"/>`;
+  const topVents = [0, 1, 2, 3, 4, 5].map(i => `<path d="M${f1(x1 + 14 + i * 3 + (x0 - x1) * .05)} ${f1(T - 2 - i * .8)}h${f1(fw * .55)}" stroke="rgba(0,0,0,.13)" stroke-width="1.4" stroke-linecap="round" fill="none" transform="translate(${-i * 6},0)"/>`).join('');
+  const sideFrame = `<polygon points="${x0},${T - dd} ${x1},${T} ${x1},${yb} ${x0},${yb - dd}" fill="${shade(fin, -.06)}"/>`;
+  const sideLine = `<path d="M${x0} ${T - dd}L${x1} ${T}" stroke="rgba(255,255,255,${light ? .6 : .14})" stroke-width="1"/>`;
+
+  let front = `<rect x="${x1}" y="${T}" width="${f1(fw)}" height="${f1(H)}" rx="2.5" fill="url(#dkFront)"/>`;
+  const mx = x1 + 8, my = T + 12, mw = fw - 16, mh = H - 24;
+  if (c.id === 'north') {
+    let slats = '';
+    const n = 11, sl = mw / n;
+    for (let i = 0; i < n; i++) slats += `<rect x="${f1(mx + i * sl)}" y="${my}" width="${f1(sl - 1.2)}" height="${f1(mh)}" fill="${i % 2 ? '#a07650' : '#94693f'}"/>`;
+    front += `<g>${slats}<rect x="${mx}" y="${my}" width="${f1(mw)}" height="${f1(mh)}" fill="url(#dkWoodShade)"/></g>`;
+  } else {
+    front += `<rect x="${f1(mx)}" y="${my}" width="${f1(mw)}" height="${f1(mh)}" rx="2" fill="${shade(fin, light ? -.5 : -.55)}"/><rect x="${f1(mx)}" y="${my}" width="${f1(mw)}" height="${f1(mh)}" rx="2" fill="url(#dkMesh)"/>`;
+    const nF = Math.min(3, L.frontN || (cl.W < 200 ? 0 : 2));
+    for (let i = 0; i < nF; i++) {
+      const cy = my + mh * (i + .5) / nF, r = Math.min(mw * .42, mh / nF * .46);
+      front += `<circle cx="${f1(mx + mw / 2)}" cy="${f1(cy)}" r="${f1(r)}" fill="rgba(0,0,0,.28)" stroke="rgba(255,255,255,.05)"/><circle cx="${f1(mx + mw / 2)}" cy="${f1(cy)}" r="${f1(r * .22)}" fill="rgba(0,0,0,.4)"/>`;
+    }
+  }
+  front += `<circle cx="${f1(x1 + fw - 12)}" cy="${f1(T + 6)}" r="2.6" fill="${shade(fin, light ? -.25 : .25)}"/><rect x="${f1(x1 + fw - 1.5)}" y="${T}" width="1.5" height="${f1(H)}" fill="rgba(255,255,255,${light ? .5 : .1})"/>`;
+  const feet = [x0 + 14, xr - 20].map(x => `<rect x="${f1(x)}" y="${yb}" width="12" height="5" rx="1.5" fill="#17171a"/>`).join('');
+
+  /* interior seen through the glass (real parts, forced to the dark palette) */
+  const interior = `<g clip-path="url(#dkClip)"><rect x="${x0}" y="${T - dd}" width="${f1(sw)}" height="${f1(H + dd)}" fill="#0a0a0c"/><g class="v-dark" transform="${mat}">${sceneSVG(P, L, { mini: true })}</g></g>
+    <polygon points="${clipPts}" fill="rgba(8,8,12,${tint})"/>
+    <polygon points="${win(0, 0)} ${win(.5, 0)} ${win(0, .72)}" fill="#fff" opacity=".075"/>
+    <polygon points="${win(.6, 0)} ${win(.72, 0)} ${win(.2, 1)} ${win(.08, 1)}" fill="#fff" opacity=".05"/>
+    <polygon points="${clipPts}" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/>`;
+
+  /* monitor */
+  const mW = 439, mH = 247, mcx = 372, mT = 138, mL = mcx - mW / 2;
+  const monitor = `
+    <ellipse cx="${mcx}" cy="486" rx="120" ry="9" fill="rgba(0,0,0,.25)" filter="url(#dkBlur)"/>
+    <path d="M${mcx - 14} ${mT + mH + 6}h28l5 86h-38z" fill="url(#dkMetal)"/>
+    <path d="M${mcx - 96} 482c0-8 40-12 96-12s96 4 96 12c0 4-40 7-96 7s-96-3-96-7z" fill="url(#dkMetal)"/>
+    <rect x="${mL - 5}" y="${mT - 5}" width="${mW + 10}" height="${mH + 11}" rx="9" fill="#0f0f11"/>
+    <rect x="${mL - 5}" y="${mT - 5}" width="${mW + 10}" height="${mH + 11}" rx="9" fill="none" stroke="rgba(255,255,255,.12)"/>`;
+  const screen = `
+    <clipPath id="dkScr"><rect x="${mL}" y="${mT}" width="${mW}" height="${mH}" rx="3"/></clipPath>
+    <g clip-path="url(#dkScr)">
+      <rect x="${mL}" y="${mT}" width="${mW}" height="${mH}" fill="url(#dkSky)"/>
+      <circle cx="${mL + 300}" cy="${mT + 150}" r="120" fill="url(#dkSun)"/>
+      <circle cx="${mL + 300}" cy="${mT + 152}" r="22" fill="#ffe3b8"/>
+      <path d="M${mL} ${mT + 170}l60-46 40 28 70-62 60 52 48-30 62 44 50-24 49 38V${mT + mH}H${mL}z" fill="#47345e"/>
+      <path d="M${mL} ${mT + 200}l70-34 50 24 80-44 70 40 60-26 109 48V${mT + mH}H${mL}z" fill="#2a2145"/>
+      <path d="M${mL} ${mT + 228}c80-18 160-6 240-14s140 6 199 0V${mT + mH}H${mL}z" fill="#150f26"/>
+      ${[40, 70, 110, 330, 380, 410].map((x, i) => `<path d="M${mL + x} ${mT + mH}l${i % 2 ? 7 : 9}-${32 + i * 3}l${i % 2 ? 7 : 9} ${32 + i * 3}z" fill="#0b0818"/>`).join('')}
+      <circle cx="${mL + mW / 2}" cy="${mT + mH / 2}" r="9" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><path d="M${mL + mW / 2 - 14} ${mT + mH / 2}h8M${mL + mW / 2 + 6} ${mT + mH / 2}h8M${mL + mW / 2} ${mT + mH / 2 - 14}v8M${mL + mW / 2} ${mT + mH / 2 + 6}v8" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>
+      <polygon points="${mL},${mT} ${mL + 190},${mT} ${mL + 60},${mT + mH} ${mL},${mT + mH}" fill="#fff" opacity=".045"/>
+    </g>`;
+
+  /* desk accessories */
+  const kbX = 196, kbY = 526;
+  const keys = (() => { let k = ''; for (let r = 0; r < 5; r++) for (let i = 0; i < 22; i++) k += `<rect x="${i * 15.2}" y="${r * 15}" width="13" height="12.5" rx="2.4"/>`; return k; })();
+  const accessories = `
+    <rect x="112" y="514" width="520" height="72" rx="10" fill="#2a2a30"/>
+    <rect x="112" y="514" width="520" height="72" rx="10" fill="none" stroke="rgba(255,255,255,.08)"/><rect x="112" y="514" width="520" height="2" rx="1" fill="rgba(255,255,255,.1)"/>
+    <ellipse cx="${kbX + 168}" cy="${kbY + 47}" rx="195" ry="9" fill="rgba(0,0,0,.28)" filter="url(#dkBlur)"/>
+    <g transform="translate(${kbX},${kbY}) scale(1,.4)"><rect x="-8" y="-8" width="350" height="92" rx="9" fill="#18181b"/><g fill="#55555e">${keys}</g></g>
+    <rect x="${kbX - 8}" y="${kbY + 29}" width="350" height="3" fill="rgba(0,0,0,.35)" opacity=".4"/>
+    <g transform="translate(580,552)"><ellipse cx="0" cy="12" rx="17" ry="6" fill="rgba(0,0,0,.3)" filter="url(#dkBlur)"/><path d="M-12 8c-1-14 2-20 12-20s13 6 12 20c0 6-5 9-12 9s-12-3-12-9z" fill="url(#dkMouse)"/><path d="M0 -12v12" stroke="rgba(0,0,0,.35)"/></g>`;
+  const lamp = `
+    <ellipse cx="116" cy="494" rx="36" ry="8" fill="rgba(0,0,0,.28)" filter="url(#dkBlur)"/>
+    <ellipse cx="116" cy="490" rx="30" ry="7" fill="#2a2a2f"/><rect x="86" y="484" width="60" height="6" rx="3" fill="#2a2a2f"/>
+    <path d="M116 486L98 356L150 306" stroke="#2c2c31" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M136 296q40-14 62 24l-30 14q-18-20-32-38z" fill="#35353b"/><path d="M136 296q40-14 62 24" stroke="rgba(255,255,255,.18)" fill="none"/>`;
+  const plant = `
+    <ellipse cx="640" cy="486" rx="22" ry="5" fill="rgba(0,0,0,.2)" filter="url(#dkBlur)"/>
+    <path d="M624 458h32l-4 28h-24z" fill="#e8e4de"/><path d="M624 458h32" stroke="rgba(0,0,0,.12)"/>
+    <g fill="#5f8a63"><path d="M640 458c-18-6-26-24-22-40 14 8 22 22 22 40z"/><path d="M640 458c4-20 16-34 32-40-2 18-12 34-32 40z" fill="#4e7a54"/><path d="M640 458c-4-26 0-44 10-58 6 20 2 40-10 58z" fill="#6b9a70"/></g>`;
+
+  /* desk */
+  let grain = '';
+  for (let i = 0; i < 16; i++) { const y = 466 + i * 9.4 + (i % 3) * 2; grain += `<path d="M0 ${f1(y)}C250 ${f1(y - 4 + (i % 4))} 520 ${f1(y + 5 - (i % 3))} 1000 ${f1(y - 2)}" stroke="#8a6a44" stroke-opacity="${(.05 + (i % 4) * .015).toFixed(3)}" stroke-width="${i % 5 ? 1 : 2}" fill="none"/>`; }
+
+  return `<svg viewBox="0 0 1000 640" role="img" aria-label="Your PC on a desk next to a monitor, keyboard and mouse" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="dkWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efece7"/><stop offset="1" stop-color="#d6d1c8"/></linearGradient>
+    <linearGradient id="dkLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="dkWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b88a"/><stop offset=".5" stop-color="#cfa97a"/><stop offset="1" stop-color="#c29c6b"/></linearGradient>
+    <linearGradient id="dkEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b78f5e"/><stop offset="1" stop-color="#8f6b42"/></linearGradient>
+    <linearGradient id="dkMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d8d93"/><stop offset=".5" stop-color="#c9c9ce"/><stop offset="1" stop-color="#85858b"/></linearGradient>
+    <linearGradient id="dkSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a52"/><stop offset=".55" stop-color="#7a5b8d"/><stop offset="1" stop-color="#f0a068"/></linearGradient>
+    <radialGradient id="dkSun"><stop offset="0" stop-color="#ffd7a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd7a0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="dkTop" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${shade(fin, light ? .25 : .22)}"/><stop offset="1" stop-color="${shade(fin, .08)}"/></linearGradient>
+    <linearGradient id="dkFront" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${shade(fin, .1)}"/><stop offset="1" stop-color="${shade(fin, -.1)}"/></linearGradient>
+    <linearGradient id="dkMouse" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4a52"/><stop offset="1" stop-color="#26262b"/></linearGradient>
+    <linearGradient id="dkWoodShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+    <linearGradient id="dkCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></linearGradient>
+    <radialGradient id="dkScreenGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e89a62" stop-opacity=".5"/><stop offset="1" stop-color="#e89a62" stop-opacity="0"/></radialGradient>
+    <pattern id="dkMesh" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".95" fill="rgba(0,0,0,.45)"/></pattern>
+    <filter id="dkBlur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+    <clipPath id="dkClip"><polygon points="${clipPts}"/></clipPath>
+  </defs>
+
+  <rect width="1000" height="455" fill="url(#dkWall)"/>
+  <polygon points="60,0 280,0 470,455 130,455" fill="url(#dkLight)" opacity=".5"/>
+  <polygon points="330,0 380,0 560,455 500,455" fill="url(#dkLight)" opacity=".28"/>
+  <rect y="436" width="1000" height="22" fill="rgba(0,0,0,.1)" filter="url(#dkBlur)"/>
+  <rect y="455" width="1000" height="157" fill="url(#dkWood)"/>${grain}
+  <rect y="455" width="1000" height="2" fill="rgba(255,255,255,.3)"/>
+  <rect y="610" width="1000" height="30" fill="url(#dkEdge)"/><rect y="610" width="1000" height="1.5" fill="rgba(255,255,255,.4)"/>
+
+  ${plant}${lamp}${accessories}${monitor}
+
+  <ellipse cx="${f1((x0 + xr) / 2)}" cy="${yb + 5}" rx="${f1((xr - x0) / 2 + 22)}" ry="10" fill="rgba(0,0,0,.34)" filter="url(#dkBlur)"/>
+  ${feet}${sideFrame}${top}${topVents}${front}${sideLine}
+
+  <rect class="dk-night-ov" width="1000" height="640" fill="#070b1c"/>
+  ${screen}
+  ${interior}
+  <g class="dk-glow" pointer-events="none">
+    <ellipse cx="${mcx}" cy="540" rx="330" ry="80" fill="url(#dkScreenGlow)"/>
+    <polygon points="150,322 206,322 330,455 84,455" fill="url(#dkCone)"/>
+    <ellipse cx="170" cy="324" rx="12" ry="5" fill="#fff4dc"/>
+  </g>
+  </svg>`;
+}
+
+/** Adds the "Components / On your desk" switch above a viz card. */
+function mountViewSwitch(wrap, stack, getP) {
+  wrap.innerHTML = `<div class="tabs vs-tabs" role="tablist"><button type="button" class="on" data-m="parts">Components</button><button type="button" data-m="desk">On your desk</button></div>`;
+  const host = $('.desk-host', stack);
+  host.innerHTML = `<div class="desk-art"></div><button type="button" class="desk-night btn sm" aria-pressed="false">☾ Night</button><div class="desk-cap"></div>`;
+  const art = $('.desk-art', host), cap = $('.desk-cap', host), nbtn = $('.desk-night', host);
+  let mode = 'parts', timer = 0;
+  function paint() {
+    const P = getP();
+    if (!P.case) { art.innerHTML = '<div class="desk-empty"><b>Choose a case first</b><span>Your PC appears on the desk as soon as it has a case.</span></div>'; cap.textContent = ''; return; }
+    art.innerHTML = deskSVG(P);
+    cap.textContent = `Illustrative render, not a photo. ${caseClass(P.case).label}, approximate size shown to scale next to a 27" monitor.`;
+  }
+  function set(m) {
+    if (m === mode) return;
+    const h0 = stack.offsetHeight;
+    mode = m;
+    if (m === 'desk') paint();
+    stack.classList.toggle('desk', m === 'desk');
+    $$('.vs-tabs button', wrap).forEach(b => b.classList.toggle('on', b.dataset.m === m));
+    const h1 = stack.offsetHeight;
+    stack.style.height = h0 + 'px'; void stack.offsetHeight; stack.style.height = h1 + 'px';
+    clearTimeout(timer); timer = setTimeout(() => { stack.style.height = ''; }, 800);
+  }
+  wrap.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) set(b.dataset.m); });
+  nbtn.addEventListener('click', () => {
+    const n = host.classList.toggle('night');
+    nbtn.textContent = n ? '☀ Day' : '☾ Night'; nbtn.setAttribute('aria-pressed', n);
+  });
+  return { set, update() { if (mode === 'desk') paint(); }, get mode() { return mode; } };
+}
+
+/* =====================================================================
    5. APP: shared UI helpers
    ===================================================================== */
 let cleanups = [];
@@ -1464,7 +1663,7 @@ function viewPC(id) {
         <div style="display:flex;gap:8px;margin-top:16px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" type="button" data-cmp="${pc.id}"><span class="lbl">Compare</span></button><a class="btn primary" href="#/builder/${pc.id}">Customise in builder</a></div></div>
     </div>
     <div class="split">
-      <div class="sticky"><div class="viz-card"><div id="pcViz"></div></div></div>
+      <div class="sticky"><div class="vs-tabs-wrap"></div><div class="viz-card"><div class="vs-stack"><div id="pcViz"></div><div class="desk-host"></div></div></div></div>
       <div>
         <div class="sub-head" style="margin-bottom:14px"><div><h2 style="font-size:24px">Inside this PC</h2><div class="muted tiny">Select a component to zoom in on it.</div></div><button class="btn sm" type="button" id="fullView">Full view</button></div>
         <div class="comp-list" id="compList">${EXPLORER_ORDER.map(k => { const it = P[k]; return `<div class="comp-row" data-k="${k}"><button class="comp-head" type="button" aria-expanded="false"><span class="slot-ico">${ICON[k]}</span><span class="slot-txt"><small>${CATS[k].label}</small><b>${esc(it.name)}</b></span><span class="slot-price">${fmt(it.price)}</span><i class="chev"></i></button><div class="acc"><div class="acc-in">${specPanelHTML(it)}</div></div></div>`; }).join('')}</div>
@@ -1476,8 +1675,10 @@ function viewPC(id) {
   let cur = null;
   const viz = new PCViz($('#pcViz'), { onSelect: k => select(k) });
   viz.set(P);
+  const vs = mountViewSwitch($('.vs-tabs-wrap'), $('.vs-stack'), () => P);
   function select(k) {
     cur = k;
+    if (k && vs.mode === 'desk') vs.set('parts');
     $$('.comp-row').forEach(r => {
       const on = r.dataset.k === k;
       r.classList.toggle('open', on); $('.acc', r).classList.toggle('open', on); $('.comp-head', r).setAttribute('aria-expanded', on);
@@ -1510,7 +1711,7 @@ function viewBuilder(arg) {
     <div class="page-head"><span class="eyebrow reveal">PC Builder</span><h1 class="reveal" style="--d:1">Build it your way.</h1><p class="lead reveal" style="--d:2">Choose each component and watch your PC take shape. Price and compatibility update with every change.</p></div>
     <div class="split">
       <div class="sticky sum-wrap">
-        <div class="viz-card"><div id="bViz"></div></div>
+        <div class="vs-tabs-wrap"></div><div class="viz-card"><div class="vs-stack"><div id="bViz"></div><div class="desk-host"></div></div></div>
         <div class="card sum-card">
           <div class="sum-top"><div><div class="eyebrow">Total price</div><div class="total" id="total">€0</div></div><span class="pill" id="cPill"></span></div>
           <div class="progress"><i id="prog"></i></div>
@@ -1531,6 +1732,7 @@ function viewBuilder(arg) {
 
   bViz = new PCViz($('#bViz'), { ghosts: true, onSelect: k => { if (!k) closeSlot(); else openSlot(k); } });
   bIns = mountInsights($('#insights'), { res: '1440p', order: BUILDER_ORDER });
+  const vs = mountViewSwitch($('.vs-tabs-wrap'), $('.vs-stack'), () => partsOf(B));
 
   const slotEl = k => $(`.slot[data-k="${k}"]`);
   function paintSlot(k) {
@@ -1588,6 +1790,7 @@ function viewBuilder(arg) {
     KEYS.forEach(paintSlot);
     if (openKey) paintPicker(openKey, false);
     bViz.set(P);
+    vs.update();
     if (focusKey) bViz.focus(focusKey);
     const tot = $('#total'), prev = Number(tot.dataset.v || 0);
     animateNumber(tot, parts); animateNumber($('#mTotal'), parts);
