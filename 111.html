@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forma | Your next PC. Built your way.</title>
+<meta name="description" content="Explore high-performance prebuilt gaming PCs or build your own, one component at a time, with live pricing, compatibility checks and FPS estimates.">
+<meta name="theme-color" content="#fbfbfd">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){try{var t=localStorage.getItem('forma.theme');if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
+</script>
+<style>
+/* ============ DESIGN TOKENS ============ */
+:root{
+  --bg:#fbfbfd;--bg2:#f2f2f5;--surface:#fff;--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#a1a1a6;
+  --line:rgba(0,0,0,.09);--line2:rgba(0,0,0,.05);
+  --accent:#0071e3;--ok:#1f9d57;--warn:#b7791f;--bad:#d1343f;
+  --shadow:0 1px 1px rgba(0,0,0,.03),0 12px 32px -10px rgba(0,0,0,.12);
+  --shadow2:0 30px 70px -24px rgba(0,0,0,.28);
+  --nav:rgba(251,251,253,.74);--r:22px;--ease:cubic-bezier(.2,.7,.2,1);--ease2:cubic-bezier(.65,0,.35,1);
+  --v-in:#f4f4f7;--v-board:#dcdce2;--v-hs:#bdbdc6;--v-part:#cfcfd6;--v-part2:#a6a6b0;--v-line:rgba(0,0,0,.22);
+  --v-gpu:#2c2c31;--v-gpu2:#3d3d44;--v-psu:#2a2a2f;--v-fin:rgba(0,0,0,.16);--v-txt:#6e6e73;--v-floor:rgba(0,0,0,.12);
+}
+[data-theme=dark]{
+  --bg:#050506;--bg2:#0e0e10;--surface:#151517;--ink:#f5f5f7;--ink2:#a1a1a6;--ink3:#6e6e73;
+  --line:rgba(255,255,255,.11);--line2:rgba(255,255,255,.05);
+  --accent:#2997ff;--ok:#32d17a;--warn:#f0b04a;--bad:#ff6a73;
+  --shadow:0 1px 1px rgba(0,0,0,.4),0 12px 32px -10px rgba(0,0,0,.7);
+  --shadow2:0 30px 70px -24px rgba(0,0,0,.9);--nav:rgba(5,5,6,.72);
+  --v-in:#0c0c0f;--v-board:#1c1c21;--v-hs:#34343b;--v-part:#2d2d34;--v-part2:#4a4a54;--v-line:rgba(255,255,255,.24);
+  --v-gpu:#222227;--v-gpu2:#37373e;--v-psu:#1b1b1f;--v-fin:rgba(255,255,255,.14);--v-txt:#8e8e93;--v-floor:rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .4s,color .4s}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+ul{list-style:none}
+svg.ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+::selection{background:var(--accent);color:#fff}
+.container{width:100%;max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.muted{color:var(--ink2)}.tiny{font-size:12.5px}
+.eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:500}
+h1,h2,h3,h4{letter-spacing:-.03em;line-height:1.08;font-weight:600}
+h2.big{font-size:clamp(32px,4.6vw,56px);letter-spacing:-.04em}
+.lead{font-size:clamp(17px,1.6vw,21px);color:var(--ink2);max-width:34em;line-height:1.5}
+
+/* ============ SPLASH / PROGRESS ============ */
+#splash{position:fixed;inset:0;background:var(--bg);z-index:200;display:grid;place-items:center;transition:opacity .7s var(--ease),visibility .7s}
+#splash.done{opacity:0;visibility:hidden}
+.splash-in{display:grid;gap:22px;justify-items:center}
+.splash-logo{width:54px;height:54px}
+.splash-logo rect{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:200;stroke-dashoffset:200;animation:draw 1.2s var(--ease) forwards}
+.splash-logo circle{fill:var(--ink);transform-origin:center;transform:scale(0);animation:pop .6s .7s var(--ease) forwards}
+.splash-bar{width:140px;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.splash-bar i{display:block;height:100%;width:0;background:var(--ink);animation:load 1.1s var(--ease2) forwards}
+.splash-word{font-weight:600;letter-spacing:-.03em;font-size:20px}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{to{transform:scale(1)}}@keyframes load{to{width:100%}}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:150;opacity:0;transition:width .45s var(--ease),opacity .3s}
+
+/* ============ NAV ============ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--nav);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid var(--line2);transition:background-color .4s}
+.nav-in{height:64px;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.04em}
+.logo svg{width:24px;height:24px}.logo rect{fill:none;stroke:var(--ink);stroke-width:2.6}.logo circle{fill:var(--ink)}
+.menu{display:flex;gap:4px;margin-left:auto;position:relative}
+.menu a{position:relative;z-index:1;padding:8px 16px;border-radius:999px;font-size:14.5px;color:var(--ink2);transition:color .3s}
+.menu a:hover,.menu a.on{color:var(--ink)}
+.nav-ind{position:absolute;top:0;height:100%;border-radius:999px;background:var(--bg2);border:1px solid var(--line2);transition:left .5s var(--ease),width .5s var(--ease),opacity .3s;opacity:0;z-index:0}
+.nav-tools{display:flex;align-items:center;gap:8px}
+.icon-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--ink2);position:relative;transition:background .3s,color .3s,transform .3s var(--ease)}
+.icon-btn:hover{background:var(--bg2);color:var(--ink);transform:scale(1.06)}
+.chip-btn{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13.5px;font-weight:500;transition:transform .3s var(--ease),opacity .3s}
+.chip-btn:hover{transform:translateY(-1px)}
+.badge-dot{position:absolute;top:3px;right:2px;min-width:16px;height:16px;border-radius:8px;background:var(--accent);color:#fff;font-size:10px;font-weight:600;display:grid;place-items:center;transform:scale(0);transition:transform .4s var(--ease)}
+.badge-dot.on{transform:scale(1)}
+.burger{display:none}
+.theme-sun{display:none}[data-theme=dark] .theme-sun{display:block}[data-theme=dark] .theme-moon{display:none}
+@media(max-width:900px){
+  .burger{display:grid}.chip-btn{display:none}
+  .nav-in{gap:8px}.nav-tools{margin-left:auto}
+  .menu{position:absolute;top:64px;left:0;right:0;flex-direction:column;margin:0;padding:0 18px;background:var(--bg);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;opacity:0;transition:max-height .55s var(--ease),opacity .35s,padding .55s var(--ease)}
+  .nav.open .menu{max-height:380px;opacity:1;padding:10px 18px 18px}
+  .menu a{padding:14px 12px;font-size:17px;border-radius:12px}.nav-ind{display:none}
+  .menu a.on{background:var(--bg2)}
+}
+
+/* ============ GENERIC UI ============ */
+main{padding-top:64px;min-height:100vh;transition:opacity .22s ease,transform .22s ease}
+main.out{opacity:0;transform:translateY(10px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font-weight:500;font-size:15px;white-space:nowrap;transition:transform .35s var(--ease),background .3s,box-shadow .35s,color .3s,border-color .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:transparent}
+.btn.accent{background:var(--accent);color:#fff;border-color:transparent}
+.btn.lg{padding:15px 28px;font-size:16px}.btn.sm{padding:8px 15px;font-size:13.5px}
+.btn.on{background:var(--ink);color:var(--bg)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn .ico{font-size:17px}
+.badge{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:500;background:var(--bg2);border:1px solid var(--line2);color:var(--ink2)}
+.badge.ghost{background:transparent}
+.card{background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);box-shadow:var(--shadow)}
+.price{font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+section.sec{padding:clamp(64px,9vw,128px) 0}
+.sec-head{max-width:820px;margin-bottom:clamp(32px,5vw,64px)}
+.sec-head h2{margin:12px 0 14px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
+.reveal.in{opacity:1;transform:none}
+.si{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;flex:none;color:#fff;transition:background .4s}
+.si svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.si-ok{background:var(--ok)}.si-warn{background:var(--warn)}.si-bad{background:var(--bad)}.si-pending{background:var(--ink3)}
+.t-ok{color:var(--ok)}.t-warn{color:var(--warn)}.t-bad{color:var(--bad)}.t-pending{color:var(--ink3)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 13px 6px 8px;border-radius:999px;font-size:13.5px;font-weight:500;background:var(--bg2);border:1px solid var(--line2);transition:all .4s}
+select,input[type=text],input[type=search]{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;width:100%;transition:border-color .3s,box-shadow .3s;appearance:none;-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23999' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:34px}
+select:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent);outline:0}
+input[type=range]{width:100%;accent-color:var(--ink);height:22px}
+.acc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.acc.open{grid-template-rows:1fr}.acc-in{overflow:hidden;min-height:0}
+.chev{width:9px;height:9px;border-right:1.8px solid var(--ink3);border-bottom:1.8px solid var(--ink3);transform:rotate(45deg);transition:transform .45s var(--ease);flex:none;margin:0 4px 3px}
+.open>.slot-row .chev,.open>.comp-head .chev,[aria-expanded=true] .chev{transform:rotate(225deg) translate(-2px,-2px)}
+.spin-ico{animation:spin 1s linear infinite}
+
+/* ============ HERO ============ */
+.hero{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:clamp(20px,4vw,64px);padding-top:clamp(28px,5vw,72px);padding-bottom:clamp(28px,5vw,72px);min-height:calc(100vh - 64px)}
+.hero h1{font-size:clamp(44px,5.7vw,80px);letter-spacing:-.055em;line-height:.98;margin:20px 0 24px}
+.hero h1 span{color:var(--ink3)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:36px 0 28px}
+.hero-meta{display:flex;gap:22px;flex-wrap:wrap;color:var(--ink2);font-size:14px}
+.hero-meta b{color:var(--ink);font-weight:600}
+.hero-viz{position:relative;will-change:transform}
+.hero-viz .viz{max-width:560px;margin:0 auto}
+.tour-tag{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:flex;gap:6px}
+.tour-tag i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:all .5s var(--ease)}
+.tour-tag i.on{width:22px;background:var(--ink)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0;text-align:left}.hero-viz{order:-1}.hero-viz .viz{max-width:420px}}
+
+/* feature tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tile{position:relative;padding:34px 30px 30px;border-radius:28px;background:var(--bg2);border:1px solid var(--line2);overflow:hidden;min-height:340px;display:flex;flex-direction:column;transition:transform .6s var(--ease),box-shadow .6s var(--ease),background .4s}
+.tile:hover{transform:translateY(-6px);box-shadow:var(--shadow2)}
+.tile .num{font-size:13px;color:var(--ink3);font-weight:500;letter-spacing:.1em}
+.tile h3{font-size:30px;margin:14px 0 12px}
+.tile p{color:var(--ink2);max-width:22em}
+.tile .more{margin-top:auto;display:flex;align-items:center;gap:8px;font-weight:500;padding-top:24px}
+.tile .more i{transition:transform .4s var(--ease);font-style:normal}.tile:hover .more i{transform:translateX(6px)}
+.tile .tile-art{position:absolute;right:-30px;bottom:-30px;font-size:190px;color:var(--ink);opacity:.045;transition:transform .8s var(--ease),opacity .6s}
+.tile:hover .tile-art{transform:scale(1.12) rotate(-6deg);opacity:.08}
+.tile.dark{background:var(--ink);color:var(--bg)}.tile.dark p,.tile.dark .num{color:color-mix(in srgb,var(--bg) 60%,transparent)}.tile.dark .tile-art{color:var(--bg)}
+@media(max-width:900px){.tiles{grid-template-columns:1fr}.tile{min-height:260px}}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px)}
+.trio h4{font-size:21px;margin:14px 0 8px}.trio p{color:var(--ink2);font-size:15.5px}
+.trio .ti{width:48px;height:48px;border-radius:14px;background:var(--bg2);border:1px solid var(--line2);display:grid;place-items:center;font-size:24px}
+@media(max-width:800px){.trio{grid-template-columns:1fr}}
+.band{margin:0 auto;border-radius:36px;background:var(--ink);color:var(--bg);padding:clamp(40px,7vw,90px);text-align:center;overflow:hidden;position:relative}
+.band h2{font-size:clamp(34px,5vw,64px);letter-spacing:-.045em}
+.band p{color:color-mix(in srgb,var(--bg) 62%,transparent);margin:16px auto 32px;max-width:30em}
+.band .btn.primary{background:var(--bg);color:var(--ink)}.band .btn{border-color:color-mix(in srgb,var(--bg) 25%,transparent);background:transparent;color:var(--bg)}.band .btn.primary{border-color:transparent;background:var(--bg);color:var(--ink)}
+
+/* ============ VISUALISATION ============ */
+.viz{position:relative;aspect-ratio:6/7;width:100%;user-select:none;-webkit-user-select:none}
+.viz-stage{position:absolute;inset:0;transform:perspective(1500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out;transform-style:preserve-3d}
+.viz svg{width:100%;height:100%;overflow:visible;display:block}
+.viz-stage svg{overflow:hidden}
+.viz .cam{transform-origin:0 0;transition:transform 1.1s var(--ease2)}
+.viz .part{transition:opacity .7s var(--ease)}
+.viz .scene.has-focus .part:not(.is-focus){opacity:.2}
+.viz .scene[data-focus="case"] .part:not(.is-focus){opacity:1}
+.viz .part .hl{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:7 6;opacity:0;transition:opacity .4s;pointer-events:none;vector-effect:non-scaling-stroke}
+.viz .part.is-focus .hl{opacity:1;animation:dash 1.4s linear infinite}
+.viz:not(.mini) .part:hover .hl{opacity:.55}
+.viz .part.is-focus:hover .hl{opacity:1}
+.viz .hit{fill:rgba(0,0,0,0);cursor:pointer}
+.viz.static .hit{pointer-events:none}
+.viz .part.enter{animation:partIn .9s var(--ease);transform-box:fill-box;transform-origin:center}
+@keyframes partIn{0%{opacity:0;transform:translateY(-18px) scale(.97)}100%{opacity:1;transform:none}}
+@keyframes dash{to{stroke-dashoffset:-26}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 3.2s linear infinite}
+.mini .spin{animation:none}.pc-card:hover .mini .spin{animation:spin 2.4s linear infinite}
+@media(prefers-reduced-motion:reduce){.spin,.pc-card:hover .mini .spin{animation:none!important}}
+.v-floor{fill:var(--v-floor);filter:blur(7px)}
+.v-feet{fill:var(--v-gpu)}
+.v-caseout{stroke:var(--v-line);stroke-width:1}
+.v-inner{fill:var(--v-in)}
+.v-shroud{fill:var(--v-board)}.v-shroudline{stroke:var(--v-line);stroke-width:1;fill:none}.v-vent{stroke:var(--v-line);stroke-width:1.6;stroke-linecap:round}
+.v-brand{font-size:9px;letter-spacing:.35em;fill:var(--ink3);font-weight:600}
+.v-board{fill:var(--v-board);stroke:var(--v-line);stroke-width:.6}
+.v-hs{fill:var(--v-hs)}.v-trace{stroke:var(--v-line);fill:none;stroke-width:1}
+.v-slot{fill:var(--v-gpu)}.v-sock{fill:var(--v-part2)}.v-ihs{fill:var(--v-part)}
+.v-txt{font-size:8.5px;fill:var(--v-txt);letter-spacing:.06em}.v-ctext{font-size:6.5px;fill:var(--v-txt);font-weight:600;letter-spacing:.04em}
+.v-gtxt{font-size:8px;fill:#fff;opacity:.7;letter-spacing:.14em;font-weight:600}.v-ptxt{font-size:13px;fill:#fff;opacity:.85;font-weight:600;letter-spacing:.02em}
+.v-ram{fill:var(--v-part2)}.v-ramtop{fill:var(--v-part)}.v-ramslot{fill:none;stroke:var(--v-line);stroke-width:1}
+.v-m2{fill:var(--v-gpu)}.v-screw{fill:var(--v-part)}
+.v-cooler{fill:var(--v-part);stroke:var(--v-line);stroke-width:.8}.v-fin{stroke:var(--v-fin);stroke-width:1}
+.v-fanring{fill:none;stroke:var(--v-line);stroke-width:1.6}.v-blade{fill:var(--v-part2);opacity:.9}.v-hub{fill:var(--v-gpu)}
+.v-rad{fill:var(--v-part);stroke:var(--v-line);stroke-width:.8}.v-tube{fill:none;stroke:var(--v-gpu);stroke-width:5;stroke-linecap:round}
+.v-pump{fill:var(--v-gpu2)}.v-pump2{fill:var(--v-gpu)}.v-lcd{fill:#0a0a0c;stroke:var(--v-part2);stroke-width:1}
+.v-gpu{fill:var(--v-gpu)}.v-gpu2{fill:var(--v-gpu2)}.v-bracket{fill:var(--v-part2)}
+.v-psu{fill:var(--v-psu);stroke:var(--v-line);stroke-width:.8}.v-cable{fill:none;stroke:var(--v-line);stroke-width:3;stroke-linecap:round}
+.v-drive{fill:var(--v-gpu2);stroke:var(--v-line);stroke-width:.8}
+.v-gloss{fill:#fff;opacity:.05}.v-gloss2{fill:#fff;opacity:.035}
+.ghost rect,.ghost circle{fill:none;stroke:var(--v-line);stroke-width:1.2;stroke-dasharray:4 4}
+.v-gtext{font-size:9px;fill:var(--ink3);letter-spacing:.1em;text-transform:uppercase;pointer-events:none}
+.viz-cap{position:absolute;left:14px;bottom:12px;max-width:calc(100% - 140px);padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line2);box-shadow:var(--shadow);font-size:12.5px;opacity:0;transform:translateY(8px);transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viz-cap.show{opacity:1;transform:none}
+.viz-reset{position:absolute;right:14px;bottom:10px;padding:8px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:500;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.viz-reset.show{opacity:1;transform:none;pointer-events:auto}
+.viz-hint{position:absolute;left:50%;top:-26px;transform:translateX(-50%);font-size:12px;color:var(--ink3);transition:opacity .5s;pointer-events:none;white-space:nowrap}
+.viz.focused .viz-hint{opacity:0}
+.viz-card{padding-top:clamp(34px,4vw,44px)!important;position:relative;border-radius:30px;background:radial-gradient(70% 55% at 50% 38%,var(--bg2),transparent 72%),var(--surface);border:1px solid var(--line2);box-shadow:var(--shadow);padding:clamp(8px,2vw,22px);overflow:hidden}
+
+/* ============ LISTING ============ */
+.page-head{padding:clamp(36px,6vw,72px) 0 clamp(20px,3vw,36px)}
+.page-head h1{font-size:clamp(38px,5.6vw,72px);letter-spacing:-.05em;margin:12px 0 14px}
+.listing{display:grid;grid-template-columns:280px 1fr;gap:clamp(20px,3vw,44px);align-items:start;padding-bottom:100px}
+.filters{position:sticky;top:84px;display:grid;gap:22px;padding:24px;border-radius:24px}
+.filters h4{font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.f-grp{display:grid;gap:9px}.f-grp label.l{font-size:12.5px;color:var(--ink2);font-weight:500}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{padding:7px 13px;border-radius:999px;font-size:13px;background:var(--bg2);border:1px solid var(--line2);color:var(--ink2);transition:all .35s var(--ease)}
+.seg button:hover{color:var(--ink);transform:translateY(-1px)}.seg button.on{background:var(--ink);color:var(--bg);border-color:transparent}
+.f-toggle{display:none}
+.results-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.pc-card{position:relative;border-radius:26px;background:var(--surface);border:1px solid var(--line2);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;animation:cardIn .7s var(--ease) both;animation-delay:calc(min(var(--i),12)*45ms);transition:transform .55s var(--ease),box-shadow .55s var(--ease)}
+.pc-card:hover{transform:translateY(-6px);box-shadow:var(--shadow2)}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+.pc-link{position:absolute;inset:0;z-index:1}
+.pc-thumb{background:radial-gradient(70% 60% at 50% 40%,var(--bg2),transparent 75%);padding:16px 40px 0;height:250px;display:grid;place-items:center}
+.pc-thumb .viz{height:100%;width:auto;aspect-ratio:auto}.pc-thumb svg{height:100%;width:auto;transition:transform .9s var(--ease)}
+.pc-card:hover .pc-thumb svg{transform:scale(1.05)}
+.pc-body{padding:4px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pc-tags{display:flex;gap:6px;flex-wrap:wrap}.pc-body h3{font-size:22px}
+.pc-body p{font-size:14px;color:var(--ink2);line-height:1.45;min-height:40px}
+.mini-specs{font-size:13px;color:var(--ink2);display:grid;gap:3px;padding:12px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.mini-specs li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini-specs b{color:var(--ink);font-weight:500}
+.pc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px}
+.pc-foot .price{font-size:24px}.pc-foot .btn{position:relative;z-index:2}
+.empty{grid-column:1/-1;text-align:center;padding:80px 20px;border:1px dashed var(--line);border-radius:26px;color:var(--ink2)}
+.empty h3{color:var(--ink);margin-bottom:8px}
+.tray{position:fixed;left:50%;bottom:22px;z-index:90;transform:translate(-50%,260%);opacity:0;pointer-events:none;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 20px;border-radius:999px;background:var(--ink);color:var(--bg);box-shadow:var(--shadow2);transition:transform .7s var(--ease);font-size:14px;max-width:calc(100vw - 24px)}
+.tray.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}.tray .btn{background:var(--bg);color:var(--ink);border:0;padding:9px 18px}.tray .x{color:var(--bg);opacity:.6;padding:6px 10px}
+@media(max-width:980px){
+  .listing{grid-template-columns:1fr}.filters{position:static;padding:0;border:0;box-shadow:none;background:none;gap:0}
+  .f-toggle{display:flex}.f-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+  .f-body.open{grid-template-rows:1fr}.f-body>div{overflow:hidden;min-height:0;display:grid;gap:20px}
+  .f-body.open>div{padding:20px;margin-top:12px;border-radius:22px;background:var(--surface);border:1px solid var(--line2)}
+}
+@media(min-width:981px){.f-body{display:block}.f-body>div{display:grid;gap:22px}}
+
+/* ============ PC DETAIL / BUILDER ============ */
+.crumb{display:inline-flex;align-items:center;gap:8px;color:var(--ink2);font-size:14px;margin:28px 0 10px;transition:color .3s,transform .3s var(--ease)}.crumb:hover{color:var(--ink);transform:translateX(-3px)}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.pc-top h1{font-size:clamp(36px,5vw,64px);letter-spacing:-.05em;margin:12px 0 10px}
+.pc-top .price{font-size:clamp(30px,3.6vw,46px)}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.sticky{position:sticky;top:84px}
+.comp-list{display:grid;gap:10px}
+.comp-row,.slot{border-radius:20px;background:var(--surface);border:1px solid var(--line2);transition:border-color .4s,box-shadow .5s var(--ease),transform .4s var(--ease);overflow:hidden}
+.comp-row:hover,.slot:hover{border-color:var(--line)}
+.comp-row.open,.slot.open{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:var(--shadow)}
+.comp-head,.slot-row{display:flex;align-items:center;gap:14px;width:100%;padding:14px 18px;text-align:left}
+.slot-row{padding:0;position:relative}.slot-head{display:flex;align-items:center;gap:14px;flex:1;min-width:0;padding:14px 18px;text-align:left}
+.slot-ico{width:42px;height:42px;border-radius:13px;background:var(--bg2);display:grid;place-items:center;font-size:23px;flex:none;color:var(--ink);transition:background .4s,color .4s,transform .5s var(--ease)}
+.open .slot-ico{background:var(--ink);color:var(--bg);transform:scale(1.05)}
+.slot-txt{flex:1;min-width:0;display:grid}.slot-txt small{font-size:12px;color:var(--ink2);letter-spacing:.02em}.slot-txt b{font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot-txt b.empty-t{color:var(--ink3);font-weight:400}
+.slot-price{font-weight:500;font-variant-numeric:tabular-nums;font-size:15px}
+.slot-x{width:30px;height:30px;border-radius:50%;margin-right:10px;color:var(--ink3);font-size:18px;display:grid;place-items:center;transition:background .3s,color .3s,opacity .3s,transform .3s var(--ease)}
+.slot-x:hover{background:var(--bg2);color:var(--bad);transform:rotate(90deg)}.slot-x.hid{display:none}
+.spec-panel{padding:6px 20px 22px}
+.spec-head{display:flex;align-items:center;gap:14px;padding:12px 0 8px}.spec-head h4{font-size:19px;margin-top:2px}.spec-head>div:nth-child(2){flex:1;min-width:0}.spec-head .price{font-size:20px}
+.thumb-ico{width:54px;height:54px;border-radius:16px;background:var(--bg2);display:grid;place-items:center;font-size:28px;flex:none}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:14px;animation:fadeUp .6s .1s var(--ease) both}
+.sp{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:14px}.sp span{color:var(--ink2)}.sp b{font-weight:500;text-align:right}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.stack{display:grid;gap:clamp(40px,6vw,88px);padding:56px 0 110px}
+.sub-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}.sub-head h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.04em}
+.panel{padding:clamp(20px,3vw,34px);border-radius:26px}
+.tabs{display:inline-flex;padding:4px;border-radius:999px;background:var(--bg2);border:1px solid var(--line2);gap:2px}
+.tabs button{padding:7px 18px;border-radius:999px;font-size:13.5px;color:var(--ink2);transition:all .4s var(--ease)}.tabs button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.fps-rows{display:grid;gap:14px;margin-top:22px}.fps-rows.calc{opacity:.35;filter:blur(1.5px)}.fps-rows{transition:opacity .3s,filter .3s}
+.fps-row{display:grid;grid-template-columns:minmax(120px,210px) 1fr 70px;gap:16px;align-items:center}
+.fps-row .g{font-weight:500;font-size:15px;display:grid}.fps-row .g small{color:var(--ink3);font-weight:400;font-size:12.5px}
+.bar{height:8px;border-radius:4px;background:var(--bg2);overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;background:var(--ink);width:var(--w);animation:grow 1s var(--ease) both;transition:width .8s var(--ease),background .4s}
+.bar i.c-low{background:var(--warn)}.bar i.c-bad{background:var(--bad)}
+@keyframes grow{from{width:0}}
+.fps-row b{text-align:right;font-variant-numeric:tabular-nums;font-size:17px;font-weight:600}.fps-row b small{font-weight:400;color:var(--ink3);font-size:11px;margin-left:3px}
+.note{font-size:12.5px;color:var(--ink3);margin-top:20px;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.chk-grid{display:grid;gap:12px}
+.chk-item{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--bg2);border:1px solid transparent;transition:border-color .4s,background .4s}
+.chk-item b{font-weight:500;font-size:14.5px;display:block}.chk-item span.m{font-size:13.5px;color:var(--ink2);display:block;margin-top:2px}
+.chk-item.st-bad{border-color:color-mix(in srgb,var(--bad) 45%,transparent)}.chk-item.st-warn{border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.power-big{font-size:42px;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.gauge{height:12px;border-radius:6px;background:var(--bg2);overflow:hidden;margin:16px 0 10px;position:relative}
+.gauge i{display:block;height:100%;border-radius:6px;background:var(--ok);width:var(--w);transition:width 1s var(--ease),background .5s}
+.gauge i.warn{background:var(--warn)}.gauge i.bad{background:var(--bad)}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line2);font-size:14.5px}.kv span{color:var(--ink2)}.kv b{font-weight:500}
+.bk{display:grid;gap:14px}.bk-row{display:grid;grid-template-columns:120px 1fr 80px;gap:14px;align-items:center;font-size:14px}.bk-row small{display:block;color:var(--ink3)}
+.bk-row .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}.bk-row b{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+@media(max-width:980px){.split{grid-template-columns:1fr}.sticky{position:static}.two{grid-template-columns:1fr}.spec-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.fps-row{grid-template-columns:1fr 60px;gap:6px 12px}.fps-row .bar{grid-column:1/-1;order:3}.bk-row{grid-template-columns:90px 1fr 64px}}
+
+/* builder specifics */
+.sum-card{margin-top:16px;padding:22px 24px;border-radius:24px;display:grid;gap:14px}
+.sum-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.total{font-size:clamp(34px,4vw,48px);font-weight:600;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1}
+.total.bump{animation:bump .5s var(--ease)}@keyframes bump{40%{transform:scale(1.045)}}
+.progress{height:4px;border-radius:2px;background:var(--bg2);overflow:hidden}.progress i{display:block;height:100%;background:var(--ink);width:0;transition:width .8s var(--ease)}
+.sum-actions{display:flex;gap:8px;flex-wrap:wrap}
+.picker{padding:0 18px 20px}
+.pk-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 14px}.pk-bar select{width:auto;padding:8px 32px 8px 12px;font-size:13.5px}
+.tgl{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--ink2);cursor:pointer;padding:6px 4px}
+.tgl i{width:34px;height:20px;border-radius:10px;background:var(--line);position:relative;transition:background .35s}.tgl i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .4s var(--ease)}
+.tgl.on i{background:var(--ink)}.tgl.on i::after{transform:translateX(14px)}[data-theme=dark] .tgl.on i{background:var(--accent)}
+.opts{display:grid;gap:8px;max-height:560px;overflow:auto;padding:2px 2px 4px;scrollbar-width:thin}
+.opt{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;border:1px solid var(--line2);background:var(--bg2);cursor:pointer;transition:transform .35s var(--ease),border-color .3s,background .3s,opacity .3s;animation:fadeUp .45s var(--ease) both;animation-delay:calc(min(var(--i),10)*25ms)}
+.opt:hover{transform:translateX(3px);border-color:var(--line)}
+.opt.sel{border-color:var(--ink);background:var(--surface);box-shadow:var(--shadow)}[data-theme=dark] .opt.sel{border-color:var(--accent)}
+.opt.st-bad{opacity:.62}.opt .thumb-ico{width:44px;height:44px;font-size:22px;border-radius:13px;background:var(--surface)}
+.opt-main{min-width:0;display:grid;gap:1px}.opt-main b{font-weight:500;font-size:14.5px}.opt-main .k{font-size:12.5px;color:var(--ink2)}
+.opt-main .w{font-size:12.5px;margin-top:3px;display:flex;gap:6px;align-items:center}.opt-main .w.st-bad{color:var(--bad)}.opt-main .w.st-warn{color:var(--warn)}
+.opt-side{display:grid;justify-items:end;gap:5px;text-align:right}.opt-side b{font-variant-numeric:tabular-nums;font-weight:600}.opt-side .d{font-size:12px;color:var(--ink3)}
+.opt-side .d.up{color:var(--ink2)}
+.opt-tools{display:flex;gap:6px;align-items:center}
+.cbtn{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink2);transition:all .3s}.cbtn.on{background:var(--ink);color:var(--bg);border-color:transparent}
+.sel-mark{width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:12px;transform:scale(0);transition:transform .45s var(--ease)}.opt.sel .sel-mark{transform:scale(1)}
+.cmp-t{overflow:auto;border:1px solid var(--line2);border-radius:16px;margin-bottom:14px;background:var(--surface);animation:fadeUp .5s var(--ease)}
+.cmp-t table{border-collapse:collapse;width:100%;font-size:13px;min-width:420px}.cmp-t td,.cmp-t th{padding:9px 12px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top}
+.cmp-t th{font-weight:500;background:var(--bg2);position:sticky;top:0}.cmp-t td:first-child{color:var(--ink2);white-space:nowrap}.cmp-t tr.same td:not(:first-child){color:var(--ink3)}
+.mbar{display:none}
+@media(max-width:980px){
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:80;padding:10px 12px 10px 20px;border-radius:999px;background:var(--ink);color:var(--bg);align-items:center;justify-content:space-between;box-shadow:var(--shadow2);gap:10px}
+  .mbar .t{font-size:22px;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.mbar small{opacity:.65;display:block;font-size:11.5px;line-height:1.1}
+  .mbar .btn{background:var(--bg);color:var(--ink);border:0;padding:10px 18px}
+}
+
+/* components + compare */
+.cat-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none;margin-bottom:12px}.cat-tabs::-webkit-scrollbar{display:none}
+.cat-tabs button{display:flex;align-items:center;gap:9px;padding:10px 18px;border-radius:999px;background:var(--bg2);border:1px solid var(--line2);font-size:14.5px;white-space:nowrap;color:var(--ink2);transition:all .4s var(--ease)}
+.cat-tabs button:hover{color:var(--ink);transform:translateY(-1px)}.cat-tabs button.on{background:var(--ink);color:var(--bg);border-color:transparent}.cat-tabs .ico{font-size:18px}
+.tools{display:grid;grid-template-columns:1fr 180px 180px;gap:10px;margin-bottom:24px}
+@media(max-width:700px){.tools{grid-template-columns:1fr 1fr}.tools>:first-child{grid-column:1/-1}}
+.comp-card{position:relative;padding:22px;border-radius:24px;background:var(--surface);border:1px solid var(--line2);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;cursor:pointer;animation:cardIn .6s var(--ease) both;animation-delay:calc(min(var(--i),14)*35ms);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.comp-card:hover{transform:translateY(-5px);box-shadow:var(--shadow2)}
+.comp-card h3{font-size:17px;letter-spacing:-.02em;line-height:1.25}.comp-card .k{font-size:13px;color:var(--ink2)}
+.comp-card .thumb-ico{width:64px;height:64px;font-size:32px;border-radius:20px;transition:transform .6s var(--ease)}.comp-card:hover .thumb-ico{transform:rotate(-6deg) scale(1.08)}
+.comp-card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}.comp-card .price{font-size:20px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.cmp-wrap{overflow:auto;border-radius:26px;border:1px solid var(--line2);background:var(--surface);box-shadow:var(--shadow)}
+.cmp-tab{border-collapse:separate;border-spacing:0;width:100%;min-width:640px}
+.cmp-tab th,.cmp-tab td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line2);font-size:14.5px;vertical-align:middle}
+.cmp-tab thead th{vertical-align:top;padding:22px 18px;font-weight:500}.cmp-tab tbody th{color:var(--ink2);font-weight:400;white-space:nowrap;width:170px;position:sticky;left:0;background:var(--surface);z-index:1}
+.cmp-tab td.best{font-weight:600}.cmp-tab td.best::after{content:"Best";margin-left:8px;font-size:10.5px;padding:2px 8px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:500;vertical-align:2px}
+.cmp-head{display:grid;gap:8px;min-width:190px}.cmp-head .viz{height:130px;width:auto;aspect-ratio:auto}.cmp-head svg{height:130px;width:auto}.cmp-head h3{font-size:19px}
+.cmp-head .rm{justify-self:start;font-size:12.5px;color:var(--ink3)}.cmp-head .rm:hover{color:var(--bad)}
+.mini-bar{display:inline-block;width:80px;height:6px;border-radius:3px;background:var(--bg2);vertical-align:middle;margin-left:10px;overflow:hidden}.mini-bar i{display:block;height:100%;background:var(--ink);animation:grow .9s var(--ease) both}
+
+
+.picker.na .opt,.picker.na .cmp-t{animation:none}
+.viz .scene.has-focus .part.part-case:not(.is-focus){opacity:.55}
+.sticky{scroll-margin-top:76px}
+@media(min-width:981px){.sticky .viz{max-height:calc(100vh - 170px);min-height:360px}.sum-wrap .viz{max-height:calc(100vh - 410px);min-height:330px}}
+.slot-st{display:flex}.slot-st:empty{display:none}
+
+@media(max-width:980px){.stack{padding-bottom:140px}}
+/* modal + toast */
+#modal-root .back{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .4s}
+#modal-root .back.show{opacity:1}
+.modal{position:relative;width:min(560px,100%);max-height:calc(100vh - 40px);overflow:auto;border-radius:28px;background:var(--surface);border:1px solid var(--line2);box-shadow:var(--shadow2);padding:28px;transform:translateY(30px) scale(.96);opacity:0;transition:transform .6s var(--ease),opacity .4s}
+.back.show .modal{transform:none;opacity:1}.modal.wide{width:min(760px,100%)}
+.modal h3{font-size:26px;margin-bottom:6px}.modal .x{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:var(--bg2);font-size:20px;display:grid;place-items:center;transition:transform .4s var(--ease)}.modal .x:hover{transform:rotate(90deg)}
+.saves{display:grid;gap:8px;margin-top:14px}.save-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--bg2)}.save-row>div{flex:1;min-width:0}.save-row b{font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#toasts{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:400;display:grid;gap:8px;justify-items:center;pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:14px;padding:11px 12px 11px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;box-shadow:var(--shadow2);animation:toastIn .6s var(--ease) both}
+.toast.out{animation:toastOut .4s var(--ease) both}.toast button{padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--bg) 18%,transparent);font-size:13px;font-weight:500}
+@keyframes toastIn{from{opacity:0;transform:translateY(20px) scale(.95)}}@keyframes toastOut{to{opacity:0;transform:translateY(10px) scale(.96)}}
+
+footer{border-top:1px solid var(--line2);padding:48px 0 60px;color:var(--ink2);font-size:13.5px}
+.foot-in{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.foot-in p{max-width:44em;line-height:1.6}
+.theme-anim,.theme-anim *{transition:background-color .45s,color .45s,border-color .45s,fill .45s,stroke .45s!important}
+noscript{display:block;padding:120px 24px;text-align:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="splash"><div class="splash-in">
+  <svg class="splash-logo" viewBox="0 0 54 54"><rect x="6" y="6" width="42" height="42" rx="12"/><circle cx="27" cy="27" r="6"/></svg>
+  <div class="splash-word">forma</div>
+  <div class="splash-bar"><i></i></div>
+</div></div>
+<div id="progress"></div>
+<header class="nav" id="nav"><div class="container nav-in">
+  <a class="logo" href="#/home" aria-label="Forma home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="3"/></svg>forma</a>
+  <nav class="menu" id="menu" aria-label="Main">
+    <span class="nav-ind" id="navInd"></span>
+    <a href="#/home" data-r="home">Home</a>
+    <a href="#/prebuilt" data-r="prebuilt">Prebuilt PCs</a>
+    <a href="#/builder" data-r="builder">PC Builder</a>
+    <a href="#/components" data-r="components">Components</a>
+    <a href="#/compare" data-r="compare">Compare</a>
+  </nav>
+  <div class="nav-tools">
+    <a class="chip-btn" id="navTotal" href="#/builder" aria-label="Your build total"><span id="navTotalTxt">Your build</span></a>
+    <button class="icon-btn" data-act="theme" aria-label="Toggle light and dark theme">
+      <svg class="ico theme-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
+      <svg class="ico theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+    </button>
+    <button class="icon-btn burger" data-act="burger" aria-label="Open menu" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</div></header>
+<main id="view" aria-live="polite"></main>
+<footer><div class="container foot-in">
+  <div><a class="logo" href="#/home" style="margin-bottom:14px"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="3"/></svg>forma</a>
+  <p>All prices are illustrative and not live retailer prices. Specifications are reference values and may differ by board partner or revision. FPS figures are estimates based on a simple performance model, not benchmarks, and are not guaranteed. Always double-check compatibility with the manufacturer before buying.</p></div>
+  <p style="max-width:20em">An independent PC planning tool. Not affiliated with any hardware manufacturer. All product names are trademarks of their respective owners.</p>
+</div></footer>
+<div class="tray" id="tray" role="status"></div>
+<div id="modal-root"></div>
+<div id="toasts" aria-live="polite"></div>
+<noscript>This site needs JavaScript to run the interactive PC builder.</noscript>
+<script>
+'use strict';
+/* =====================================================================
+   FORMA: single-file PC builder
+   1. Data   2. Logic   3. Visualisation   4. App
+   ===================================================================== */
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const eur = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+const fmt = n => eur.format(n);
+const capGB = n => n >= 1000 ? (n / 1000) + ' TB' : n + ' GB';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('forma.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('forma.' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
+};
+
+/* ---------- categories ---------- */
+const KEYS = ['cpu', 'gpu', 'mobo', 'ram', 'cooler', 'fans', 'storage', 'psu', 'case'];
+const BUILDER_ORDER = ['cpu', 'gpu', 'mobo', 'ram', 'cooler', 'case', 'fans', 'storage', 'psu'];
+const EXPLORER_ORDER = ['cpu', 'gpu', 'mobo', 'ram', 'cooler', 'fans', 'storage', 'psu', 'case'];
+const CATS = {
+  cpu: { label: 'CPU', plural: 'Processors', ask: 'Choose a processor' },
+  gpu: { label: 'GPU', plural: 'Graphics cards', ask: 'Choose a graphics card' },
+  mobo: { label: 'Motherboard', plural: 'Motherboards', ask: 'Choose a motherboard' },
+  ram: { label: 'RAM', plural: 'Memory', ask: 'Choose memory' },
+  cooler: { label: 'CPU Cooler', plural: 'CPU coolers', ask: 'Choose a CPU cooler' },
+  fans: { label: 'Case Fans', plural: 'Case fans', ask: 'Choose case fans' },
+  storage: { label: 'Storage', plural: 'Storage', ask: 'Choose storage' },
+  psu: { label: 'Power Supply', plural: 'Power supplies', ask: 'Choose a power supply' },
+  case: { label: 'PC Case', plural: 'PC cases', ask: 'Choose a case' }
+};
+
+const I = p => `<svg class="ico" viewBox="0 0 24 24">${p}</svg>`;
+const ICON = {
+  cpu: I('<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/>'),
+  gpu: I('<rect x="2.5" y="6.5" width="19" height="9.5" rx="2"/><circle cx="8" cy="11.3" r="2.7"/><circle cx="15.5" cy="11.3" r="2.7"/><path d="M5 19h14"/>'),
+  mobo: I('<rect x="4" y="3.5" width="16" height="17" rx="2"/><rect x="7" y="6.5" width="4" height="4" rx=".6"/><path d="M14 6.5v6M16.5 6.5v6M7 15h10M7 17.5h6"/>'),
+  ram: I('<rect x="2.5" y="8" width="19" height="7" rx="1"/><path d="M6 15v2.5M10 15v2.5M14 15v2.5M18 15v2.5M6 11.5h2M11 11.5h2M16 11.5h2"/>'),
+  cooler: I('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 10.4c0-3 1.5-4.5 3-4.5M13.6 12c3 0 4.5 1.5 4.5 3M12 13.6c0 3-1.5 4.5-3 4.5M10.4 12c-3 0-4.5-1.5-4.5-3"/>'),
+  fans: I('<circle cx="9" cy="9" r="5.5"/><circle cx="9" cy="9" r="1.2"/><circle cx="16.5" cy="16.5" r="4.5"/><circle cx="16.5" cy="16.5" r="1"/>'),
+  storage: I('<rect x="3" y="8.5" width="18" height="7" rx="1.5"/><path d="M6.5 12h3M17 12h.01M14 8.5v7"/>'),
+  psu: I('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="9" cy="12" r="3"/><path d="M15 10h3M15 14h3"/>'),
+  case: I('<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><circle cx="12" cy="9" r="3"/><path d="M8.5 16.5h7"/>'),
+  arrow: I('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  back: I('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
+  check: I('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  save: I('<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>'),
+  load: I('<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>'),
+  reset: I('<path d="M4 12a8 8 0 108-8 8 8 0 00-6 2.7L4 9"/><path d="M4 4v5h5"/>'),
+  bolt: I('<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>'),
+  shield: I('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>'),
+  chart: I('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+  tag: I('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>')
+};
+const SI = {
+  ok: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  warn: '<svg viewBox="0 0 24 24"><path d="M12 7v6.5M12 17.5v.01"/></svg>',
+  bad: '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>',
+  pending: '<svg viewBox="0 0 24 24"><path d="M7 12h.01M12 12h.01M17 12h.01"/></svg>'
+};
+const siIcon = st => `<span class="si si-${st}">${SI[st]}</span>`;
+
+/* =====================================================================
+   1. COMPONENT DATABASE  (the single source of truth)
+   All prices are ILLUSTRATIVE (EUR), not live retailer prices.
+   ===================================================================== */
+const DB = {}, BYID = {};
+const rows = (keys, arr) => arr.map(r => Object.fromEntries(keys.map((k, i) => [k, r[i]])));
+function reg(cat, items) {
+  items.forEach(i => { i.cat = cat; if (!i.desc) i.desc = autoDesc(i); });
+  items.sort((a, b) => a.price - b.price);
+  DB[cat] = items; BYID[cat] = {};
+  items.forEach(i => { BYID[cat][i.id] = i; });
+}
+function autoDesc(i) {
+  switch (i.cat) {
+    case 'cpu':
+      if (/X3D/.test(i.name)) return 'Stacked 3D V-Cache for class-leading gaming frame rates with low power draw.';
+      if (i.cores >= 16) return 'Workstation-class core count for streaming, rendering and gaming at the same time.';
+      if (i.cores >= 12) return 'Hybrid-core design built for high-refresh gaming and heavy multitasking.';
+      if (i.cores >= 8) return 'Eight fast cores that stay ahead of nearly any modern game.';
+      if (i.cores >= 6) return 'A sweet spot for 1080p and 1440p gaming without overspending.';
+      return 'A capable entry point for budget 1080p gaming builds.';
+    case 'gpu':
+      if (i.perf >= 95) return 'The no-compromise flagship: native 4K at high refresh rates with room to spare.';
+      if (i.perf >= 70) return 'Built for high-refresh 1440p and smooth 4K gaming with modern upscaling.';
+      if (i.perf >= 50) return 'A strong 1440p performer with enough memory for the latest textures.';
+      if (i.perf >= 36) return 'Smooth 1080p at high settings and capable entry-level 1440p.';
+      return 'Efficient and affordable for 1080p esports and popular titles.';
+    case 'mobo': return `${i.form} ${i.chipset} board for ${i.socket} with ${i.memType} memory, ${i.m2} M.2 slot${i.m2 > 1 ? 's' : ''} and ${i.wifi === 'No' ? 'wired networking' : i.wifi}.`;
+    case 'ram': return `${i.capacity} GB ${i.type} kit running at ${i.speed} MT/s with CL${i.cl} timings.`;
+    case 'cooler': return i.stock ? 'The cooler included in the box with the processor: quiet enough, but best for modest workloads.' : i.type === 'AIO' ? `${i.rad} mm all-in-one liquid cooler for sustained loads and a clean look.` : 'Large heatsink with a quiet fan for excellent cooling per euro.';
+    case 'fans': return i.count ? `${i.count} × ${i.size} mm fan${i.count > 1 ? 's' : ''} for balanced airflow with low noise.` : 'Rely on the fans that already ship with the case.';
+    case 'storage': return `${capGB(i.capacity)} ${i.type} with up to ${i.read.toLocaleString('en-US')} MB/s sequential reads.`;
+    case 'psu': return `${i.watts} W ${i.rating} power supply, ${i.modular.toLowerCase()}, ${i.form} form factor.`;
+    case 'case': return `${i.panel} case with room for GPUs up to ${i.maxGpu} mm and ${i.fans} pre-installed fan${i.fans === 1 ? '' : 's'}.`;
+  }
+  return '';
+}
+
+reg('cpu', rows(['id', 'brand', 'name', 'socket', 'cores', 'threads', 'layout', 'base', 'boost', 'cache', 'tdp', 'maxPower', 'mem', 'igpu', 'perf', 'price'], [
+  ['r5-5500', 'AMD', 'Ryzen 5 5500', 'AM4', 6, 12, '', 3.6, 4.2, 16, 65, 88, 'DDR4', 'None', 46, 85],
+  ['r5-5600', 'AMD', 'Ryzen 5 5600', 'AM4', 6, 12, '', 3.5, 4.4, 32, 65, 88, 'DDR4', 'None', 52, 105],
+  ['r7-5700x3d', 'AMD', 'Ryzen 7 5700X3D', 'AM4', 8, 16, '', 3.0, 4.1, 96, 105, 142, 'DDR4', 'None', 66, 190],
+  ['r5-7500f', 'AMD', 'Ryzen 5 7500F', 'AM5', 6, 12, '', 3.7, 5.0, 32, 65, 88, 'DDR5', 'None', 68, 140],
+  ['r5-9600x', 'AMD', 'Ryzen 5 9600X', 'AM5', 6, 12, '', 3.9, 5.4, 32, 65, 88, 'DDR5', 'Radeon (2 CU)', 76, 200],
+  ['r7-9700x', 'AMD', 'Ryzen 7 9700X', 'AM5', 8, 16, '', 3.8, 5.5, 32, 65, 88, 'DDR5', 'Radeon (2 CU)', 82, 285],
+  ['r7-7800x3d', 'AMD', 'Ryzen 7 7800X3D', 'AM5', 8, 16, '', 4.2, 5.0, 96, 120, 162, 'DDR5', 'Radeon (2 CU)', 94, 370],
+  ['r7-9800x3d', 'AMD', 'Ryzen 7 9800X3D', 'AM5', 8, 16, '', 4.7, 5.2, 96, 120, 162, 'DDR5', 'Radeon (2 CU)', 98, 470],
+  ['r9-9950x3d', 'AMD', 'Ryzen 9 9950X3D', 'AM5', 16, 32, '', 4.3, 5.7, 128, 170, 230, 'DDR5', 'Radeon (2 CU)', 100, 690],
+  ['i3-12100f', 'Intel', 'Core i3-12100F', 'LGA1700', 4, 8, '4P', 3.3, 4.3, 12, 58, 89, 'DDR4 / DDR5', 'None', 46, 95],
+  ['i5-12400f', 'Intel', 'Core i5-12400F', 'LGA1700', 6, 12, '6P', 2.5, 4.4, 18, 65, 117, 'DDR4 / DDR5', 'None', 56, 125],
+  ['i5-14400f', 'Intel', 'Core i5-14400F', 'LGA1700', 10, 16, '6P + 4E', 2.5, 4.7, 20, 65, 148, 'DDR4 / DDR5', 'None', 64, 165],
+  ['i5-14600k', 'Intel', 'Core i5-14600K', 'LGA1700', 14, 20, '6P + 8E', 3.5, 5.3, 24, 125, 181, 'DDR4 / DDR5', 'Intel UHD 770', 80, 285],
+  ['i7-14700k', 'Intel', 'Core i7-14700K', 'LGA1700', 20, 28, '8P + 12E', 3.4, 5.6, 33, 125, 253, 'DDR4 / DDR5', 'Intel UHD 770', 88, 370],
+  ['i9-14900k', 'Intel', 'Core i9-14900K', 'LGA1700', 24, 32, '8P + 16E', 3.2, 6.0, 36, 125, 253, 'DDR4 / DDR5', 'Intel UHD 770', 92, 480],
+  ['u5-245k', 'Intel', 'Core Ultra 5 245K', 'LGA1851', 14, 14, '6P + 8E', 4.2, 5.2, 24, 125, 159, 'DDR5', 'Intel Graphics (4 Xe)', 78, 280],
+  ['u7-265k', 'Intel', 'Core Ultra 7 265K', 'LGA1851', 20, 20, '8P + 12E', 3.9, 5.5, 30, 125, 250, 'DDR5', 'Intel Graphics (4 Xe)', 86, 370]
+]));
+
+reg('gpu', rows(['id', 'brand', 'name', 'chip', 'chipMaker', 'tag', 'vram', 'memType', 'bus', 'clock', 'tdp', 'length', 'slots', 'cooling', 'perf', 'price'], [
+  ['rx-6600', 'Sapphire', 'Sapphire Pulse Radeon RX 6600 8GB', 'Radeon RX 6600', 'AMD', 'RX 6600', 8, 'GDDR6', 128, 2491, 132, 240, 2, 'Dual-fan axial', 24, 185],
+  ['rtx-5050', 'ASUS', 'ASUS Dual GeForce RTX 5050 8GB', 'GeForce RTX 5050', 'NVIDIA', 'RTX 5050', 8, 'GDDR6', 128, 2572, 130, 229, 2, 'Dual-fan axial', 28, 239],
+  ['rx-7600', 'XFX', 'XFX Speedster SWFT 210 Radeon RX 7600 8GB', 'Radeon RX 7600', 'AMD', 'RX 7600', 8, 'GDDR6', 128, 2655, 165, 243, 2, 'Dual-fan axial', 29, 249],
+  ['arc-b570', 'ASRock', 'ASRock Challenger Arc B570 10GB', 'Intel Arc B570', 'Intel', 'ARC B570', 10, 'GDDR6', 160, 2500, 150, 245, 2, 'Dual-fan axial', 32, 219],
+  ['arc-b580', 'ASRock', 'ASRock Steel Legend Arc B580 12GB', 'Intel Arc B580', 'Intel', 'ARC B580', 12, 'GDDR6', 192, 2670, 190, 272, 2.5, 'Dual-fan axial', 36, 279],
+  ['rtx-5060', 'Gigabyte', 'Gigabyte Windforce OC GeForce RTX 5060 8GB', 'GeForce RTX 5060', 'NVIDIA', 'RTX 5060', 8, 'GDDR7', 128, 2497, 145, 282, 2, 'Dual-fan axial', 38, 319],
+  ['rx-9060xt', 'Sapphire', 'Sapphire Pulse Radeon RX 9060 XT 16GB', 'Radeon RX 9060 XT', 'AMD', 'RX 9060 XT', 16, 'GDDR6', 128, 3130, 160, 240, 2.5, 'Dual-fan axial', 44, 389],
+  ['rtx-5060ti', 'MSI', 'MSI Ventus 2X OC GeForce RTX 5060 Ti 16GB', 'GeForce RTX 5060 Ti', 'NVIDIA', 'RTX 5060 Ti', 16, 'GDDR7', 128, 2602, 180, 247, 2, 'Dual-fan axial', 46, 459],
+  ['rx-7800xt', 'Sapphire', 'Sapphire Pulse Radeon RX 7800 XT 16GB', 'Radeon RX 7800 XT', 'AMD', 'RX 7800 XT', 16, 'GDDR6', 256, 2430, 263, 280, 2.5, 'Dual-fan axial', 50, 469],
+  ['rtx-5070', 'ASUS', 'ASUS Prime GeForce RTX 5070 OC 12GB', 'GeForce RTX 5070', 'NVIDIA', 'RTX 5070', 12, 'GDDR7', 192, 2512, 250, 304, 2.5, 'Triple-fan axial', 56, 599],
+  ['rx-9070', 'XFX', 'XFX Swift Radeon RX 9070 16GB', 'Radeon RX 9070', 'AMD', 'RX 9070', 16, 'GDDR6', 256, 2520, 220, 322, 2.5, 'Triple-fan axial', 60, 599],
+  ['rx-9070xt', 'Sapphire', 'Sapphire Pulse Radeon RX 9070 XT 16GB', 'Radeon RX 9070 XT', 'AMD', 'RX 9070 XT', 16, 'GDDR6', 256, 2970, 304, 320, 3, 'Triple-fan axial', 68, 689],
+  ['rtx-5070ti', 'MSI', 'MSI Ventus 3X OC GeForce RTX 5070 Ti 16GB', 'GeForce RTX 5070 Ti', 'NVIDIA', 'RTX 5070 Ti', 16, 'GDDR7', 256, 2482, 300, 308, 2.5, 'Triple-fan axial', 72, 849],
+  ['rtx-5080', 'ASUS', 'ASUS Prime GeForce RTX 5080 OC 16GB', 'GeForce RTX 5080', 'NVIDIA', 'RTX 5080', 16, 'GDDR7', 256, 2640, 360, 304, 3, 'Triple-fan axial', 82, 1129],
+  ['rtx-5090', 'MSI', 'MSI Gaming Trio OC GeForce RTX 5090 32GB', 'GeForce RTX 5090', 'NVIDIA', 'RTX 5090', 32, 'GDDR7', 512, 2407, 575, 360, 3.5, 'Triple-fan axial', 100, 2549]
+]));
+
+reg('mobo', rows(['id', 'brand', 'name', 'socket', 'chipset', 'form', 'memType', 'slots', 'maxRam', 'maxMem', 'm2', 'wifi', 'pcie', 'price'], [
+  ['h610m-hdv', 'ASRock', 'ASRock H610M-HDV/M.2', 'LGA1700', 'H610', 'mATX', 'DDR4', 2, 64, 3200, 1, 'No', 'PCIe 4.0 x16', 65],
+  ['b550m-hdv', 'ASRock', 'ASRock B550M-HDV', 'AM4', 'B550', 'mATX', 'DDR4', 2, 64, 4000, 1, 'No', 'PCIe 4.0 x16', 69],
+  ['b660m-d4', 'MSI', 'MSI PRO B660M-A DDR4', 'LGA1700', 'B660', 'mATX', 'DDR4', 4, 128, 4800, 2, 'No', 'PCIe 4.0 x16', 95],
+  ['b650m-hdv', 'ASRock', 'ASRock B650M-HDV/M.2', 'AM5', 'B650', 'mATX', 'DDR5', 2, 96, 6400, 2, 'No', 'PCIe 4.0 x16', 109],
+  ['b760m-a', 'MSI', 'MSI PRO B760M-A WiFi', 'LGA1700', 'B760', 'mATX', 'DDR5', 4, 192, 7200, 2, 'Wi-Fi 6E', 'PCIe 5.0 x16', 125],
+  ['b550-tomahawk', 'MSI', 'MSI MAG B550 Tomahawk', 'AM4', 'B550', 'ATX', 'DDR4', 4, 128, 5000, 2, 'No', 'PCIe 4.0 x16', 139],
+  ['b650m-a-wifi', 'MSI', 'MSI PRO B650M-A WiFi', 'AM5', 'B650', 'mATX', 'DDR5', 4, 192, 7200, 2, 'Wi-Fi 6E', 'PCIe 4.0 x16', 139],
+  ['b550i-aorus', 'Gigabyte', 'Gigabyte B550I Aorus Pro AX', 'AM4', 'B550', 'ITX', 'DDR4', 2, 64, 5400, 2, 'Wi-Fi 6', 'PCIe 4.0 x16', 189],
+  ['b650-aorus-elite', 'Gigabyte', 'Gigabyte B650 Aorus Elite AX V2', 'AM5', 'B650', 'ATX', 'DDR5', 4, 192, 8000, 3, 'Wi-Fi 6E', 'PCIe 4.0 x16', 199],
+  ['z890-p', 'MSI', 'MSI PRO Z890-P WiFi', 'LGA1851', 'Z890', 'ATX', 'DDR5', 4, 192, 8200, 3, 'Wi-Fi 7', 'PCIe 5.0 x16', 209],
+  ['b850-tuf', 'ASUS', 'ASUS TUF Gaming B850-Plus WiFi', 'AM5', 'B850', 'ATX', 'DDR5', 4, 192, 8000, 3, 'Wi-Fi 7', 'PCIe 5.0 x16', 239],
+  ['z790-tomahawk', 'MSI', 'MSI MAG Z790 Tomahawk WiFi', 'LGA1700', 'Z790', 'ATX', 'DDR5', 4, 192, 7800, 4, 'Wi-Fi 6E', 'PCIe 5.0 x16', 259],
+  ['b650e-i', 'ASUS', 'ASUS ROG Strix B650E-I Gaming WiFi', 'AM5', 'B650E', 'ITX', 'DDR5', 2, 96, 8000, 2, 'Wi-Fi 6E', 'PCIe 5.0 x16', 299],
+  ['z890-aorus-elite', 'Gigabyte', 'Gigabyte Z890 Aorus Elite WiFi7', 'LGA1851', 'Z890', 'ATX', 'DDR5', 4, 256, 9200, 3, 'Wi-Fi 7', 'PCIe 5.0 x16', 329],
+  ['x870e-tomahawk', 'MSI', 'MSI MAG X870E Tomahawk WiFi', 'AM5', 'X870E', 'ATX', 'DDR5', 4, 256, 8400, 4, 'Wi-Fi 7', 'PCIe 5.0 x16', 339],
+  ['x870e-strix', 'ASUS', 'ASUS ROG Strix X870E-E Gaming WiFi', 'AM5', 'X870E', 'ATX', 'DDR5', 4, 256, 8600, 4, 'Wi-Fi 7', 'PCIe 5.0 x16', 479]
+]));
+
+reg('ram', rows(['id', 'brand', 'name', 'type', 'capacity', 'sticks', 'speed', 'cl', 'volt', 'price'], [
+  ['d4-16-3200', 'Crucial', 'Crucial 16GB (2×8GB) DDR4-3200 CL22', 'DDR4', 16, 2, 3200, 22, 1.2, 37],
+  ['d4-32-3200', 'Corsair', 'Corsair Vengeance LPX 32GB (2×16GB) DDR4-3200 CL16', 'DDR4', 32, 2, 3200, 16, 1.35, 69],
+  ['d4-32-3600', 'G.Skill', 'G.Skill Ripjaws V 32GB (2×16GB) DDR4-3600 CL18', 'DDR4', 32, 2, 3600, 18, 1.35, 79],
+  ['d4-64-3200', 'Kingston', 'Kingston Fury Beast 64GB (2×32GB) DDR4-3200 CL16', 'DDR4', 64, 2, 3200, 16, 1.35, 149],
+  ['d5-16-5200', 'Kingston', 'Kingston Fury Beast 16GB (2×8GB) DDR5-5200 CL40', 'DDR5', 16, 2, 5200, 40, 1.25, 64],
+  ['d5-32-6000', 'Corsair', 'Corsair Vengeance 32GB (2×16GB) DDR5-6000 CL36', 'DDR5', 32, 2, 6000, 36, 1.35, 109],
+  ['d5-32-6000-cl30', 'G.Skill', 'G.Skill Trident Z5 Neo 32GB (2×16GB) DDR5-6000 CL30', 'DDR5', 32, 2, 6000, 30, 1.35, 129],
+  ['d5-32-7200', 'G.Skill', 'G.Skill Trident Z5 RGB 32GB (2×16GB) DDR5-7200 CL34', 'DDR5', 32, 2, 7200, 34, 1.4, 159],
+  ['d5-64-6000', 'Corsair', 'Corsair Vengeance 64GB (2×32GB) DDR5-6000 CL30', 'DDR5', 64, 2, 6000, 30, 1.4, 229],
+  ['d5-64-6600', 'Corsair', 'Corsair Dominator Titanium 64GB (2×32GB) DDR5-6600 CL32', 'DDR5', 64, 2, 6600, 32, 1.4, 299],
+  ['d5-96-6000', 'G.Skill', 'G.Skill Trident Z5 Neo 96GB (2×48GB) DDR5-6000 CL30', 'DDR5', 96, 2, 6000, 30, 1.4, 349]
+]));
+
+const ALL_SOCK_AIR = ['AM4', 'AM5', 'LGA1700', 'LGA1851'];
+reg('cooler', [
+  { id: 'wraith', brand: 'AMD', name: 'AMD Wraith Stealth (boxed)', type: 'Air', height: 54, tdpRating: 65, sockets: ['AM4', 'AM5'], fan: '1 × 92 mm', noise: '≈ 38 dBA', price: 15, stock: true },
+  { id: 'laminar', brand: 'Intel', name: 'Intel Laminar RM1 (boxed)', type: 'Air', height: 60, tdpRating: 65, sockets: ['LGA1700', 'LGA1851'], fan: '1 × 92 mm', noise: '≈ 35 dBA', price: 15, stock: true },
+  { id: 'ax120', brand: 'Thermalright', name: 'Thermalright Assassin X 120 R SE', type: 'Air', height: 148, tdpRating: 150, sockets: ALL_SOCK_AIR, fan: '1 × 120 mm', noise: '≈ 25 dBA', price: 21 },
+  { id: 'ak400', brand: 'DeepCool', name: 'DeepCool AK400', type: 'Air', height: 155, tdpRating: 220, sockets: ALL_SOCK_AIR, fan: '1 × 120 mm', noise: '≈ 28 dBA', price: 32 },
+  { id: 'pa120', brand: 'Thermalright', name: 'Thermalright Peerless Assassin 120 SE', type: 'Air', height: 155, tdpRating: 245, sockets: ALL_SOCK_AIR, fan: '2 × 120 mm', noise: '≈ 26 dBA', price: 38 },
+  { id: 'lf3-240', brand: 'Arctic', name: 'Arctic Liquid Freezer III 240', type: 'AIO', rad: 240, tdpRating: 300, sockets: ALL_SOCK_AIR, fan: '2 × 120 mm', noise: '≈ 23 dBA', price: 79 },
+  { id: 'dark-rock-pro5', brand: 'be quiet!', name: 'be quiet! Dark Rock Pro 5', type: 'Air', height: 168, tdpRating: 270, sockets: ALL_SOCK_AIR, fan: '2 × (135 + 120) mm', noise: '≈ 22 dBA', price: 99, big: true },
+  { id: 'lf3-360', brand: 'Arctic', name: 'Arctic Liquid Freezer III 360', type: 'AIO', rad: 360, tdpRating: 380, sockets: ALL_SOCK_AIR, fan: '3 × 120 mm', noise: '≈ 24 dBA', price: 99 },
+  { id: 'nautilus-360', brand: 'Corsair', name: 'Corsair Nautilus 360 RS ARGB', type: 'AIO', rad: 360, tdpRating: 350, sockets: ALL_SOCK_AIR, fan: '3 × 120 mm', noise: '≈ 28 dBA', price: 109 },
+  { id: 'nh-d15g2', brand: 'Noctua', name: 'Noctua NH-D15 G2', type: 'Air', height: 168, tdpRating: 300, sockets: ALL_SOCK_AIR, fan: '2 × 140 mm', noise: '≈ 24 dBA', price: 149, big: true },
+  { id: 'kraken-360', brand: 'NZXT', name: 'NZXT Kraken Elite 360 RGB', type: 'AIO', rad: 360, tdpRating: 400, sockets: ALL_SOCK_AIR, fan: '3 × 120 mm', noise: '≈ 30 dBA', price: 279, lcd: true }
+]);
+
+reg('case', [
+  { id: 'q300l', brand: 'Cooler Master', name: 'Cooler Master MasterBox Q300L', forms: ['mATX', 'ITX'], maxGpu: 360, maxCooler: 159, rads: [240], fans: 1, psuForms: ['ATX'], finish: '#2a2a2e', color: 'Black', panel: 'Acrylic side panel', price: 55 },
+  { id: 'air903', brand: 'Montech', name: 'Montech Air 903 Max', forms: ['ATX', 'mATX', 'ITX'], maxGpu: 400, maxCooler: 170, rads: [120, 240, 360], fans: 4, psuForms: ['ATX'], finish: '#242428', color: 'Black', panel: 'Tempered glass', price: 69 },
+  { id: 'popair', brand: 'Fractal Design', name: 'Fractal Design Pop Air', forms: ['ATX', 'mATX', 'ITX'], maxGpu: 405, maxCooler: 170, rads: [120, 240, 280, 360], fans: 3, psuForms: ['ATX'], finish: '#e7e7ea', color: 'White', panel: 'Tempered glass', price: 89 },
+  { id: 'h5flow', brand: 'NZXT', name: 'NZXT H5 Flow', forms: ['ATX', 'mATX', 'ITX'], maxGpu: 365, maxCooler: 165, rads: [240, 280], fans: 2, psuForms: ['ATX'], finish: '#ececef', color: 'White', panel: 'Tempered glass', price: 95 },
+  { id: 'lancool216', brand: 'Lian Li', name: 'Lian Li Lancool 216', forms: ['ATX', 'mATX', 'ITX'], maxGpu: 392, maxCooler: 180, rads: [240, 280, 360], fans: 3, psuForms: ['ATX'], finish: '#27272b', color: 'Black', panel: 'Tempered glass', price: 105 },
+  { id: '4000d', brand: 'Corsair', name: 'Corsair 4000D Airflow', forms: ['ATX', 'mATX', 'ITX'], maxGpu: 360, maxCooler: 170, rads: [240, 280, 360], fans: 3, psuForms: ['ATX'], finish: '#212124', color: 'Black', panel: 'Tempered glass', price: 99 },
+  { id: 'purebase', brand: 'be quiet!', name: 'be quiet! Pure Base 500DX', forms: ['ATX', 'mATX', 'ITX'], maxGpu: 369, maxCooler: 190, rads: [240, 280, 360], fans: 3, psuForms: ['ATX'], finish: '#1e1e21', color: 'Black', panel: 'Tempered glass', price: 109 },
+  { id: 'nr200p', brand: 'Cooler Master', name: 'Cooler Master NR200P', forms: ['ITX'], maxGpu: 330, maxCooler: 155, rads: [240, 280], fans: 2, psuForms: ['SFX'], finish: '#e9e9ec', color: 'White', panel: 'Tempered glass', price: 109 },
+  { id: 'north', brand: 'Fractal Design', name: 'Fractal Design North', forms: ['ATX', 'mATX', 'ITX'], maxGpu: 355, maxCooler: 170, rads: [240, 280, 360], fans: 2, psuForms: ['ATX'], finish: '#2c2a28', color: 'Charcoal', panel: 'Tempered glass + walnut front', price: 145 },
+  { id: 'o11evo', brand: 'Lian Li', name: 'Lian Li O11 Dynamic EVO', forms: ['ATX', 'mATX', 'ITX'], maxGpu: 426, maxCooler: 167, rads: [240, 280, 360], fans: 0, psuForms: ['ATX'], finish: '#ededf0', color: 'White', panel: 'Dual tempered glass', price: 169 },
+  { id: '5000d', brand: 'Corsair', name: 'Corsair 5000D Airflow', forms: ['ATX', 'mATX', 'ITX'], maxGpu: 420, maxCooler: 170, rads: [240, 280, 360], fans: 3, psuForms: ['ATX'], finish: '#1b1b1e', color: 'Black', panel: 'Tempered glass', price: 169 }
+]);
+
+reg('fans', [
+  { id: 'fan-none', brand: 'None', name: 'No additional fans', count: 0, size: 0, rpm: '-', noise: '-', led: 'None', price: 0 },
+  { id: 'p12-3', brand: 'Arctic', name: 'Arctic P12 PWM PST (3-pack)', count: 3, size: 120, rpm: '200-1800 rpm', noise: '≈ 0.3 sone', led: 'None', price: 19 },
+  { id: 'tl-c12-3', brand: 'Thermalright', name: 'Thermalright TL-C12C X3 (3-pack)', count: 3, size: 120, rpm: '1500 rpm', noise: '≈ 25 dBA', led: 'ARGB', price: 25 },
+  { id: 'p14-3', brand: 'Arctic', name: 'Arctic P14 PWM PST (3-pack)', count: 3, size: 140, rpm: '200-1700 rpm', noise: '≈ 0.3 sone', led: 'None', price: 24 },
+  { id: 'p12-5', brand: 'Arctic', name: 'Arctic P12 PWM PST (5-pack)', count: 5, size: 120, rpm: '200-1800 rpm', noise: '≈ 0.3 sone', led: 'None', price: 30 },
+  { id: 'nf-a12x25', brand: 'Noctua', name: 'Noctua NF-A12x25 PWM (single)', count: 1, size: 120, rpm: '450-2000 rpm', noise: '≈ 22.6 dBA', led: 'None', price: 35 },
+  { id: 'rs120-3', brand: 'Corsair', name: 'Corsair RS120 ARGB (3-pack)', count: 3, size: 120, rpm: '0-2000 rpm', noise: '≈ 27 dBA', led: 'ARGB', price: 54 },
+  { id: 'sl-inf-3', brand: 'Lian Li', name: 'Lian Li UNI FAN SL-INF 120 (3-pack)', count: 3, size: 120, rpm: '250-2100 rpm', noise: '≈ 29 dBA', led: 'ARGB', price: 89 }
+]);
+
+reg('storage', rows(['id', 'brand', 'name', 'type', 'capacity', 'iface', 'read', 'write', 'price'], [
+  ['nv3-500', 'Kingston', 'Kingston NV3 500GB', 'NVMe SSD', 500, 'PCIe 4.0 x4', 5000, 3000, 42],
+  ['p3plus-1tb', 'Crucial', 'Crucial P3 Plus 1TB', 'NVMe SSD', 1000, 'PCIe 4.0 x4', 5000, 3600, 68],
+  ['sn580-1tb', 'Western Digital', 'WD Blue SN580 1TB', 'NVMe SSD', 1000, 'PCIe 4.0 x4', 4150, 4150, 69],
+  ['mx500-1tb', 'Crucial', 'Crucial MX500 1TB', 'SATA SSD', 1000, 'SATA III', 560, 510, 74],
+  ['barracuda-2tb', 'Seagate', 'Seagate BarraCuda 2TB', 'HDD', 2000, 'SATA III · 7200 rpm', 220, 220, 55],
+  ['barracuda-4tb', 'Seagate', 'Seagate BarraCuda 4TB', 'HDD', 4000, 'SATA III · 5400 rpm', 190, 190, 85],
+  ['sn850x-1tb', 'Western Digital', 'WD Black SN850X 1TB', 'NVMe SSD', 1000, 'PCIe 4.0 x4', 7300, 6300, 99],
+  ['nv3-2tb', 'Kingston', 'Kingston NV3 2TB', 'NVMe SSD', 2000, 'PCIe 4.0 x4', 6000, 5000, 119],
+  ['sn850x-2tb', 'Western Digital', 'WD Black SN850X 2TB', 'NVMe SSD', 2000, 'PCIe 4.0 x4', 7300, 6600, 159],
+  ['990pro-2tb', 'Samsung', 'Samsung 990 Pro 2TB', 'NVMe SSD', 2000, 'PCIe 4.0 x4', 7450, 6900, 189],
+  ['t700-2tb', 'Crucial', 'Crucial T700 2TB', 'NVMe SSD', 2000, 'PCIe 5.0 x4', 12400, 11800, 249],
+  ['990pro-4tb', 'Samsung', 'Samsung 990 Pro 4TB', 'NVMe SSD', 4000, 'PCIe 4.0 x4', 7450, 6900, 339]
+]));
+
+reg('psu', rows(['id', 'brand', 'name', 'watts', 'rating', 'modular', 'form', 'price'], [
+  ['cx550', 'Corsair', 'Corsair CX550', 550, '80+ Bronze', 'Non-modular', 'ATX', 59],
+  ['a650bn', 'MSI', 'MSI MAG A650BN', 650, '80+ Bronze', 'Non-modular', 'ATX', 64],
+  ['mwe750', 'Cooler Master', 'Cooler Master MWE Gold 750 V2', 750, '80+ Gold', 'Full modular', 'ATX', 89],
+  ['rm750e', 'Corsair', 'Corsair RM750e (2025)', 750, '80+ Gold', 'Full modular', 'ATX', 119],
+  ['pp12-850', 'be quiet!', 'be quiet! Pure Power 12 M 850W', 850, '80+ Gold', 'Full modular', 'ATX', 129],
+  ['rm850e', 'Corsair', 'Corsair RM850e (2025)', 850, '80+ Gold', 'Full modular', 'ATX', 139],
+  ['sf750', 'Corsair', 'Corsair SF750', 750, '80+ Platinum', 'Full modular', 'SFX', 169],
+  ['rm1000x', 'Corsair', 'Corsair RM1000x (2024)', 1000, '80+ Gold', 'Full modular', 'ATX', 189],
+  ['sf1000', 'Corsair', 'Corsair SF1000', 1000, '80+ Gold', 'Full modular', 'SFX', 229],
+  ['hx1200i', 'Corsair', 'Corsair HX1200i (2025)', 1200, '80+ Platinum', 'Full modular', 'ATX', 269]
+]));
+
+/* ---------- spec sheets (what the detail panels show) ---------- */
+const SPEC_DEFS = {
+  cpu: [['Manufacturer', i => i.brand], ['Model', i => i.name], ['Socket', i => i.socket], ['Cores / threads', i => `${i.cores}${i.layout ? ' (' + i.layout + ')' : ''} / ${i.threads}`], ['Base clock', i => i.base + ' GHz'], ['Boost clock', i => i.boost + ' GHz'], ['Cache', i => i.cache + ' MB'], ['TDP', i => i.tdp + ' W'], ['Max turbo power', i => i.maxPower + ' W'], ['Memory support', i => i.mem], ['Integrated graphics', i => i.igpu]],
+  gpu: [['Manufacturer', i => i.brand], ['GPU', i => i.chip], ['Chip maker', i => i.chipMaker], ['VRAM', i => i.vram + ' GB'], ['Memory type', i => i.memType], ['Memory bus', i => i.bus + '-bit'], ['Boost clock', i => i.clock.toLocaleString('en-US') + ' MHz'], ['Power consumption', i => i.tdp + ' W'], ['Length', i => i.length + ' mm'], ['Slot width', i => i.slots + '-slot'], ['Cooling design', i => i.cooling], ['Performance index', i => i.perf + ' / 100']],
+  mobo: [['Manufacturer', i => i.brand], ['Model', i => i.name], ['Socket', i => i.socket], ['Chipset', i => i.chipset], ['Form factor', i => i.form], ['Memory type', i => i.memType], ['RAM slots', i => i.slots], ['Max RAM', i => i.maxRam + ' GB'], ['Max memory speed', i => i.maxMem + ' MT/s'], ['M.2 slots', i => i.m2], ['Wi-Fi', i => i.wifi], ['Graphics slot', i => i.pcie]],
+  ram: [['Manufacturer', i => i.brand], ['Model', i => i.name], ['Type', i => i.type], ['Capacity', i => i.capacity + ' GB'], ['Kit', i => `${i.sticks} × ${i.capacity / i.sticks} GB`], ['Speed', i => i.speed + ' MT/s'], ['CAS latency', i => 'CL' + i.cl], ['Voltage', i => i.volt + ' V']],
+  cooler: [['Manufacturer', i => i.brand], ['Model', i => i.name], ['Type', i => i.type === 'AIO' ? 'All-in-one liquid' : i.stock ? 'Air (boxed)' : 'Air tower'], [(i => i.type === 'AIO' ? 'Radiator' : 'Height'), i => i.type === 'AIO' ? i.rad + ' mm' : i.height + ' mm'], ['Fans', i => i.fan], ['Heat dissipation', i => i.tdpRating + ' W'], ['Sockets', i => i.sockets.join(', ')], ['Noise', i => i.noise]],
+  fans: [['Manufacturer', i => i.brand], ['Model', i => i.name], ['Pack contents', i => i.count ? `${i.count} × ${i.size} mm` : 'None'], ['Speed', i => i.rpm], ['Noise', i => i.noise], ['Lighting', i => i.led]],
+  storage: [['Manufacturer', i => i.brand], ['Model', i => i.name], ['Type', i => i.type], ['Capacity', i => capGB(i.capacity)], ['Interface', i => i.iface], ['Sequential read', i => i.read.toLocaleString('en-US') + ' MB/s'], ['Sequential write', i => i.write.toLocaleString('en-US') + ' MB/s'], ['Form factor', i => i.type === 'NVMe SSD' ? 'M.2 2280' : i.type === 'SATA SSD' ? '2.5"' : '3.5"']],
+  psu: [['Manufacturer', i => i.brand], ['Model', i => i.name], ['Wattage', i => i.watts + ' W'], ['Efficiency', i => i.rating], ['Modularity', i => i.modular], ['Form factor', i => i.form]],
+  case: [['Manufacturer', i => i.brand], ['Model', i => i.name], ['Colour', i => i.color], ['Motherboards', i => i.forms.join(', ')], ['Max GPU length', i => i.maxGpu + ' mm'], ['Max air cooler', i => i.maxCooler + ' mm'], ['Radiators', i => i.rads.join(' / ') + ' mm'], ['Included fans', i => i.fans], ['PSU form factor', i => i.psuForms.join(', ')], ['Side panel', i => i.panel]]
+};
+function specRows(item) {
+  return SPEC_DEFS[item.cat].map(([l, f]) => [typeof l === 'function' ? l(item) : l, f(item)]).filter(r => r[1] !== '' && r[1] != null);
+}
+const KEYSPEC = {
+  cpu: i => `${i.cores}C / ${i.threads}T · up to ${i.boost} GHz · ${i.socket}`,
+  gpu: i => `${i.vram} GB ${i.memType} · ${i.tdp} W · ${i.length} mm`,
+  mobo: i => `${i.chipset} · ${i.form} · ${i.memType} · ${i.socket}`,
+  ram: i => `${i.capacity} GB · ${i.type}-${i.speed} · CL${i.cl}`,
+  cooler: i => i.type === 'AIO' ? `${i.rad} mm liquid · ${i.tdpRating} W` : `Air · ${i.height} mm · ${i.tdpRating} W`,
+  fans: i => i.count ? `${i.count} × ${i.size} mm · ${i.led === 'None' ? 'no RGB' : i.led}` : 'Case fans only',
+  storage: i => `${capGB(i.capacity)} · ${i.type} · ${i.read.toLocaleString('en-US')} MB/s`,
+  psu: i => `${i.watts} W · ${i.rating} · ${i.form}`,
+  case: i => `${i.forms.join('/')} · GPU ≤ ${i.maxGpu} mm · ${i.fans} fan${i.fans === 1 ? '' : 's'}`
+};
+const keySpec = i => KEYSPEC[i.cat](i);
+
+/* =====================================================================
+   2. PREBUILT PCs (all parts reference the database above)
+   order: cpu, gpu, mobo, ram, cooler, fans, storage, psu, case
+   ===================================================================== */
+const PC_DEFS = [
+  ['spark', 'Spark', 'Entry', '1080p', 'Your first real gaming PC. Quiet, compact and ready for esports and popular free-to-play games.', ['i3-12100f', 'rx-6600', 'h610m-hdv', 'd4-16-3200', 'laminar', 'p12-3', 'nv3-500', 'cx550', 'q300l']],
+  ['ember', 'Ember', 'Entry', '1080p', 'Fast six-core AMD processor with a modern RTX card. A big step up from any console at this price.', ['r5-5500', 'rtx-5050', 'b550m-hdv', 'd4-16-3200', 'wraith', 'p12-3', 'p3plus-1tb', 'a650bn', 'air903']],
+  ['pulse', 'Pulse', 'Entry', '1080p', 'Balanced 1080p gaming with 32 GB of memory so everything stays smooth while Discord and a browser run alongside.', ['i5-12400f', 'rx-7600', 'b660m-d4', 'd4-32-3200', 'laminar', 'fan-none', 'p3plus-1tb', 'a650bn', 'h5flow']],
+  ['drift', 'Drift', 'Mainstream', '1080p', 'A 12 GB graphics card and the efficient Ryzen 5 5600 make this the budget pick for ultra settings at 1080p.', ['r5-5600', 'arc-b580', 'b550m-hdv', 'd4-32-3200', 'ak400', 'fan-none', 'sn580-1tb', 'a650bn', 'air903']],
+  ['vertex', 'Vertex', 'Mainstream', '1080p', 'AM5 platform with DDR5 and a clear upgrade path. Built for 144 Hz+ 1080p gaming and DLSS.', ['r5-7500f', 'rtx-5060', 'b650m-hdv', 'd5-32-6000', 'ak400', 'fan-none', 'sn580-1tb', 'a650bn', 'popair']],
+  ['aero', 'Aero', 'Mainstream', '1440p', 'Ten-core Intel power and a 16 GB graphics card. Comfortable 1440p without breaking the bank.', ['i5-14400f', 'rx-9060xt', 'b760m-a', 'd5-32-6000', 'pa120', 'fan-none', 'sn850x-1tb', 'mwe750', 'lancool216']],
+  ['cadence', 'Cadence', 'Mainstream', '1440p', 'Sixteen gigabytes of fast GDDR7 and a Ryzen 5 7500F. Efficient, cool and quiet in a white case.', ['r5-7500f', 'rtx-5060ti', 'b650m-a-wifi', 'd5-32-6000', 'pa120', 'fan-none', 'sn580-1tb', 'mwe750', 'h5flow']],
+  ['lumen', 'Lumen', 'Mainstream', '1440p', 'Zen 5 efficiency and an RTX 5070 for high-refresh 1440p with ray tracing in reach.', ['r5-9600x', 'rtx-5070', 'b650m-a-wifi', 'd5-32-6000', 'pa120', 'fan-none', 'sn850x-1tb', 'mwe750', '4000d']],
+  ['orbit', 'Orbit', 'Mainstream', '1440p', 'A value-focused AM4 build with a 3D V-Cache CPU and a 16 GB RX 7800 XT. Ideal if you love strong raw performance per euro.', ['r7-5700x3d', 'rx-7800xt', 'b550-tomahawk', 'd4-32-3600', 'ak400', 'fan-none', 'sn850x-1tb', 'rm750e', '4000d']],
+  ['contour', 'Contour', 'Mainstream', '1440p', 'Unlocked 14-core Intel processor with a 240 mm liquid cooler and a quick RX 9070.', ['i5-14600k', 'rx-9070', 'z790-tomahawk', 'd5-32-6000', 'lf3-240', 'fan-none', 'sn850x-1tb', 'rm750e', '4000d']],
+  ['meridian', 'Meridian', 'High-end', '1440p', 'A refined 1440p high-refresh machine. Quiet dual-tower cooling and plenty of VRAM for the next few years.', ['r7-9700x', 'rx-9070', 'b650-aorus-elite', 'd5-32-6000-cl30', 'pa120', 'fan-none', 'sn850x-1tb', 'rm750e', 'popair']],
+  ['nova', 'Nova', 'High-end', '1440p', 'Ryzen 7 7800X3D paired with an RX 9070 XT. Frame rates that stay locked in CPU-heavy games.', ['r7-7800x3d', 'rx-9070xt', 'b650-aorus-elite', 'd5-32-6000-cl30', 'lf3-360', 'fan-none', 'sn850x-2tb', 'rm850e', 'north']],
+  ['apex', 'Apex', 'High-end', '4K', 'The entry ticket to 4K: an RTX 5070 Ti with a Gen 5-ready platform and a 360 mm cooler.', ['r7-9700x', 'rtx-5070ti', 'b850-tuf', 'd5-32-6000-cl30', 'lf3-360', 'fan-none', '990pro-2tb', 'rm850e', '5000d']],
+  ['zenith', 'Zenith', 'High-end', '1440p', 'A powerhouse for gaming and creating. Twenty Intel cores, fast DDR5-7200 and a quiet 360 mm AIO.', ['i7-14700k', 'rx-9070xt', 'z790-tomahawk', 'd5-32-7200', 'lf3-360', 'fan-none', '990pro-2tb', 'rm850e', 'lancool216']],
+  ['atlas', 'Atlas', 'High-end', '4K', 'The 9800X3D is the fastest gaming CPU you can buy. Add an RTX 5070 Ti and 4K gaming just works.', ['r7-9800x3d', 'rtx-5070ti', 'x870e-tomahawk', 'd5-32-6000-cl30', 'lf3-360', 'fan-none', 'sn850x-2tb', 'rm850e', '5000d']],
+  ['cube', 'Cube', 'High-end', '1440p', 'Small-form-factor 1440p performance in a white mini-ITX case that fits on any desk.', ['r7-9700x', 'rx-9070', 'b650e-i', 'd5-32-6000-cl30', 'ax120', 'fan-none', 'sn850x-1tb', 'sf750', 'nr200p']],
+  ['cube-pro', 'Cube Pro', 'High-end', '4K', 'The same compact footprint with 4K muscle: Ryzen 7 9800X3D, RTX 5070 Ti and a liquid cooler.', ['r7-9800x3d', 'rtx-5070ti', 'b650e-i', 'd5-32-6000-cl30', 'lf3-240', 'fan-none', '990pro-2tb', 'sf750', 'nr200p']],
+  ['summit', 'Summit', 'Enthusiast', '4K', 'A no-nonsense 4K gaming rig with an RTX 5080, 64 GB of memory and a gen-5 platform.', ['r7-9800x3d', 'rtx-5080', 'x870e-tomahawk', 'd5-64-6000', 'lf3-360', 'fan-none', '990pro-2tb', 'rm850e', '5000d']],
+  ['titan', 'Titan', 'Enthusiast', '4K', 'Intel Core Ultra 7 with an RTX 5080 behind glass. LCD-equipped liquid cooling and ARGB fans.', ['u7-265k', 'rtx-5080', 'z890-aorus-elite', 'd5-32-7200', 'kraken-360', 'sl-inf-3', '990pro-2tb', 'rm1000x', 'o11evo']],
+  ['obsidian', 'Obsidian', 'Enthusiast', '4K', 'Flagship Intel i9 with 4 TB of storage and 64 GB of overclocked DDR5. Built for gaming and streaming at once.', ['i9-14900k', 'rtx-5080', 'z790-tomahawk', 'd5-64-6600', 'kraken-360', 'sl-inf-3', '990pro-4tb', 'rm1000x', 'o11evo']],
+  ['monolith', 'Monolith', 'Enthusiast', '4K', 'Sixteen Zen 5 cores, the RTX 5090 and 96 GB of memory. For people who want zero compromises.', ['r9-9950x3d', 'rtx-5090', 'x870e-strix', 'd5-96-6000', 'kraken-360', 'sl-inf-3', '990pro-4tb', 'hx1200i', 'o11evo']],
+  ['sovereign', 'Sovereign', 'Enthusiast', '4K', 'The fastest gaming CPU and the fastest GPU, with a Gen 5 SSD. Ultimate 4K at high refresh rates.', ['r7-9800x3d', 'rtx-5090', 'x870e-strix', 'd5-64-6600', 'lf3-360', 'rs120-3', 't700-2tb', 'rm1000x', '5000d']]
+];
+const partsOf = b => Object.fromEntries(KEYS.map(k => [k, b && b[k] && BYID[k][b[k]] ? BYID[k][b[k]] : null]));
+const sumPrice = P => KEYS.reduce((s, k) => s + (P[k] ? P[k].price : 0), 0);
+const PCS = PC_DEFS.map(([id, name, tier, res, desc, ids]) => {
+  const build = {}; KEYS.forEach((k, i) => { build[k] = ids[i]; });
+  const P = partsOf(build);
+  const parts = sumPrice(P);
+  const price = Math.round((parts * 1.05 + 49) / 10) * 10 - 1;
+  const score = perfScore(P);
+  return { id, name, title: 'Forma ' + name, tier, res, desc, build, P, parts, price, score, value: +(score / price * 1000).toFixed(1) };
+});
+const TIERS = ['Entry', 'Mainstream', 'High-end', 'Enthusiast'];
+
+/* =====================================================================
+   3. LOGIC: performance, power, compatibility
+   ===================================================================== */
+function perfScore(P) { return P.cpu && P.gpu ? Math.round(P.gpu.perf * 0.7 + P.cpu.perf * 0.3) : 0; }
+function power(P) {
+  const any = P.cpu || P.gpu;
+  const peak = any ? (P.cpu ? P.cpu.maxPower : 0) + (P.gpu ? P.gpu.tdp : 0) + 75 : 0;
+  const typical = any ? Math.round((P.gpu ? P.gpu.tdp * 0.85 : 0) + (P.cpu ? P.cpu.tdp * 0.55 : 0) + 60) : 0;
+  return { peak, typical, recommended: Math.ceil(peak * 1.2 / 50) * 50 };
+}
+const GAMES = [
+  { n: 'Cyberpunk 2077', s: 'High · RT off', g: 230, c: 260 },
+  { n: 'Fortnite', s: 'High · DX12', g: 420, c: 430 },
+  { n: 'Valorant', s: 'Max settings', g: 620, c: 560 },
+  { n: 'Call of Duty: Warzone', s: 'Balanced', g: 330, c: 320 },
+  { n: "Baldur's Gate 3", s: 'Ultra', g: 230, c: 190 },
+  { n: 'Red Dead Redemption 2', s: 'High', g: 210, c: 180 }
+];
+const RESF = { '1080p': 1, '1440p': .72, '4K': .42 };
+const HEAVY = ['Cyberpunk 2077', "Baldur's Gate 3", 'Red Dead Redemption 2'];
+function estFps(P, res, game) {
+  if (!P.cpu || !P.gpu) return null;
+  let v = game.g * (P.gpu.perf / 100) * RESF[res];
+  if (res === '4K' && P.gpu.vram < 12) v *= 0.6;
+  else if (res === '1440p' && P.gpu.vram <= 8 && HEAVY.includes(game.n)) v *= 0.92;
+  const cap = game.c * (P.cpu.perf / 100);
+  return Math.max(8, Math.round(Math.min(v, cap)));
+}
+const avgFps = (P, res) => P.cpu && P.gpu ? Math.round(GAMES.reduce((s, g) => s + estFps(P, res, g), 0) / GAMES.length) : null;
+const fpsLabel = f => f >= 144 ? 'Excellent' : f >= 90 ? 'Great' : f >= 60 ? 'Smooth' : f >= 30 ? 'Playable' : 'Struggles';
+
+const STATUS_LABEL = { ok: 'Compatible', warn: 'Warnings', bad: 'Issues found', pending: 'Incomplete' };
+const worst = list => list.includes('bad') ? 'bad' : list.includes('warn') ? 'warn' : list.includes('pending') ? 'pending' : 'ok';
+function checkBuild(b) {
+  const P = partsOf(b), C = [];
+  const A = (key, label, status, msg) => C.push({ key, label, status, msg });
+  const grade = (issues, okMsg) => {
+    const st = worst(issues.map(i => i[0]));
+    return [st === 'pending' ? 'ok' : st, issues.length ? issues.map(i => i[1]).join(' ') : okMsg];
+  };
+
+  // 1. CPU socket
+  if (P.cpu && P.mobo) {
+    P.cpu.socket === P.mobo.socket
+      ? A('socket', 'CPU and motherboard', 'ok', `Both use socket ${P.cpu.socket}.`)
+      : A('socket', 'CPU and motherboard', 'bad', `${P.cpu.name} needs socket ${P.cpu.socket}, but this board is ${P.mobo.socket}.`);
+  } else A('socket', 'CPU and motherboard', 'pending', 'Choose a CPU and a motherboard to check the socket.');
+
+  // 2. RAM
+  if (P.ram && P.mobo) {
+    const is = [];
+    if (P.ram.type !== P.mobo.memType) is.push(['bad', `This board only takes ${P.mobo.memType}, but the kit is ${P.ram.type}.`]);
+    else {
+      if (P.cpu && !P.cpu.mem.includes(P.ram.type)) is.push(['bad', `${P.cpu.name} does not support ${P.ram.type}.`]);
+      if (P.ram.capacity > P.mobo.maxRam) is.push(['bad', `The board supports up to ${P.mobo.maxRam} GB.`]);
+      if (P.ram.sticks > P.mobo.slots) is.push(['bad', `Kit has ${P.ram.sticks} modules but the board has ${P.mobo.slots} slots.`]);
+      if (P.ram.speed > P.mobo.maxMem) is.push(['warn', `Kit is rated ${P.ram.speed} MT/s; this board officially runs up to ${P.mobo.maxMem} MT/s, so it may run slower.`]);
+    }
+    const [st, msg] = grade(is, `${P.ram.type}-${P.ram.speed} in ${P.mobo.slots} slots, ${P.ram.capacity} GB total.`);
+    A('ram', 'Memory and motherboard', st, msg);
+  } else A('ram', 'Memory and motherboard', 'pending', 'Choose memory and a motherboard to check the memory type.');
+
+  // 3. form factor
+  if (P.mobo && P.case) {
+    P.case.forms.includes(P.mobo.form)
+      ? A('form', 'Motherboard and case', 'ok', `${P.mobo.form} board fits (case supports ${P.case.forms.join(', ')}).`)
+      : A('form', 'Motherboard and case', 'bad', `This case only takes ${P.case.forms.join(' / ')}. The board is ${P.mobo.form}.`);
+  } else A('form', 'Motherboard and case', 'pending', 'Choose a motherboard and a case to check the form factor.');
+
+  // 4. GPU clearance
+  if (P.gpu && P.case) {
+    const clr = P.case.maxGpu - P.gpu.length;
+    clr < 0 ? A('gpu', 'Graphics card clearance', 'bad', `The card is ${P.gpu.length} mm long; the case fits ${P.case.maxGpu} mm.`)
+      : clr < 5 ? A('gpu', 'Graphics card clearance', 'warn', `Fits, but only ${clr} mm to spare. Check cable clearance.`)
+        : A('gpu', 'Graphics card clearance', 'ok', `${P.gpu.length} mm card in a ${P.case.maxGpu} mm space (${clr} mm to spare).`);
+  } else A('gpu', 'Graphics card clearance', 'pending', 'Choose a graphics card and a case to check the length.');
+
+  // 5. cooler
+  if (P.cooler && P.cpu) {
+    const is = [];
+    if (!P.cooler.sockets.includes(P.cpu.socket)) is.push(['bad', `This cooler has no mounting for ${P.cpu.socket}.`]);
+    if (P.case) {
+      if (P.cooler.type === 'Air') {
+        const clr = P.case.maxCooler - P.cooler.height;
+        if (clr < 0) is.push(['bad', `Cooler is ${P.cooler.height} mm tall; the case fits ${P.case.maxCooler} mm.`]);
+        else if (clr < 5) is.push(['warn', `Only ${clr} mm of cooler clearance. It may touch the side panel.`]);
+      } else if (!P.case.rads.includes(P.cooler.rad)) is.push(['bad', `This case has no ${P.cooler.rad} mm radiator mount (supports ${P.case.rads.join(' / ')}).`]);
+    }
+    if (P.cooler.tdpRating < P.cpu.tdp) is.push(['warn', `Cooler is rated for ${P.cooler.tdpRating} W; the CPU is a ${P.cpu.tdp} W part.`]);
+    const [st, msg] = grade(is, P.cooler.type === 'AIO' ? `${P.cooler.rad} mm radiator is supported and rated for ${P.cooler.tdpRating} W.` : `Fits the socket${P.case ? ' and case' : ''}, rated for ${P.cooler.tdpRating} W.`);
+    A('cooler', 'CPU cooler', st, msg);
+  } else A('cooler', 'CPU cooler', 'pending', 'Choose a CPU and a cooler to check mounting and cooling capacity.');
+
+  // 6. power
+  if (P.psu && P.cpu && P.gpu) {
+    const pw = power(P), is = [];
+    if (P.case && !P.case.psuForms.includes(P.psu.form)) is.push(['bad', `The case needs a ${P.case.psuForms.join('/')} power supply, but this is ${P.psu.form}.`]);
+    const head = Math.round((P.psu.watts / pw.peak - 1) * 100);
+    if (P.psu.watts < pw.peak) is.push(['bad', `${P.psu.watts} W is below the estimated peak load of ${pw.peak} W.`]);
+    else if (P.psu.watts < pw.peak * 1.2) is.push(['warn', `${P.psu.watts} W leaves only ${head}% headroom over the ~${pw.peak} W peak load. Aim for ${pw.recommended} W or more.`]);
+    const [st, msg] = grade(is, `${P.psu.watts} W for an estimated ~${pw.peak} W peak load (${head}% headroom).`);
+    A('psu', 'Power supply', st, msg);
+  } else if (P.psu && P.case && !P.case.psuForms.includes(P.psu.form)) A('psu', 'Power supply', 'bad', `The case needs a ${P.case.psuForms.join('/')} power supply, but this is ${P.psu.form}.`);
+  else A('psu', 'Power supply', 'pending', 'Choose a CPU, a graphics card and a power supply to check wattage.');
+
+  // 7. airflow
+  if (P.case) {
+    const n = P.case.fans + (P.fans ? P.fans.count : 0);
+    n < 2 ? A('airflow', 'Airflow', 'warn', `Only ${n} fan${n === 1 ? '' : 's'} installed. Add at least one intake and one exhaust fan.`)
+      : A('airflow', 'Airflow', 'ok', `${n} case fans (${P.case.fans} included with the case${P.fans && P.fans.count ? ' + ' + P.fans.count + ' added' : ''}).`);
+  } else A('airflow', 'Airflow', 'pending', 'Choose a case to check airflow.');
+  return C;
+}
+const RELEVANT = {
+  cpu: ['socket', 'ram', 'cooler', 'psu'], gpu: ['gpu', 'psu'], mobo: ['socket', 'ram', 'form'], ram: ['ram'],
+  cooler: ['cooler'], case: ['form', 'gpu', 'cooler', 'airflow', 'psu'], fans: ['airflow'], storage: [], psu: ['psu']
+};
+function optionStatus(build, key, item) {
+  const checks = checkBuild(Object.assign({}, build, { [key]: item.id })).filter(c => RELEVANT[key].includes(c.key) && (c.status === 'warn' || c.status === 'bad'));
+  if (!checks.length) return { status: 'ok', msg: '' };
+  const bad = checks.find(c => c.status === 'bad');
+  const c = bad || checks[0];
+  return { status: c.status, msg: c.msg };
+}
+const overall = checks => worst(checks.map(c => c.status));
+
+if (typeof module !== 'undefined' && module.exports) { /* node test hook is attached at the end of the script */ }
+
+/* =====================================================================
+   4. VISUALISATION: layered SVG case with a camera that pans/zooms
+   viewBox 600 x 700. The "camera" is a CSS transform on <g.cam>.
+   ===================================================================== */
+const union = (...r) => {
+  const x1 = Math.min(...r.map(a => a.x)), y1 = Math.min(...r.map(a => a.y));
+  const x2 = Math.max(...r.map(a => a.x + a.w)), y2 = Math.max(...r.map(a => a.y + a.h));
+  return { x: x1, y: y1, w: x2 - x1, h: y2 - y1 };
+};
+
+function layout(P) {
+  const form = P.mobo ? P.mobo.form : 'ATX';
+  const M = form === 'ITX' ? { w: 190, h: 190 } : form === 'mATX' ? { w: 270, h: 272 } : { w: 270, h: 340 };
+  const mx = 478 - M.w, my = 88;
+  const gl = P.gpu ? P.gpu.length : 300, gs = P.gpu ? P.gpu.slots : 2.5;
+  const gh = Math.round(gs * 20 + 6), gw = Math.min(gl, 400), gx = 472 - gw, gy = Math.round(my + M.h * .62);
+  const cx = Math.round(mx + M.w * .44), cy = Math.round(my + M.h * .22);
+  const slots = P.mobo ? P.mobo.slots : 4, ramH = Math.round(M.h * .4), rx = Math.round(mx + M.w * .7);
+  const m2 = { x: Math.round(mx + M.w * .12), y: Math.round(my + M.h * .47), w: 86, h: 16 };
+  const aio = !!(P.cooler && P.cooler.type === 'AIO');
+  const radLen = aio ? P.cooler.rad : 0;
+  const nf = (P.case ? P.case.fans : 0) + (P.fans ? P.fans.count : 0);
+  const frontN = Math.min(3, Math.max(0, nf - 1));
+  const frontY = { 0: [], 1: [270], 2: [210, 330], 3: [150, 270, 390] }[frontN];
+  const sfx = !!(P.psu && P.psu.form === 'SFX');
+  const psu = sfx ? { x: 410, y: 538, w: 116, h: 70 } : { x: 330, y: 516, w: 196, h: 96 };
+  const drive = P.storage && P.storage.type !== 'NVMe SSD'
+    ? (P.storage.type === 'HDD' ? { x: 84, y: 522, w: 124, h: 88 } : { x: 84, y: 534, w: 100, h: 66 }) : null;
+  const R = {};
+  R.mobo = { x: mx, y: my, w: M.w, h: M.h };
+  R.cpu = { x: cx - 25, y: cy - 25, w: 50, h: 50 };
+  const fp = aio ? { w: 60, h: 60 } : P.cooler ? (P.cooler.big ? { w: 116, h: 108 } : P.cooler.stock ? { w: 72, h: 72 } : { w: 98, h: 100 }) : { w: 90, h: 90 };
+  const radR = aio ? { x: 470 - radLen, y: 52, w: radLen, h: 30 } : null;
+  R.cooler = aio ? union(radR, { x: cx - 30, y: cy - 30, w: 60, h: 60 }) : { x: cx - fp.w / 2, y: cy - fp.h / 2, w: fp.w, h: fp.h };
+  R.ram = { x: rx - 4, y: my + 10, w: slots * 11 + 4, h: ramH + 8 };
+  R.gpu = { x: gx, y: gy, w: gw + 10, h: gh };
+  R.storage = drive || m2;
+  R.psu = psu;
+  const frontR = frontN ? { x: 48, y: frontY[0] - 48, w: 100, h: frontY[frontY.length - 1] - frontY[0] + 96 } : null;
+  const rearR = nf >= 1 ? { x: 484, y: 107, w: 56, h: 56 } : null;
+  R.fans = frontR || rearR || { x: 48, y: 210, w: 100, h: 120 };
+  return { M, mx, my, gx, gy, gw, gh, cx, cy, slots, ramH, rx, m2, aio, radR, fp, frontN, frontY, rearR, frontR, nf, psu, sfx, drive, rect: R };
+}
+
+function fanSVG(cx, cy, r, blades = 7) {
+  let b = '';
+  const f = n => n.toFixed(1);
+  const d = `M${cx} ${cy}C${f(cx + r * .6)} ${f(cy - r * .15)} ${f(cx + r * .62)} ${f(cy - r * .72)} ${f(cx + r * .14)} ${f(cy - r * .93)}C${f(cx - r * .08)} ${f(cy - r * .62)} ${f(cx - r * .16)} ${f(cy - r * .3)} ${cx} ${cy}Z`;
+  for (let i = 0; i < blades; i++) b += `<path d="${d}" transform="rotate(${f(i * 360 / blades)} ${cx} ${cy})" class="v-blade"/>`;
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" class="v-fanring"/><g class="spin" style="transform-origin:${cx}px ${cy}px">${b}</g><circle cx="${cx}" cy="${cy}" r="${f(r * .2)}" class="v-hub"/>`;
+}
+
+function sceneSVG(P, L, o) {
+  const mini = !!o.mini, ghosts = !!o.ghosts && !mini;
+  const T = (x, y, t, cls = 'v-txt', anchor = 'start') => mini ? '' : `<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${esc(t)}</text>`;
+  const hot = rects => mini ? '' : rects.map(r => `<rect class="hl" x="${r.x - 6}" y="${r.y - 6}" width="${r.w + 12}" height="${r.h + 12}" rx="10"/><rect class="hit" x="${r.x - 6}" y="${r.y - 6}" width="${r.w + 12}" height="${r.h + 12}"/>`).join('');
+  const part = (key, inner, rects) => `<g class="part part-${key}" data-part="${key}">${inner}${hot(rects)}</g>`;
+  const ghost = (r, label, rx = 6, pos = 'c') => `<g class="ghost"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="${rx}"/>${T(r.x + r.w / 2, pos === 't' ? r.y + 14 : pos === 'b' ? r.y + r.h - 10 : r.y + r.h / 2 + 3, label, 'v-gtext', 'middle')}</g>`;
+  const R = L.rect;
+  let s = '<ellipse cx="300" cy="680" rx="250" ry="9" class="v-floor"/>';
+
+  // ----- case -----
+  const c = P.case, fin = c ? c.finish : '#303034';
+  let cs = `<rect class="v-feet" x="92" y="656" width="70" height="14" rx="4"/><rect class="v-feet" x="438" y="656" width="70" height="14" rx="4"/>
+    <rect x="40" y="30" width="520" height="630" rx="26" class="v-caseout" style="fill:${fin}"/>
+    <rect x="56" y="46" width="488" height="594" rx="14" class="v-inner"/>
+    <rect x="62" y="500" width="476" height="132" rx="10" class="v-shroud"/><path d="M70 508h460" class="v-shroudline"/>`;
+  for (let i = 0; i < 9; i++) cs += `<path d="M${90 + i * 10} 618h4" class="v-vent"/>`;
+  if (!c && ghosts) cs += T(300, 66, 'Case', 'v-gtext', 'middle');
+  if (c) cs += T(300, 652, c.brand.toUpperCase(), 'v-brand', 'middle');
+  s += part('case', cs, [{ x: 40, y: 30, w: 520, h: 630 }]);
+
+  // ----- motherboard -----
+  if (P.mobo) {
+    const r = R.mobo;
+    let m = `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="8" class="v-board"/>
+      <rect x="${r.x + 8}" y="${r.y + 8}" width="${(r.w * .5).toFixed(0)}" height="12" rx="3" class="v-hs"/>
+      <rect x="${r.x + 8}" y="${r.y + 8}" width="12" height="${(r.h * .34).toFixed(0)}" rx="3" class="v-hs"/>
+      <rect x="${(r.x + r.w * .62).toFixed(0)}" y="${(r.y + r.h * .8).toFixed(0)}" width="${Math.min(52, r.w * .22).toFixed(0)}" height="${Math.min(40, r.h * .16).toFixed(0)}" rx="4" class="v-hs"/>
+      <rect x="${r.x + 14}" y="${L.gy + L.gh - 6}" width="${r.w - 24}" height="6" rx="2" class="v-slot"/>
+      <rect x="${r.x + r.w - 2}" y="${r.y + 8}" width="14" height="${(r.h * .34).toFixed(0)}" rx="2" class="v-hs"/>
+      <path d="M${r.x + 20} ${r.y + r.h - 24}h${(r.w * .4).toFixed(0)}M${r.x + 30} ${r.y + r.h - 34}h${(r.w * .3).toFixed(0)}" class="v-trace"/>`;
+    m += T(r.x + 14, r.y + r.h - 10, `${P.mobo.chipset} · ${P.mobo.form}`);
+    s += part('mobo', m, [r]);
+  } else if (ghosts) s += part('mobo', ghost(R.mobo, 'Motherboard', 8, 'b'), [R.mobo]);
+
+  // ----- RAM -----
+  if (P.ram) {
+    let m = '';
+    const inst = L.slots === 2 ? [0, 1] : [1, 3];
+    for (let i = 0; i < L.slots; i++) {
+      const x = L.rx + i * 11, y = L.my + 12;
+      m += inst.includes(i) ? `<rect x="${x}" y="${y}" width="8" height="${L.ramH}" rx="2" class="v-ram"/><rect x="${x}" y="${y}" width="8" height="14" rx="2" class="v-ramtop"/>`
+        : `<rect x="${x}" y="${y}" width="8" height="${L.ramH}" rx="2" class="v-ramslot"/>`;
+    }
+    s += part('ram', m, [R.ram]);
+  } else if (ghosts) s += part('ram', ghost({ x: L.rx, y: L.my + 12, w: L.slots * 11 - 3, h: L.ramH }, ''), [R.ram]);
+
+  // ----- storage -----
+  if (P.storage) {
+    let m = '';
+    if (L.drive) {
+      const d = L.drive;
+      m = `<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" rx="6" class="v-drive"/><rect x="${d.x + 8}" y="${d.y + 8}" width="${d.w - 16}" height="${d.h - 16}" rx="4" class="v-hs"/><circle cx="${d.x + d.w - 16}" cy="${d.y + d.h - 16}" r="3" class="v-screw"/>` + T(d.x + 14, d.y + d.h / 2 + 3, capGB(P.storage.capacity) + (P.storage.type === 'HDD' ? ' HDD' : ' SSD'), 'v-ctext');
+    } else {
+      const k = L.m2;
+      m = `<rect x="${k.x}" y="${k.y}" width="${k.w}" height="${k.h}" rx="3" class="v-m2"/><rect x="${k.x + 4}" y="${k.y + 3}" width="${k.w - 30}" height="${k.h - 6}" rx="2" class="v-hs"/><circle cx="${k.x + k.w - 8}" cy="${k.y + k.h / 2}" r="3" class="v-screw"/>` + T(k.x + 9, k.y + k.h / 2 + 2.5, capGB(P.storage.capacity), 'v-ctext');
+    }
+    s += part('storage', m, [R.storage]);
+  } else if (ghosts) s += part('storage', ghost(L.m2, 'SSD', 3), [L.m2]);
+
+  // ----- CPU -----
+  if (P.cpu) {
+    const r = R.cpu, tag = P.cpu.name.split(' ').pop();
+    const m = `<rect x="${r.x - 8}" y="${r.y - 8}" width="${r.w + 16}" height="${r.h + 16}" rx="5" class="v-sock"/><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="4" class="v-ihs"/><path d="M${r.x} ${r.y}l9 0l-9 9z" class="v-sock"/>` + T(r.x + r.w / 2, r.y + r.h / 2 + 3, tag, 'v-ctext', 'middle');
+    s += part('cpu', m, [r]);
+  } else if (ghosts) s += part('cpu', ghost(R.cpu, '', 5), [R.cpu]);
+
+  // ----- cooler -----
+  if (P.cooler) {
+    let m = '';
+    if (L.aio) {
+      const a = L.radR, n = Math.round(a.w / 120);
+      m += `<path d="M${a.x + 14} ${a.y + 30}C${a.x + 14} ${a.y + 90} ${L.cx - 70} ${L.cy - 20} ${L.cx - 26} ${L.cy - 12}" class="v-tube"/><path d="M${a.x + 36} ${a.y + 30}C${a.x + 36} ${a.y + 100} ${L.cx - 70} ${L.cy + 12} ${L.cx - 28} ${L.cy + 8}" class="v-tube"/>`;
+      m += `<rect x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" rx="7" class="v-rad"/>`;
+      for (let i = 0; i < n; i++) m += fanSVG(Math.round(a.x + a.w / n * (i + .5)), a.y + 15, 13, 7);
+      m += `<circle cx="${L.cx}" cy="${L.cy}" r="30" class="v-pump"/><circle cx="${L.cx}" cy="${L.cy}" r="21" class="v-pump2"/>` + (P.cooler.lcd ? `<circle cx="${L.cx}" cy="${L.cy}" r="16" class="v-lcd"/>` : '');
+    } else if (P.cooler.stock) {
+      m = `<circle cx="${L.cx}" cy="${L.cy}" r="36" class="v-cooler"/>` + fanSVG(L.cx, L.cy, 29, 9);
+    } else {
+      const f = L.fp, x = L.cx - f.w / 2, y = L.cy - f.h / 2;
+      if (P.cooler.big) m += `<rect x="${x - 6}" y="${y + 4}" width="${f.w}" height="${f.h}" rx="10" class="v-cooler" style="opacity:.7"/>`;
+      m += `<rect x="${x}" y="${y}" width="${f.w}" height="${f.h}" rx="10" class="v-cooler"/>`;
+      for (let i = 1; i < 9; i++) m += `<path d="M${x + 6} ${y + i * f.h / 9}h${f.w - 12}" class="v-fin"/>`;
+      m += fanSVG(L.cx, L.cy, Math.min(f.w, f.h) * .38, 9);
+    }
+    s += part('cooler', m, [R.cooler]);
+  } else if (ghosts) s += part('cooler', ghost({ x: L.cx - 45, y: L.cy - 45, w: 90, h: 90 }, 'CPU · Cooler', 12, 't'), [{ x: L.cx - 45, y: L.cy - 45, w: 90, h: 90 }]);
+
+  // ----- case fans -----
+  if (L.nf >= 1) {
+    let m = '';
+    L.frontY.forEach(y => { m += fanSVG(96, y, 46, 9); });
+    if (L.rearR) m += fanSVG(512, 135, 26, 7);
+    const rects = [L.frontR, L.rearR].filter(Boolean);
+    s += part('fans', m, rects);
+  } else if (ghosts) s += part('fans', `<g class="ghost"><circle cx="96" cy="210" r="46"/><circle cx="96" cy="330" r="46"/></g>`, [R.fans]);
+
+  // ----- PSU (+ cables) -----
+  if (P.psu) {
+    const p = L.psu;
+    let m = `<path d="M${p.x + 40} ${p.y}C${p.x + 40} ${p.y - 60} ${L.gx + L.gw - 30} ${L.gy + L.gh + 60} ${L.gx + L.gw - 30} ${L.gy + L.gh}" class="v-cable"/><path d="M${p.x + p.w - 26} ${p.y}C${p.x + p.w - 26} ${p.y - 90} 486 ${L.my + L.M.h * .7} 486 ${L.my + L.M.h * .55}" class="v-cable"/>`;
+    m += `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8" class="v-psu"/>` + fanSVG(p.x + p.h / 2, p.y + p.h / 2, p.h * .32, 7);
+    m += T(p.x + p.w - 14, p.y + p.h / 2 + 5, P.psu.watts + ' W', 'v-ptxt', 'end');
+    s += part('psu', m, [p]);
+  } else if (ghosts) s += part('psu', ghost(L.psu, 'Power supply', 8), [L.psu]);
+
+  // ----- GPU -----
+  if (P.gpu) {
+    const x = L.gx, y = L.gy, w = L.gw, h = L.gh, nF = w >= 280 ? 3 : 2, fr = (h - 16) / 2;
+    let m = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" class="v-gpu"/><rect x="${x + w - 20}" y="${y + 6}" width="14" height="${h - 12}" rx="3" class="v-gpu2"/><rect x="${x + w}" y="${y + 2}" width="10" height="${h - 4}" rx="2" class="v-bracket"/>`;
+    for (let i = 0; i < nF; i++) m += fanSVG(Math.round(x + 14 + fr + i * ((w - 62 - 2 * fr) / (nF - 1))), Math.round(y + h / 2), fr, 9);
+    m += T(x + 8, y + h - 3, P.gpu.tag, 'v-gtxt');
+    s += part('gpu', m, [R.gpu]);
+  } else if (ghosts) s += part('gpu', ghost({ x: L.gx, y: L.gy, w: 300, h: 56 }, 'Graphics card', 7), [{ x: L.gx, y: L.gy, w: 300, h: 56 }]);
+
+  // glass reflections (never interactive)
+  s += `<g pointer-events="none"><path d="M56 46h210L56 330z" class="v-gloss"/><path d="M340 46h56L150 640h-56z" class="v-gloss2"/></g>`;
+  return s;
+}
+
+/** Static mini illustration for cards, no events, no camera. */
+function miniSVG(P) {
+  const L = layout(P);
+  return `<div class="viz mini static"><svg viewBox="30 18 540 662" aria-hidden="true">${sceneSVG(P, L, { mini: true })}</svg></div>`;
+}
+
+class PCViz {
+  constructor(host, o = {}) {
+    this.host = host;
+    this.o = Object.assign({ interactive: true, ghosts: false, onSelect: null, onHover: null }, o);
+    this.focusKey = null; this.ids = null; this.P = {}; this.L = layout({});
+    host.classList.add('viz');
+    host.innerHTML = `<div class="viz-stage"><svg viewBox="0 0 600 700" role="img" aria-label="Interactive PC case visualisation"><g class="cam"><g class="scene"></g></g></svg></div><div class="viz-cap"></div><button type="button" class="viz-reset">Full view</button><div class="viz-hint">Click a component to explore</div>`;
+    this.stage = $('.viz-stage', host); this.cam = $('.cam', host); this.scene = $('.scene', host);
+    this.cap = $('.viz-cap', host); this.btn = $('.viz-reset', host);
+    this.btn.addEventListener('click', () => this.o.onSelect && this.o.onSelect(null));
+    if (this.o.interactive) {
+      this.scene.addEventListener('click', e => {
+        const p = e.target.closest('[data-part]');
+        if (p && this.o.onSelect) this.o.onSelect(p.dataset.part);
+      });
+      this.scene.addEventListener('mouseover', e => {
+        const p = e.target.closest('[data-part]');
+        if (this.o.onHover) this.o.onHover(p ? p.dataset.part : null);
+      });
+      this.scene.addEventListener('mouseleave', () => this.o.onHover && this.o.onHover(null));
+    } else host.classList.add('static');
+    const coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+    if (!coarse) {
+      host.addEventListener('pointermove', e => {
+        const b = host.getBoundingClientRect();
+        const x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
+        this.stage.style.setProperty('--ry', (x * 7).toFixed(2) + 'deg');
+        this.stage.style.setProperty('--rx', (-y * 5).toFixed(2) + 'deg');
+      });
+      host.addEventListener('pointerleave', () => { this.stage.style.setProperty('--ry', '0deg'); this.stage.style.setProperty('--rx', '0deg'); });
+    }
+  }
+  set(P) {
+    const first = !this.ids;
+    this.P = P; this.L = layout(P);
+    const ids = Object.fromEntries(KEYS.map(k => [k, P[k] ? P[k].id : null]));
+    this.scene.innerHTML = sceneSVG(P, this.L, { ghosts: this.o.ghosts });
+    if (!first) KEYS.forEach(k => { if (this.ids[k] !== ids[k]) { const el = this.scene.querySelector('.part-' + k); if (el) el.classList.add('enter'); } });
+    this.ids = ids;
+    this._apply(first);
+  }
+  focus(key) { this.focusKey = key || null; this._apply(false); }
+  _apply(instant) {
+    const k = this.focusKey, s = this.scene;
+    s.classList.toggle('has-focus', !!k);
+    s.dataset.focus = k || '';
+    $$('.part', s).forEach(p => p.classList.toggle('is-focus', p.dataset.part === k));
+    let t = 'translate(0px,0px) scale(1)';
+    if (k && k !== 'case' && this.L.rect[k]) {
+      const r = this.L.rect[k], pad = 46;
+      let sc = Math.min(600 / (r.w + pad * 2), 700 / (r.h + pad * 2));
+      sc = Math.max(1.15, Math.min(3.2, sc));
+      const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+      t = `translate(${(300 - cx * sc).toFixed(1)}px,${(350 - cy * sc).toFixed(1)}px) scale(${sc.toFixed(3)})`;
+    }
+    if (instant) { this.cam.style.transition = 'none'; this.cam.style.transform = t; requestAnimationFrame(() => { this.cam.style.transition = ''; }); }
+    else this.cam.style.transform = t;
+    this.host.classList.toggle('focused', !!k);
+    this.btn.classList.toggle('show', !!k);
+    if (k) {
+      const it = this.P[k];
+      this.cap.textContent = `${CATS[k].label} · ${it ? it.name : 'Not selected yet'}`;
+      this.cap.classList.add('show');
+    } else this.cap.classList.remove('show');
+  }
+  tour(seq, ms = 3200, onStep) {
+    let i = 0;
+    const step = () => { if (this.paused) return; const k = seq[i % seq.length]; this.focus(k); if (onStep) onStep(i % seq.length); i++; };
+    step();
+    this._tour = setInterval(step, ms);
+    this.host.addEventListener('pointerenter', () => { this.paused = true; });
+    this.host.addEventListener('pointerleave', () => { this.paused = false; });
+  }
+  destroy() { clearInterval(this._tour); }
+}
+
+/* =====================================================================
+   5. APP: shared UI helpers
+   ===================================================================== */
+let cleanups = [];
+const onCleanup = fn => cleanups.push(fn);
+
+function animateNumber(el, to, f = fmt, dur = 750) {
+  if (!el) return;
+  const from = Number(el.dataset.v || 0);
+  el.dataset.v = to;
+  cancelAnimationFrame(el._raf);
+  if (from === to) { el.textContent = f(to); return; }
+  const t0 = performance.now();
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = f(Math.round(from + (to - from) * e));
+    if (p < 1) el._raf = requestAnimationFrame(step);
+  };
+  el._raf = requestAnimationFrame(step);
+}
+function bump(el) { if (!el) return; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+
+function toast(msg, action) {
+  const root = $('#toasts'), el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<span>${esc(msg)}</span>${action ? `<button type="button">${esc(action.label)}</button>` : ''}`;
+  const kill = () => { el.classList.add('out'); setTimeout(() => el.remove(), 420); };
+  if (action) $('button', el).addEventListener('click', () => { action.run(); kill(); });
+  root.appendChild(el);
+  while (root.children.length > 3) root.firstChild.remove();
+  setTimeout(kill, action ? 6500 : 3600);
+}
+
+let modalState = null;
+function openModal(html, cls = '') {
+  closeModal(true);
+  const back = document.createElement('div');
+  back.className = 'back';
+  back.innerHTML = `<div class="modal ${cls}" role="dialog" aria-modal="true"><button class="x" type="button" aria-label="Close">×</button>${html}</div>`;
+  $('#modal-root').appendChild(back);
+  document.body.classList.add('lock');
+  requestAnimationFrame(() => requestAnimationFrame(() => back.classList.add('show')));
+  back.addEventListener('mousedown', e => { if (e.target === back) closeModal(); });
+  $('.x', back).addEventListener('click', () => closeModal());
+  modalState = back;
+  return $('.modal', back);
+}
+function closeModal(now) {
+  const b = modalState; if (!b) return;
+  modalState = null;
+  document.body.classList.remove('lock');
+  if (now) { b.remove(); return; }
+  b.classList.remove('show');
+  setTimeout(() => b.remove(), 450);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* scroll reveal */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' }) : null;
+function observeReveal(root = document) { $$('.reveal:not(.in)', root).forEach(el => io ? io.observe(el) : el.classList.add('in')); }
+
+/* =====================================================================
+   6. APP: persistent state
+   ===================================================================== */
+const emptyBuild = () => Object.fromEntries(KEYS.map(k => [k, null]));
+const sanitize = b => { const o = emptyBuild(); KEYS.forEach(k => { if (b && b[k] && BYID[k][b[k]]) o[k] = b[k]; }); return o; };
+let B = sanitize(store.get('build', null));
+let CMP = (store.get('cmp', []) || []).filter(id => PCS.some(p => p.id === id)).slice(0, 4);
+const persistBuild = () => store.set('build', B);
+const buildTotal = () => sumPrice(partsOf(B));
+const pcById = id => PCS.find(p => p.id === id);
+
+function updateNavTotal() {
+  const t = buildTotal();
+  animateNumber($('#navTotalTxt'), t, v => v ? `Your build · ${fmt(v)}` : 'Your build', 600);
+}
+
+/* compare list */
+function syncCmpUI() {
+  $$('[data-cmp]').forEach(b => {
+    const on = CMP.includes(b.dataset.cmp);
+    b.classList.toggle('on', on);
+    const l = $('.lbl', b); if (l) l.textContent = on ? '✓ Added' : 'Compare';
+  });
+  const tray = $('#tray'), onCmpPage = parseHash().r === 'compare';
+  if (CMP.length && !onCmpPage) {
+    tray.innerHTML = `<span><b>${CMP.length}</b> PC${CMP.length > 1 ? 's' : ''} selected</span><a class="btn sm" href="#/compare">Compare${CMP.length < 2 ? '' : ' now'}</a><button class="x" type="button" data-act="clear-cmp" aria-label="Clear comparison">✕</button>`;
+    tray.classList.add('show');
+  } else tray.classList.remove('show');
+}
+function toggleCmp(id) {
+  if (CMP.includes(id)) CMP = CMP.filter(x => x !== id);
+  else {
+    if (CMP.length >= 4) { toast('You can compare up to 4 PCs at once.'); return; }
+    CMP.push(id);
+  }
+  store.set('cmp', CMP); syncCmpUI();
+  if (parseHash().r === 'compare') viewCompare();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-cmp]');
+  if (b) { e.preventDefault(); toggleCmp(b.dataset.cmp); return; }
+  if (e.target.closest('[data-act="clear-cmp"]')) { CMP = []; store.set('cmp', CMP); syncCmpUI(); }
+});
+
+/* =====================================================================
+   7. SHARED RENDER BLOCKS
+   ===================================================================== */
+function specPanelHTML(it) {
+  const rowsH = specRows(it).map(([l, v]) => `<div class="sp"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('');
+  return `<div class="spec-panel"><div class="spec-head"><span class="thumb-ico">${ICON[it.cat]}</span><div><div class="eyebrow">${CATS[it.cat].label}</div><h4>${esc(it.name)}</h4></div><div class="price">${fmt(it.price)}</div></div>
+  <p class="muted" style="font-size:14.5px;margin:2px 0 4px">${esc(it.desc)}</p><div class="spec-grid">${rowsH}</div></div>`;
+}
+
+function pcCardHTML(pc, i = 0) {
+  const P = pc.P;
+  return `<article class="pc-card" style="--i:${i}">
+    <a class="pc-link" href="#/pc/${pc.id}" aria-label="View ${esc(pc.title)}"></a>
+    <div class="pc-thumb">${miniSVG(P)}</div>
+    <div class="pc-body">
+      <div class="pc-tags"><span class="badge">${pc.tier}</span><span class="badge ghost">${pc.res}</span></div>
+      <h3>${esc(pc.title)}</h3>
+      <p>${esc(pc.desc.length > 96 ? pc.desc.slice(0, pc.desc.lastIndexOf(' ', 94)) + '…' : pc.desc)}</p>
+      <ul class="mini-specs"><li><b>${esc(P.cpu.name)}</b></li><li><b>${esc(P.gpu.chip.replace(/^(GeForce|Radeon|Intel) /, ''))}</b> · ${P.gpu.vram} GB</li><li>${P.ram.capacity} GB ${P.ram.type} · ${capGB(P.storage.capacity)} ${P.storage.type === 'HDD' ? 'HDD' : 'SSD'}</li></ul>
+      <div class="pc-foot"><span class="price">${fmt(pc.price)}</span><button class="btn sm" type="button" data-cmp="${pc.id}"><span class="lbl">Compare</span></button></div>
+    </div></article>`;
+}
+
+/* ---------- insights: performance, power, compatibility and cost ---------- */
+function mountInsights(root, ctx = {}) {
+  let res = ctx.res || '1440p', lastBuild = null;
+  root.innerHTML = `
+  <section class="card panel reveal" data-p="fps">
+    <div class="sub-head"><div><span class="eyebrow">Performance</span><h2>Estimated gaming performance</h2></div>
+      <div class="tabs" role="tablist">${['1080p', '1440p', '4K'].map(r => `<button type="button" data-res="${r}" class="${r === res ? 'on' : ''}">${r}</button>`).join('')}</div></div>
+    <div class="fps-sum muted"></div>
+    <div class="fps-rows"></div>
+    <p class="note">Estimates only. These FPS figures come from a simple model of CPU and GPU class, not from benchmarks, and real results vary with drivers, game version, settings and the rest of your system. Not a guarantee of performance.</p>
+  </section>
+  <div class="two">
+    <section class="card panel reveal" data-p="power"><div class="sub-head"><div><span class="eyebrow">Power</span><h2>Power consumption</h2></div></div><div class="power-body"></div></section>
+    <section class="card panel reveal" data-p="cost"><div class="sub-head"><div><span class="eyebrow">Cost</span><h2>Cost breakdown</h2></div></div><div class="cost-body"></div></section>
+  </div>
+  <section class="card panel reveal" data-p="compat"><div class="sub-head"><div><span class="eyebrow">Compatibility</span><h2>Compatibility overview</h2></div><span class="pill compat-pill"></span></div><div class="chk-grid"></div></section>`;
+  observeReveal(root);
+  const $p = n => $(`[data-p="${n}"]`, root);
+
+  function paintFps() {
+    const P = partsOf(lastBuild), rowsEl = $('.fps-rows', root), sum = $('.fps-sum', root);
+    if (!P.cpu || !P.gpu) {
+      sum.textContent = '';
+      rowsEl.innerHTML = '<div class="empty" style="grid-column:auto;padding:36px 20px">Choose a CPU and a graphics card to see estimated frame rates.</div>';
+      return;
+    }
+    const avg = avgFps(P, res);
+    sum.innerHTML = `Average across these games at <b style="color:var(--ink)">${res}</b>: <b style="color:var(--ink)">${avg} FPS</b> · ${fpsLabel(avg)}`;
+    rowsEl.innerHTML = GAMES.map(g => {
+      const f = estFps(P, res, g), w = Math.min(100, f / 300 * 100), cl = f < 30 ? 'c-bad' : f < 60 ? 'c-low' : '';
+      return `<div class="fps-row"><div class="g">${esc(g.n)}<small>${esc(g.s)}</small></div><div class="bar"><i class="${cl}" style="--w:${w.toFixed(1)}%;width:${w.toFixed(1)}%"></i></div><b>${f}<small>FPS</small></b></div>`;
+    }).join('');
+  }
+  function paintPower() {
+    const P = partsOf(lastBuild), el = $('.power-body', root);
+    if (!P.cpu && !P.gpu) { el.innerHTML = '<p class="muted">Choose a CPU and a graphics card to estimate power draw.</p>'; return; }
+    const pw = power(P);
+    let gauge = '', psuLine = `<div class="kv"><span>Recommended PSU</span><b>${pw.recommended} W or more</b></div>`;
+    if (P.psu) {
+      const pct = pw.peak / P.psu.watts * 100, cl = pct > 100 ? 'bad' : pct > 83 ? 'warn' : '';
+      gauge = `<div class="gauge"><i class="${cl}" style="--w:${Math.min(100, pct).toFixed(0)}%;width:${Math.min(100, pct).toFixed(0)}%"></i></div><div class="tiny muted">${pct.toFixed(0)}% of your ${P.psu.watts} W power supply at peak load</div>`;
+      psuLine = `<div class="kv"><span>Selected PSU</span><b>${P.psu.watts} W · ${esc(P.psu.rating)}</b></div>` + psuLine;
+    }
+    el.innerHTML = `<div class="power-big">≈ ${pw.peak} W</div><div class="muted" style="font-size:14px">Estimated peak system load</div>${gauge}
+      <div style="margin-top:14px"><div class="kv"><span>Typical while gaming</span><b>≈ ${pw.typical} W</b></div>
+      <div class="kv"><span>CPU (max turbo)</span><b>${P.cpu ? P.cpu.maxPower + ' W' : '-'}</b></div>
+      <div class="kv"><span>Graphics card</span><b>${P.gpu ? P.gpu.tdp + ' W' : '-'}</b></div>
+      <div class="kv"><span>Rest of system</span><b>75 W</b></div>${psuLine}</div>`;
+  }
+  function paintCost() {
+    const P = partsOf(lastBuild), el = $('.cost-body', root), parts = sumPrice(P);
+    if (!parts) { el.innerHTML = '<p class="muted">Add components to see where your budget goes.</p>'; return; }
+    const order = ctx.order || BUILDER_ORDER;
+    let h = '<div class="bk">' + order.filter(k => P[k]).map(k => `<div class="bk-row"><div><span>${CATS[k].label}</span></div><div class="bar"><i style="--w:${(P[k].price / parts * 100).toFixed(1)}%;width:${(P[k].price / parts * 100).toFixed(1)}%"></i></div><b>${fmt(P[k].price)}</b></div>`).join('') + '</div>';
+    h += `<div style="margin-top:16px"><div class="kv"><span>Components</span><b>${fmt(parts)}</b></div>`;
+    if (ctx.assembly) h += `<div class="kv"><span>${esc(ctx.assembly.label)}</span><b>${fmt(ctx.assembly.amount)}</b></div><div class="kv" style="border:0"><span style="color:var(--ink)"><b>Total</b></span><b class="price" style="font-size:20px">${fmt(parts + ctx.assembly.amount)}</b></div>`;
+    else h += `<div class="kv" style="border:0"><span style="color:var(--ink)"><b>Total</b></span><b class="price" style="font-size:20px">${fmt(parts)}</b></div>`;
+    el.innerHTML = h + '</div><p class="note" style="margin-top:12px">Illustrative prices, not live retailer prices.</p>';
+  }
+  function paintCompat() {
+    const checks = checkBuild(lastBuild), st = overall(checks), pill = $('.compat-pill', root);
+    pill.innerHTML = `${siIcon(st)}${STATUS_LABEL[st]}`;
+    $('.chk-grid', root).innerHTML = checks.map(c => `<div class="chk-item st-${c.status}">${siIcon(c.status)}<div><b>${esc(c.label)}</b><span class="m">${esc(c.msg)}</span></div></div>`).join('');
+  }
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-res]'); if (!b || b.dataset.res === res) return;
+    res = b.dataset.res;
+    $$('.tabs button', root).forEach(x => x.classList.toggle('on', x === b));
+    const rowsEl = $('.fps-rows', root); rowsEl.classList.add('calc');
+    setTimeout(() => { paintFps(); rowsEl.classList.remove('calc'); }, 180);
+  });
+  return {
+    update(build) { lastBuild = build; paintFps(); paintPower(); paintCost(); paintCompat(); },
+    setRes(r) { res = r; }
+  };
+}
+
+/* =====================================================================
+   8. VIEWS
+   ===================================================================== */
+const setTitle = t => { document.title = t ? `${t} | Forma` : 'Forma | Your next PC. Built your way.'; };
+const totalParts = KEYS.reduce((s, k) => s + DB[k].length, 0);
+
+/* ---------- Home ---------- */
+function viewHome() {
+  setTitle('');
+  const hero = pcById('titan'), featured = ['drift', 'nova', 'summit'].map(pcById);
+  $('#view').innerHTML = `
+  <section class="container hero">
+    <div>
+      <span class="eyebrow reveal">PC building, reimagined</span>
+      <h1 class="reveal" style="--d:1">Your next PC.<br><span>Built your way.</span></h1>
+      <p class="lead reveal" style="--d:2">Explore high-performance gaming PCs or build your perfect setup, one component at a time.</p>
+      <div class="cta reveal" style="--d:3"><a class="btn primary lg" href="#/prebuilt">Explore prebuilt PCs ${ICON.arrow}</a><a class="btn lg" href="#/builder">Start building</a></div>
+      <div class="hero-meta reveal" style="--d:4"><span><b>${PCS.length}</b> prebuilt PCs</span><span><b>${totalParts}</b> components</span><span>Live compatibility checks</span></div>
+    </div>
+    <div class="hero-viz reveal" style="--d:2"><div class="viz-card"><div id="heroViz"></div></div><div class="tour-tag" id="tourDots">${[0, 1, 2, 3, 4, 5, 6].map(() => '<i></i>').join('')}</div></div>
+  </section>
+
+  <section class="sec" style="padding-top:clamp(40px,6vw,80px)"><div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">Everything in one place</span><h2 class="big">Three ways to get<br>to your perfect PC.</h2></div>
+    <div class="tiles">
+      <a class="tile reveal" href="#/prebuilt" style="--d:0"><span class="num">01</span><h3>Explore prebuilt PCs</h3><p>${PCS.length} complete systems from entry level to enthusiast. Click any part to zoom in and see exactly what is inside.</p><span class="more">Browse the collection <i>→</i></span><span class="tile-art">${ICON.case}</span></a>
+      <a class="tile dark reveal" href="#/builder" style="--d:1"><span class="num">02</span><h3>Build your own PC</h3><p>Pick every part yourself. Watch the price update live while the compatibility checker keeps you safe.</p><span class="more">Open the builder <i>→</i></span><span class="tile-art">${ICON.cpu}</span></a>
+      <a class="tile reveal" href="#/components" style="--d:2"><span class="num">03</span><h3>Compare components</h3><p>Browse ${totalParts} parts with detailed specifications, filter by brand and see which Forma PCs use them.</p><span class="more">Explore components <i>→</i></span><span class="tile-art">${ICON.gpu}</span></a>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">Built for clarity</span><h2 class="big">Know exactly what<br>is inside your PC.</h2></div>
+    <div class="trio">
+      <div class="reveal"><div class="ti">${ICON.shield}</div><h4>Compatibility, checked</h4><p>Sockets, memory type, case clearance, cooler fit and power draw are verified as you build.</p></div>
+      <div class="reveal" style="--d:1"><div class="ti">${ICON.chart}</div><h4>Honest performance estimates</h4><p>Estimated FPS for popular games at 1080p, 1440p and 4K, always clearly labelled as estimates.</p></div>
+      <div class="reveal" style="--d:2"><div class="ti">${ICON.tag}</div><h4>Transparent pricing</h4><p>Every part has its own price and every total has a full breakdown. Prices shown are illustrative.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="container">
+    <div class="sub-head reveal"><div><span class="eyebrow">Featured builds</span><h2 style="font-size:clamp(30px,4vw,48px)">A good place to start.</h2></div><a class="btn" href="#/prebuilt">View all ${PCS.length} ${ICON.arrow}</a></div>
+    <div class="grid reveal">${featured.map((p, i) => pcCardHTML(p, i)).join('')}</div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="container"><div class="band reveal">
+    <h2>Not quite right?<br>Make it yours.</h2><p>Start from any prebuilt PC, swap out the parts you want and keep an eye on price and compatibility.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn primary lg" href="#/builder">Start building</a><a class="btn lg" href="#/builder/${hero.id}">Customise ${esc(hero.title)}</a></div>
+  </div></div></section>`;
+
+  const viz = new PCViz($('#heroViz'), { onSelect: k => viz.focus(k) });
+  viz.set(hero.P);
+  const dots = $$('#tourDots i');
+  viz.tour([null, 'gpu', 'cooler', 'cpu', 'ram', 'storage', 'psu'], 3200, i => dots.forEach((d, j) => d.classList.toggle('on', j === i)));
+  onCleanup(() => viz.destroy());
+  const hv = $('.hero-viz');
+  const onScroll = () => { hv.style.transform = `translateY(${Math.min(scrollY, 900) * .07}px)`; };
+  addEventListener('scroll', onScroll, { passive: true });
+  onCleanup(() => removeEventListener('scroll', onScroll));
+}
+
+/* ---------- Prebuilt list ---------- */
+const F0 = { min: 500, max: 5600, gpu: '', cpu: '', ram: '', tier: '', res: '', sort: 'price-asc' };
+let F = Object.assign({}, F0, store.get('filters', {}));
+function viewPrebuilt() {
+  setTitle('Prebuilt PCs');
+  const usedGpus = [...new Set(PCS.map(p => p.P.gpu.id))].map(id => BYID.gpu[id]).sort((a, b) => a.perf - b.perf);
+  const usedCpus = [...new Set(PCS.map(p => p.P.cpu.id))].map(id => BYID.cpu[id]).sort((a, b) => a.perf - b.perf);
+  const seg = (name, opts) => `<div class="seg" data-f="${name}">${opts.map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join('')}</div>`;
+  $('#view').innerHTML = `
+  <div class="container">
+    <div class="page-head"><span class="eyebrow reveal">Prebuilt PCs</span><h1 class="reveal" style="--d:1">Ready to play.</h1><p class="lead reveal" style="--d:2">${PCS.length} gaming PCs with realistic component combinations. Filter by what matters to you, then open any PC to explore its parts.</p></div>
+    <div class="listing">
+      <aside class="filters card">
+        <button class="btn f-toggle" type="button" id="fToggle" style="justify-content:space-between;width:100%"><span>Filters <span class="badge" id="fCount">0</span></span><i class="chev"></i></button>
+        <div class="f-body" id="fBody"><div>
+          <h4>Filters <button class="btn sm" type="button" id="fReset">Reset</button></h4>
+          <div class="f-grp"><label class="l">Price range · <span id="priceLbl"></span></label><input type="range" id="pMin" min="500" max="5600" step="50" aria-label="Minimum price"><input type="range" id="pMax" min="500" max="5600" step="50" aria-label="Maximum price"></div>
+          <div class="f-grp"><label class="l">Performance category</label>${seg('tier', [['', 'All'], ...TIERS.map(t => [t, t])])}</div>
+          <div class="f-grp"><label class="l">Gaming resolution</label>${seg('res', [['', 'All'], ['1080p', '1080p'], ['1440p', '1440p'], ['4K', '4K']])}</div>
+          <div class="f-grp"><label class="l">Graphics card</label><select id="fGpu"><option value="">Any GPU</option>${usedGpus.map(g => `<option value="${g.id}">${esc(g.chip)}</option>`).join('')}</select></div>
+          <div class="f-grp"><label class="l">Processor</label><select id="fCpu"><option value="">Any CPU</option>${usedCpus.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div>
+          <div class="f-grp"><label class="l">Memory</label>${seg('ram', [['', 'Any'], ['16', '16 GB'], ['32', '32 GB'], ['64', '64 GB+']])}</div>
+        </div></div>
+      </aside>
+      <div>
+        <div class="results-bar"><div><b id="count"></b> <span class="muted">PCs match</span></div><div style="display:flex;align-items:center;gap:10px"><label class="muted tiny" for="fSort">Sort by</label><select id="fSort" style="width:auto"><option value="price-asc">Lowest price</option><option value="price-desc">Highest price</option><option value="perf">Best performance</option><option value="value">Best value</option></select></div></div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+  </div>`;
+
+  const grid = $('#grid');
+  const apply = () => {
+    let list = PCS.filter(p => p.price >= F.min && p.price <= F.max
+      && (!F.gpu || p.P.gpu.id === F.gpu) && (!F.cpu || p.P.cpu.id === F.cpu)
+      && (!F.tier || p.tier === F.tier) && (!F.res || p.res === F.res)
+      && (!F.ram || (F.ram === '64' ? p.P.ram.capacity >= 64 : p.P.ram.capacity === +F.ram)));
+    const s = { 'price-asc': (a, b) => a.price - b.price, 'price-desc': (a, b) => b.price - a.price, perf: (a, b) => b.score - a.score || a.price - b.price, value: (a, b) => b.value - a.value }[F.sort];
+    list.sort(s);
+    $('#count').textContent = list.length;
+    grid.innerHTML = list.length ? list.map((p, i) => pcCardHTML(p, i)).join('') : `<div class="empty"><h3>No PCs match these filters</h3><p>Try widening the price range or resetting the filters.</p><button class="btn" type="button" style="margin-top:18px" id="emptyReset">Reset filters</button></div>`;
+    syncCmpUI();
+    const n = ['gpu', 'cpu', 'ram', 'tier', 'res'].filter(k => F[k]).length + (F.min > F0.min || F.max < F0.max ? 1 : 0);
+    $('#fCount').textContent = n;
+  };
+  const paintControls = () => {
+    $('#pMin').value = F.min; $('#pMax').value = F.max;
+    $('#priceLbl').textContent = `${fmt(F.min)} – ${fmt(F.max)}`;
+    $('#fGpu').value = F.gpu; $('#fCpu').value = F.cpu; $('#fSort').value = F.sort;
+    $$('.seg').forEach(sg => $$('button', sg).forEach(b => b.classList.toggle('on', b.dataset.v === F[sg.dataset.f])));
+  };
+  const commit = () => { store.set('filters', F); paintControls(); apply(); };
+  $('#pMin').addEventListener('input', e => { F.min = +e.target.value; if (F.min > F.max) F.max = F.min; commit(); });
+  $('#pMax').addEventListener('input', e => { F.max = +e.target.value; if (F.max < F.min) F.min = F.max; commit(); });
+  $('#fGpu').addEventListener('change', e => { F.gpu = e.target.value; commit(); });
+  $('#fCpu').addEventListener('change', e => { F.cpu = e.target.value; commit(); });
+  $('#fSort').addEventListener('change', e => { F.sort = e.target.value; commit(); });
+  $$('.seg').forEach(sg => sg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; F[sg.dataset.f] = b.dataset.v; commit(); }));
+  const reset = () => { F = Object.assign({}, F0); commit(); };
+  $('#fReset').addEventListener('click', reset);
+  grid.addEventListener('click', e => { if (e.target.closest('#emptyReset')) reset(); });
+  $('#fToggle').addEventListener('click', () => { const o = $('#fBody').classList.toggle('open'); $('#fToggle').setAttribute('aria-expanded', o); });
+  commit();
+}
+
+/* ---------- Prebuilt detail ---------- */
+function viewPC(id) {
+  const pc = pcById(id);
+  if (!pc) { location.hash = '#/prebuilt'; return; }
+  setTitle(pc.title);
+  const P = pc.P, assembly = { label: 'Assembly, testing and 2-year warranty', amount: pc.price - pc.parts };
+  $('#view').innerHTML = `
+  <div class="container">
+    <a class="crumb" href="#/prebuilt">${ICON.back} All prebuilt PCs</a>
+    <div class="pc-top">
+      <div style="max-width:640px"><div class="pc-tags" style="margin-bottom:6px"><span class="badge">${pc.tier}</span><span class="badge ghost">Built for ${pc.res}</span><span class="badge ghost">${avgFps(P, '1440p')} FPS avg. @1440p (est.)</span></div><h1>${esc(pc.title)}</h1><p class="lead">${esc(pc.desc)}</p></div>
+      <div style="text-align:right"><div class="price" id="pcPrice">€0</div><div class="tiny muted">Illustrative price incl. assembly</div>
+        <div style="display:flex;gap:8px;margin-top:16px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" type="button" data-cmp="${pc.id}"><span class="lbl">Compare</span></button><a class="btn primary" href="#/builder/${pc.id}">Customise in builder</a></div></div>
+    </div>
+    <div class="split">
+      <div class="sticky"><div class="viz-card"><div id="pcViz"></div></div></div>
+      <div>
+        <div class="sub-head" style="margin-bottom:14px"><div><h2 style="font-size:24px">Inside this PC</h2><div class="muted tiny">Select a component to zoom in on it.</div></div><button class="btn sm" type="button" id="fullView">Full view</button></div>
+        <div class="comp-list" id="compList">${EXPLORER_ORDER.map(k => { const it = P[k]; return `<div class="comp-row" data-k="${k}"><button class="comp-head" type="button" aria-expanded="false"><span class="slot-ico">${ICON[k]}</span><span class="slot-txt"><small>${CATS[k].label}</small><b>${esc(it.name)}</b></span><span class="slot-price">${fmt(it.price)}</span><i class="chev"></i></button><div class="acc"><div class="acc-in">${specPanelHTML(it)}</div></div></div>`; }).join('')}</div>
+      </div>
+    </div>
+    <div class="stack" id="insights"></div>
+  </div>`;
+  animateNumber($('#pcPrice'), pc.price, fmt, 900);
+  let cur = null;
+  const viz = new PCViz($('#pcViz'), { onSelect: k => select(k) });
+  viz.set(P);
+  function select(k) {
+    cur = k;
+    $$('.comp-row').forEach(r => {
+      const on = r.dataset.k === k;
+      r.classList.toggle('open', on); $('.acc', r).classList.toggle('open', on); $('.comp-head', r).setAttribute('aria-expanded', on);
+    });
+    viz.focus(k);
+    if (k) {
+      const row = $(`.comp-row[data-k="${k}"]`);
+      setTimeout(() => {
+        if (innerWidth <= 980) $('.sticky').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else { const r = row.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight - 20) row.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      }, 120);
+    }
+  }
+  $('#compList').addEventListener('click', e => { const h = e.target.closest('.comp-head'); if (!h) return; const k = h.parentElement.dataset.k; select(cur === k ? null : k); });
+  $('#fullView').addEventListener('click', () => select(null));
+  mountInsights($('#insights'), { res: pc.res, assembly, order: EXPLORER_ORDER }).update(pc.build);
+  syncCmpUI();
+}
+
+/* ---------- Builder ---------- */
+let openKey = null, bViz = null, bIns = null;
+const pickState = {};
+function viewBuilder(arg) {
+  setTitle('PC Builder');
+  let loaded = null;
+  if (arg && pcById(arg)) { loaded = pcById(arg); B = sanitize(loaded.build); persistBuild(); history.replaceState(null, '', '#/builder'); }
+  openKey = null;
+  $('#view').innerHTML = `
+  <div class="container">
+    <div class="page-head"><span class="eyebrow reveal">PC Builder</span><h1 class="reveal" style="--d:1">Build it your way.</h1><p class="lead reveal" style="--d:2">Choose each component and watch your PC take shape. Price and compatibility update with every change.</p></div>
+    <div class="split">
+      <div class="sticky sum-wrap">
+        <div class="viz-card"><div id="bViz"></div></div>
+        <div class="card sum-card">
+          <div class="sum-top"><div><div class="eyebrow">Total price</div><div class="total" id="total">€0</div></div><span class="pill" id="cPill"></span></div>
+          <div class="progress"><i id="prog"></i></div>
+          <div class="tiny muted" id="sumMeta"></div>
+          <div class="tiny" id="sumIssue" style="min-height:1em"></div>
+          <div class="sum-actions"><button class="btn sm" type="button" id="bSave">${ICON.save} Save</button><button class="btn sm" type="button" id="bLoad">${ICON.load} Load</button><button class="btn sm" type="button" id="bPreset">Start from a PC</button><button class="btn sm" type="button" id="bReset">${ICON.reset} Reset</button></div>
+        </div>
+      </div>
+      <div><div class="comp-list" id="slots">${BUILDER_ORDER.map(k => `
+        <div class="slot" data-k="${k}">
+          <div class="slot-row"><button class="slot-head" type="button" aria-expanded="false"><span class="slot-ico">${ICON[k]}</span><span class="slot-txt"><small>${CATS[k].label}</small><b class="empty-t">${CATS[k].ask}</b></span><span class="slot-st"></span><span class="slot-price">-</span><i class="chev"></i></button><button class="slot-x hid" type="button" aria-label="Remove ${CATS[k].label}">×</button></div>
+          <div class="acc"><div class="acc-in"><div class="picker"></div></div></div>
+        </div>`).join('')}</div></div>
+    </div>
+    <div class="stack" id="insights"></div>
+  </div>
+  <div class="mbar"><div><small>Total</small><span class="t" id="mTotal">€0</span></div><button class="btn" type="button" id="mSave">Save build</button></div>`;
+
+  bViz = new PCViz($('#bViz'), { ghosts: true, onSelect: k => { if (!k) closeSlot(); else openSlot(k); } });
+  bIns = mountInsights($('#insights'), { res: '1440p', order: BUILDER_ORDER });
+
+  const slotEl = k => $(`.slot[data-k="${k}"]`);
+  function paintSlot(k) {
+    const el = slotEl(k), it = BYID[k][B[k]], b = $('.slot-txt b', el);
+    b.textContent = it ? it.name : CATS[k].ask; b.className = it ? '' : 'empty-t';
+    $('.slot-price', el).textContent = it ? fmt(it.price) : '-';
+    $('.slot-x', el).classList.toggle('hid', !it);
+    const st = it ? optionStatus(B, k, it) : null;
+    $('.slot-st', el).innerHTML = st && st.status !== 'ok' ? `<span title="${esc(st.msg)}">${siIcon(st.status)}</span>` : '';
+  }
+  function paintPicker(k, animate) {
+    const el = $('.picker', slotEl(k)), ps = pickState[k] || (pickState[k] = { sort: 'price-asc', hide: false, cmp: [] });
+    const cur = BYID[k][B[k]];
+    let items = DB[k].map(it => ({ it, st: optionStatus(B, k, it) }));
+    if (ps.hide) items = items.filter(x => x.st.status !== 'bad' || (cur && cur.id === x.it.id));
+    const perfKey = k === 'cpu' || k === 'gpu';
+    items.sort(ps.sort === 'price-desc' ? (a, b) => b.it.price - a.it.price : ps.sort === 'perf' && perfKey ? (a, b) => b.it.perf - a.it.perf : (a, b) => a.it.price - b.it.price);
+    const cmpItems = ps.cmp.map(id => BYID[k][id]).filter(Boolean);
+    let cmpH = '';
+    if (cmpItems.length >= 2) {
+      const labels = specRows(cmpItems[0]).map(r => r[0]);
+      cmpH = `<div class="cmp-t"><table><thead><tr><th></th>${cmpItems.map(c => `<th>${esc(c.name)}</th>`).join('')}</tr></thead><tbody>
+        <tr><td>Price</td>${cmpItems.map(c => `<td><b>${fmt(c.price)}</b></td>`).join('')}</tr>
+        ${labels.filter(l => l !== 'Manufacturer' && l !== 'Model').map(l => { const vals = cmpItems.map(c => { const r = specRows(c).find(x => x[0] === l); return r ? String(r[1]) : '-'; }); return `<tr class="${new Set(vals).size === 1 ? 'same' : ''}"><td>${esc(l)}</td>${vals.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`; }).join('')}
+      </tbody></table></div>`;
+    } else if (cmpItems.length === 1) cmpH = `<p class="tiny muted" style="margin-bottom:12px">Pick one more product to compare it side by side.</p>`;
+    el.className = 'picker' + (animate ? '' : ' na');
+    el.innerHTML = `<div class="pk-bar"><select data-pk="sort" aria-label="Sort"><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option>${perfKey ? '<option value="perf">Best performance</option>' : ''}</select>
+      <button type="button" class="tgl ${ps.hide ? 'on' : ''}" data-pk="hide"><i></i>Hide incompatible</button>${ps.cmp.length ? '<button type="button" class="cbtn" data-pk="clearcmp">Clear comparison</button>' : ''}</div>${cmpH}
+      <div class="opts">${items.map(({ it, st }, i) => {
+        const sel = cur && cur.id === it.id, d = cur ? it.price - cur.price : 0;
+        const dTxt = sel ? 'Selected' : cur ? (d > 0 ? '+' : '−') + fmt(Math.abs(d)) : '';
+        return `<div class="opt ${sel ? 'sel' : ''} st-${st.status}" data-id="${it.id}" tabindex="0" role="button" style="--i:${i}">
+          <span class="thumb-ico">${ICON[k]}</span>
+          <div class="opt-main"><b>${esc(it.name)}</b><span class="k">${esc(keySpec(it))}</span>${st.status !== 'ok' ? `<span class="w st-${st.status}">${siIcon(st.status)}<span>${esc(st.msg)}</span></span>` : ''}</div>
+          <div class="opt-side"><b>${fmt(it.price)}</b><span class="d ${d > 0 ? 'up' : ''}">${dTxt}</span><span class="opt-tools"><button type="button" class="cbtn ${ps.cmp.includes(it.id) ? 'on' : ''}" data-cmpitem="${it.id}">Compare</button><span class="sel-mark">✓</span></span></div></div>`;
+      }).join('') || '<div class="muted" style="padding:20px 4px">Nothing to show. Turn off “Hide incompatible”.</div>'}</div>`;
+    $('select[data-pk="sort"]', el).value = ps.sort;
+  }
+  function openSlot(k) {
+    if (openKey && openKey !== k) { const o = slotEl(openKey); o.classList.remove('open'); $('.acc', o).classList.remove('open'); $('.slot-head', o).setAttribute('aria-expanded', 'false'); }
+    openKey = k;
+    const el = slotEl(k);
+    paintPicker(k, true);
+    el.classList.add('open'); $('.acc', el).classList.add('open'); $('.slot-head', el).setAttribute('aria-expanded', 'true');
+    bViz.focus(k);
+    setTimeout(() => { const r = el.getBoundingClientRect(); if (r.top < 80 || r.top > innerHeight * .6) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 200);
+  }
+  function closeSlot() {
+    if (openKey) { const o = slotEl(openKey); o.classList.remove('open'); $('.acc', o).classList.remove('open'); $('.slot-head', o).setAttribute('aria-expanded', 'false'); }
+    openKey = null; bViz.focus(null);
+  }
+  function refresh(focusKey) {
+    const P = partsOf(B), parts = sumPrice(P), checks = checkBuild(B), st = overall(checks), n = KEYS.filter(k => B[k]).length;
+    KEYS.forEach(paintSlot);
+    if (openKey) paintPicker(openKey, false);
+    bViz.set(P);
+    if (focusKey) bViz.focus(focusKey);
+    const tot = $('#total'), prev = Number(tot.dataset.v || 0);
+    animateNumber(tot, parts); animateNumber($('#mTotal'), parts);
+    if (prev !== parts) bump(tot);
+    $('#prog').style.width = (n / KEYS.length * 100) + '%';
+    $('#cPill').innerHTML = `${siIcon(st)}${n === 0 ? 'Start choosing parts' : STATUS_LABEL[st]}`;
+    const pw = P.cpu && P.gpu ? power(P) : null, f = P.cpu && P.gpu ? avgFps(P, '1440p') : null;
+    $('#sumMeta').textContent = `${n} of ${KEYS.length} parts${pw ? ` · est. peak ${pw.peak} W` : ''}${f ? ` · ~${f} FPS avg. at 1440p (est.)` : ''}`;
+    const issue = checks.find(c => c.status === 'bad') || checks.find(c => c.status === 'warn');
+    const si = $('#sumIssue'); si.textContent = issue ? issue.msg : ''; si.className = 'tiny ' + (issue ? 't-' + issue.status : '');
+    bIns.update(B); persistBuild(); updateNavTotal();
+  }
+  /* events */
+  $('#slots').addEventListener('click', e => {
+    const slot = e.target.closest('.slot'); if (!slot) return; const k = slot.dataset.k;
+    if (e.target.closest('.slot-x')) {
+      const snap = Object.assign({}, B); B[k] = null; refresh();
+      toast(`${CATS[k].label} removed`, { label: 'Undo', run: () => { B = snap; refresh(); } }); return;
+    }
+    if (e.target.closest('.slot-head')) { openKey === k ? closeSlot() : openSlot(k); return; }
+    const ps = pickState[k];
+    const pk = e.target.closest('[data-pk]');
+    if (pk) {
+      if (pk.dataset.pk === 'hide') ps.hide = !ps.hide;
+      if (pk.dataset.pk === 'clearcmp') ps.cmp = [];
+      if (pk.tagName !== 'SELECT') paintPicker(k, false);
+      return;
+    }
+    const ci = e.target.closest('[data-cmpitem]');
+    if (ci) {
+      const id = ci.dataset.cmpitem;
+      if (ps.cmp.includes(id)) ps.cmp = ps.cmp.filter(x => x !== id);
+      else { if (ps.cmp.length >= 3) { toast('Compare up to 3 products at once.'); return; } ps.cmp.push(id); }
+      paintPicker(k, false); return;
+    }
+    const opt = e.target.closest('.opt');
+    if (opt && opt.dataset.id !== B[k]) { B[k] = opt.dataset.id; refresh(k); }
+  });
+  $('#slots').addEventListener('change', e => { const s = e.target.closest('select[data-pk="sort"]'); if (!s) return; const k = e.target.closest('.slot').dataset.k; pickState[k].sort = s.value; paintPicker(k, true); });
+  $('#slots').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('opt')) { e.preventDefault(); e.target.click(); } });
+
+  const doSave = () => {
+    if (!KEYS.some(k => B[k])) { toast('Add at least one component before saving.'); return; }
+    const m = openModal(`<h3>Save this build</h3><p class="muted" style="margin-bottom:16px">Stored locally in this browser. Total ${fmt(buildTotal())}.</p><input type="text" id="saveName" maxlength="40" placeholder="Name your build" value="My build ${(store.get('saves', []).length + 1)}"><div style="display:flex;gap:10px;margin-top:16px"><button class="btn primary" id="saveGo" type="button">Save</button><button class="btn" id="saveNo" type="button">Cancel</button></div>`);
+    const inp = $('#saveName', m); inp.focus(); inp.select();
+    const go = () => {
+      const saves = store.get('saves', []);
+      saves.unshift({ id: Date.now(), name: inp.value.trim() || 'My build', build: Object.assign({}, B), date: new Date().toISOString() });
+      store.set('saves', saves.slice(0, 20)); closeModal(); toast('Build saved locally.');
+    };
+    $('#saveGo', m).addEventListener('click', go); $('#saveNo', m).addEventListener('click', () => closeModal());
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  };
+  const doLoad = () => {
+    const paint = () => {
+      const saves = store.get('saves', []);
+      return `<h3>Load a saved build</h3><div class="saves">${saves.length ? saves.map(s => `<div class="save-row" data-id="${s.id}"><div><b>${esc(s.name)}</b><span class="tiny muted">${fmt(sumPrice(partsOf(sanitize(s.build))))} · ${KEYS.filter(k => sanitize(s.build)[k]).length}/9 parts · ${new Date(s.date).toLocaleDateString('en-GB')}</span></div><button class="btn sm primary" data-load type="button">Load</button><button class="btn sm" data-del type="button" aria-label="Delete">✕</button></div>`).join('') : '<p class="muted" style="padding:14px 4px">No saved builds yet. Use Save to keep your current configuration.</p>'}</div>`;
+    };
+    const m = openModal(paint());
+    m.addEventListener('click', e => {
+      const row = e.target.closest('.save-row'); if (!row) return;
+      const id = +row.dataset.id, saves = store.get('saves', []);
+      if (e.target.closest('[data-load]')) { const s = saves.find(x => x.id === id); if (s) { B = sanitize(s.build); closeModal(); closeSlot(); refresh(); toast(`Loaded “${s.name}”`); } }
+      if (e.target.closest('[data-del]')) { store.set('saves', saves.filter(x => x.id !== id)); m.innerHTML = `<button class="x" type="button" aria-label="Close">×</button>` + paint(); $('.x', m).addEventListener('click', () => closeModal()); }
+    });
+  };
+  const doPreset = () => {
+    const m = openModal(`<h3>Start from a Forma PC</h3><p class="muted">This replaces your current configuration.</p><div class="saves" style="max-height:55vh;overflow:auto">${PCS.map(p => `<div class="save-row" data-id="${p.id}"><div><b>${esc(p.title)}</b><span class="tiny muted">${p.tier} · ${p.res} · ${fmt(p.price)}</span></div><button class="btn sm primary" type="button">Use</button></div>`).join('')}</div>`, 'wide');
+    m.addEventListener('click', e => { const r = e.target.closest('.save-row'); if (!r) return; const p = pcById(r.dataset.id), snap = Object.assign({}, B); B = sanitize(p.build); closeModal(); closeSlot(); refresh(); toast(`Loaded ${p.title}`, { label: 'Undo', run: () => { B = snap; refresh(); } }); });
+  };
+  const doReset = () => {
+    if (!KEYS.some(k => B[k])) return;
+    const snap = Object.assign({}, B); B = emptyBuild(); closeSlot(); refresh();
+    toast('Configuration reset', { label: 'Undo', run: () => { B = snap; refresh(); } });
+  };
+  $('#bSave').addEventListener('click', doSave); $('#mSave').addEventListener('click', doSave);
+  $('#bLoad').addEventListener('click', doLoad); $('#bPreset').addEventListener('click', doPreset); $('#bReset').addEventListener('click', doReset);
+
+  refresh();
+  if (loaded) setTimeout(() => toast(`Loaded ${loaded.title}. Swap any part you like.`), 500);
+  onCleanup(() => { bViz = null; bIns = null; openKey = null; });
+}
+
+/* ---------- Components explorer ---------- */
+let CK = 'cpu', CQ = '', CS = 'price-asc', CB = '';
+function viewComponents() {
+  setTitle('Components');
+  $('#view').innerHTML = `
+  <div class="container">
+    <div class="page-head"><span class="eyebrow reveal">Components</span><h1 class="reveal" style="--d:1">Every part, in detail.</h1><p class="lead reveal" style="--d:2">${totalParts} components with real specifications. Open any part to see the full details and where it is used.</p></div>
+    <div class="cat-tabs" id="catTabs">${KEYS.map(k => `<button type="button" data-k="${k}">${ICON[k]}${CATS[k].plural}</button>`).join('')}</div>
+    <div class="tools"><input type="search" id="cQ" placeholder="Search by name or brand" aria-label="Search components"><select id="cB" aria-label="Brand"></select><select id="cS" aria-label="Sort"><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name</option></select></div>
+    <div class="cgrid" id="cgrid" style="padding-bottom:100px"></div>
+  </div>`;
+  const paint = () => {
+    $$('#catTabs button').forEach(b => b.classList.toggle('on', b.dataset.k === CK));
+    const brands = [...new Set(DB[CK].map(i => i.brand))].sort();
+    if (CB && !brands.includes(CB)) CB = '';
+    $('#cB').innerHTML = '<option value="">All brands</option>' + brands.map(b => `<option>${esc(b)}</option>`).join(''); $('#cB').value = CB;
+    $('#cS').value = CS; $('#cQ').value = CQ;
+    let l = DB[CK].filter(i => (!CB || i.brand === CB) && (!CQ || (i.name + ' ' + i.brand).toLowerCase().includes(CQ.toLowerCase())));
+    l.sort(CS === 'name' ? (a, b) => a.name.localeCompare(b.name) : CS === 'price-desc' ? (a, b) => b.price - a.price : (a, b) => a.price - b.price);
+    $('#cgrid').innerHTML = l.length ? l.map((it, i) => {
+      const used = PCS.filter(p => p.build[CK] === it.id).length;
+      return `<article class="comp-card" tabindex="0" role="button" data-id="${it.id}" style="--i:${i}"><span class="thumb-ico">${ICON[CK]}</span><div><div class="k">${esc(it.brand)}</div><h3>${esc(it.name)}</h3></div><div class="k">${esc(keySpec(it))}</div><div class="foot"><span class="price">${fmt(it.price)}</span>${used ? `<span class="badge">Used in ${used} PC${used > 1 ? 's' : ''}</span>` : ''}</div></article>`;
+    }).join('') : '<div class="empty">No components match your search.</div>';
+  };
+  const open = id => {
+    const it = BYID[CK][id], used = PCS.filter(p => p.build[CK] === id);
+    const m = openModal(`<div class="eyebrow">${CATS[CK].label}</div><h3 style="margin-right:36px">${esc(it.name)}</h3><div class="price" style="font-size:26px;margin:6px 0 4px">${fmt(it.price)}</div><p class="muted" style="font-size:15px">${esc(it.desc)}</p>
+      <div class="spec-grid" style="grid-template-columns:1fr;margin-top:10px">${specRows(it).map(([l, v]) => `<div class="sp"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('')}</div>
+      ${used.length ? `<div style="margin-top:20px"><div class="eyebrow" style="margin-bottom:10px">Used in</div><div style="display:flex;gap:8px;flex-wrap:wrap">${used.map(p => `<a class="badge" href="#/pc/${p.id}">${esc(p.title)}</a>`).join('')}</div></div>` : ''}
+      <p class="note">Prices are illustrative, not live retailer prices.</p><div style="display:flex;gap:10px;margin-top:18px"><button class="btn primary" id="addB" type="button">Add to builder</button></div>`, 'wide');
+    $$('a.badge', m).forEach(a => a.addEventListener('click', () => closeModal(true)));
+    $('#addB', m).addEventListener('click', () => { B[CK] = id; persistBuild(); closeModal(true); updateNavTotal(); location.hash = '#/builder'; toast(`${it.name} added to your build`); });
+  };
+  $('#catTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; CK = b.dataset.k; CB = ''; CQ = ''; paint(); });
+  $('#cQ').addEventListener('input', e => { CQ = e.target.value; const pos = e.target.selectionStart; paint(); const q = $('#cQ'); q.focus(); q.setSelectionRange(pos, pos); });
+  $('#cB').addEventListener('change', e => { CB = e.target.value; paint(); });
+  $('#cS').addEventListener('change', e => { CS = e.target.value; paint(); });
+  $('#cgrid').addEventListener('click', e => { const c = e.target.closest('.comp-card'); if (c) open(c.dataset.id); });
+  $('#cgrid').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('comp-card')) open(e.target.dataset.id); });
+  paint();
+}
+
+/* ---------- Compare PCs ---------- */
+function viewCompare() {
+  setTitle('Compare');
+  const list = CMP.map(pcById).filter(Boolean);
+  const first = !$('#cmpRoot');
+  const defs = [
+    { l: 'Price', v: p => p.price, d: v => fmt(v), best: 'min' },
+    { l: 'Category', v: p => p.tier },
+    { l: 'Target resolution', v: p => p.res },
+    { l: 'Performance index', v: p => p.score, d: v => `${v} / 100<span class="mini-bar"><i style="width:${v}%"></i></span>`, best: 'max' },
+    { l: 'Avg. FPS at 1440p (est.)', v: p => avgFps(p.P, '1440p'), d: v => v + ' FPS', best: 'max' },
+    { l: 'Avg. FPS at 4K (est.)', v: p => avgFps(p.P, '4K'), d: v => v + ' FPS', best: 'max' },
+    { l: 'Value (index per €1,000)', v: p => p.value, d: v => v.toFixed(1), best: 'max' },
+    { l: 'CPU', v: p => p.P.cpu.name },
+    { l: 'Cores / threads', v: p => p.P.cpu.cores, d: (v, p) => `${p.P.cpu.cores} / ${p.P.cpu.threads}`, best: 'max' },
+    { l: 'Graphics card', v: p => p.P.gpu.chip },
+    { l: 'VRAM', v: p => p.P.gpu.vram, d: v => v + ' GB', best: 'max' },
+    { l: 'Memory', v: p => p.P.ram.capacity, d: (v, p) => `${v} GB ${p.P.ram.type}-${p.P.ram.speed}`, best: 'max' },
+    { l: 'Storage', v: p => p.P.storage.capacity, d: (v, p) => `${capGB(v)} ${p.P.storage.type}`, best: 'max' },
+    { l: 'CPU cooler', v: p => p.P.cooler.name },
+    { l: 'Motherboard', v: p => p.P.mobo.name },
+    { l: 'Power supply', v: p => p.P.psu.watts, d: (v, p) => `${v} W · ${p.P.psu.rating}`, best: 'max' },
+    { l: 'PC case', v: p => p.P.case.name },
+    { l: 'Est. peak power', v: p => power(p.P).peak, d: v => `≈ ${v} W`, best: 'min' }
+  ];
+  const addable = PCS.filter(p => !CMP.includes(p.id));
+  $('#view').innerHTML = `
+  <div class="container" id="cmpRoot">
+    <div class="page-head"><span class="eyebrow">Compare</span><h1>Side by side.</h1><p class="lead">Compare up to four prebuilt PCs. The best value in each row is highlighted.</p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px"><select id="cmpAdd" style="max-width:320px" ${addable.length && list.length < 4 ? '' : 'disabled'}><option value="">${list.length >= 4 ? 'Maximum of 4 PCs' : '+ Add a PC to compare'}</option>${addable.map(p => `<option value="${p.id}">${esc(p.title)} · ${fmt(p.price)}</option>`).join('')}</select>${list.length ? '<button class="btn sm" type="button" id="cmpClear">Clear all</button>' : ''}</div>
+    ${list.length < 2 ? `<div class="empty" style="margin-bottom:100px"><h3>${list.length ? 'Add one more PC' : 'Choose PCs to compare'}</h3><p>Pick at least two PCs from the menu above, or use the Compare buttons on the <a href="#/prebuilt" style="text-decoration:underline">prebuilt PCs page</a>.</p></div>`
+      : `<div class="cmp-wrap" style="margin-bottom:100px"><table class="cmp-tab"><thead><tr><th></th>${list.map(p => `<th><div class="cmp-head"><a href="#/pc/${p.id}">${miniSVG(p.P)}</a><h3>${esc(p.title)}</h3><span class="muted tiny">${p.tier} · ${p.res}</span><div><a class="btn sm" href="#/pc/${p.id}">Details</a></div><button class="rm" type="button" data-rm="${p.id}">Remove</button></div></th>`).join('')}</tr></thead><tbody>
+      ${defs.map(df => {
+        const vals = list.map(p => df.v(p)); let best = null;
+        if (df.best && new Set(vals).size > 1) best = df.best === 'max' ? Math.max(...vals) : Math.min(...vals);
+        return `<tr><th>${df.l}</th>${list.map((p, i) => `<td class="${best !== null && vals[i] === best ? 'best' : ''}">${df.d ? df.d(vals[i], p) : esc(vals[i])}</td>`).join('')}</tr>`;
+      }).join('')}</tbody></table></div>`}
+  </div>`;
+  $('#cmpAdd').addEventListener('change', e => { if (e.target.value) toggleCmp(e.target.value); });
+  const cl = $('#cmpClear'); if (cl) cl.addEventListener('click', () => { CMP = []; store.set('cmp', CMP); syncCmpUI(); viewCompare(); });
+  $$('[data-rm]').forEach(b => b.addEventListener('click', () => toggleCmp(b.dataset.rm)));
+  syncCmpUI();
+}
+
+/* =====================================================================
+   9. ROUTER & BOOT
+   ===================================================================== */
+const ROUTES = { home: viewHome, prebuilt: viewPrebuilt, pc: viewPC, builder: viewBuilder, components: viewComponents, compare: viewCompare };
+const NAV_OF = { pc: 'prebuilt' };
+function parseHash() {
+  const [r, ...a] = location.hash.replace(/^#\/?/, '').split('/');
+  return { r: ROUTES[r] ? r : 'home', a };
+}
+function moveNavInd() {
+  const a = $('.menu a.on'), ind = $('#navInd');
+  if (!a || innerWidth <= 900) { ind.style.opacity = 0; return; }
+  ind.style.left = a.offsetLeft + 'px'; ind.style.width = a.offsetWidth + 'px'; ind.style.opacity = 1;
+}
+let navToken = 0, firstNav = true;
+async function navigate() {
+  const token = ++navToken, { r, a } = parseHash(), view = $('#view'), bar = $('#progress');
+  $('#nav').classList.remove('open'); $('[data-act="burger"]').setAttribute('aria-expanded', 'false');
+  closeModal(true);
+  if (!firstNav) {
+    bar.style.opacity = 1; bar.style.width = '65%';
+    view.classList.add('out'); await sleep(230);
+    if (token !== navToken) return;
+  }
+  cleanups.forEach(f => f()); cleanups = [];
+  const active = NAV_OF[r] || r;
+  $$('.menu a').forEach(l => l.classList.toggle('on', l.dataset.r === active));
+  moveNavInd();
+  try { ROUTES[r](...a.map(decodeURIComponent)); }
+  catch (err) { console.error(err); view.innerHTML = '<div class="container"><div class="empty" style="margin:80px 0"><h3>Something went wrong</h3><p>Please reload the page.</p></div></div>'; }
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  observeReveal(view); syncCmpUI();
+  requestAnimationFrame(() => view.classList.remove('out'));
+  bar.style.width = '100%'; setTimeout(() => { bar.style.opacity = 0; setTimeout(() => { bar.style.width = '0'; }, 300); }, 250);
+  firstNav = false;
+}
+addEventListener('hashchange', navigate);
+addEventListener('resize', moveNavInd);
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]'); if (!t) return;
+  if (t.dataset.act === 'theme') {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.classList.add('theme-anim'); document.documentElement.dataset.theme = next;
+    store.set('theme', next); try { localStorage.setItem('forma.theme', next); } catch (er) { /* ignore */ }
+    setTimeout(() => document.documentElement.classList.remove('theme-anim'), 600);
+  }
+  if (t.dataset.act === 'burger') { const o = $('#nav').classList.toggle('open'); t.setAttribute('aria-expanded', o); }
+});
+// the sticky nav gets a stronger border once the page has scrolled
+addEventListener('scroll', () => $('#nav').style.borderBottomColor = scrollY > 8 ? 'var(--line)' : 'var(--line2)', { passive: true });
+
+function boot() {
+  if (!location.hash) history.replaceState(null, '', '#/home');
+  updateNavTotal();
+  navigate();
+  const done = () => setTimeout(() => $('#splash').classList.add('done'), 1250);
+  document.readyState === 'complete' ? done() : addEventListener('load', done);
+  setTimeout(() => $('#splash').classList.add('done'), 3500);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveNavInd);
+}
+boot();
+</script></body></html>
